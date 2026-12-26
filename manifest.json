@@ -1,0 +1,2 @@
+{"name":"Var mısın?","short_name":"Var mısın?","description":"İki kişilik 16 Türkçe parti oyunu","lang":"tr","id":"./","start_url":"./","scope":"./","display":"standalone","background_color":"#090b12","theme_color":"#0c1a2c",
+"icons":[{"src":"simge-192.png","sizes":"192x192","type":"image/png"},{"src":"simge-512.png","sizes":"512x512","type":"image/png"},{"src":"simge-512.png","sizes":"512x512","type":"image/png","purpose":"maskable"}]}
