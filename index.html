@@ -1343,6 +1343,57 @@ return{turnuva,yemek,tatil,kahraman,emoji,tahmin,kariyer,ortak,onbir,yalan,who,h
 
 </script>
 <script>
+// Claude dışındaki sürümün oda bağlantısı. Mesajlar herkese açık MQTT aktarıcılarından geçer,
+// oda kodundan üretilen anahtarla şifrelenir. Dört aktarıcı birlikte kullanılır, biri çalışması yeterlidir.
+{const RELAY=["wss://public:public@public.cloud.shiftr.io/mqtt","wss://broker.emqx.io:8084/mqtt","wss://broker.hivemq.com:8884/mqtt","wss://test.mosquitto.org:8081/mqtt"];
+const BEAT=4000,GONE=13000,WAIT=12000,te=new TextEncoder,td=new TextDecoder,rnd=()=>Math.random().toString(36).slice(2,12);
+const str=s=>{const b=te.encode(s);return[b.length>>8,b.length&255,...b]};
+const pack=(h,body)=>{const n=[];let l=body.length;do{let x=l%128;l=l>>7;if(l)x|=128;n.push(x)}while(l);const o=new Uint8Array(1+n.length+body.length);o[0]=h;o.set(n,1);o.set(body,1+n.length);return o};
+// Tek aktarıcıya kendi kendini yenileyen bağlantı
+function relay(full,topic,{up,msg}){const[,us,pw]=/\/\/(.+?):(.+?)@/.exec(full)||[],url=us?full.replace(us+":"+pw+"@",""):full;let ws,ok=false,dead=false,wait=1000,last=0,buf=new Uint8Array(0),tm=0;
+ const drop=()=>{if(ok){ok=false;up()}if(ws){ws.onopen=ws.onmessage=ws.onclose=ws.onerror=null;try{ws.close()}catch{}ws=null}if(dead)return;clearTimeout(tm);tm=setTimeout(open,wait);wait=Math.min(wait*2,15000)};
+ const open=()=>{if(dead)return;last=Date.now();buf=new Uint8Array(0);try{ws=new WebSocket(url,"mqtt")}catch{return drop()}ws.binaryType="arraybuffer";
+  ws.onopen=()=>ws.send(pack(0x10,[...str("MQTT"),4,us?194:2,0,60,...str("vm"+rnd()+rnd()),...(us?[...str(us),...str(pw)]:[])]));
+  ws.onclose=ws.onerror=drop;
+  ws.onmessage=e=>{last=Date.now();const a=new Uint8Array(e.data),c=new Uint8Array(buf.length+a.length);c.set(buf);c.set(a,buf.length);buf=c;
+   for(;;){let i=1,l=0,m=1,x;do{if(i>=buf.length)return;x=buf[i++];l+=(x&127)*m;m*=128}while(x&128&&i<5);if(l>65536)return drop();if(buf.length<i+l)return;
+    const t=buf[0]>>4,b=buf.slice(i,i+l);buf=buf.slice(i+l);
+    if(t==2){if(b[1])return drop();ws.send(pack(0x82,[0,1,...str(topic),0]))}
+    else if(t==9){if(b[2]==128)return drop();ok=true;wait=1000;up()}
+    else if(t==3)msg(b.slice(2+(b[0]<<8|b[1])))}}};
+ open();
+ return{get ok(){return ok},send:d=>{if(ok&&ws?.readyState==1)ws.send(pack(0x30,[...str(topic),...d]))},
+  check(){if(ws&&Date.now()-last>GONE)drop()},wake(){if(!ws&&!dead){clearTimeout(tm);wait=1000;open()}},end(){dead=true;clearTimeout(tm);drop()}}}
+// Karşıdan gelen metinler sayfaya yazılır, işaretleme karakterleri burada zararsız hale getirilir
+const clean=(v,d=0)=>typeof v=="string"?v.slice(0,2000).replace(/</g,"‹").replace(/>/g,"›").replace(/"/g,"”"):typeof v!="object"||!v?v:d>12?null:Array.isArray(v)?v.map(x=>clean(x,d+1)):Object.fromEntries(Object.entries(v).filter(([k])=>k!="__proto__").map(([k,x])=>[clean(k),clean(x,d+1)]));
+async function join(name){
+ const C=crypto.subtle,base=await C.importKey("raw",te.encode(name),"PBKDF2",false,["deriveBits"]);
+ const bits=new Uint8Array(await C.deriveBits({name:"PBKDF2",hash:"SHA-256",salt:te.encode("var-misin-oda-1"),iterations:150000},base,384));
+ const key=await C.importKey("raw",bits.slice(0,32),"AES-GCM",false,["encrypt","decrypt"]),topic="varmisin/1/"+[...bits.slice(32)].map(x=>x.toString(16).padStart(2,"0")).join("");
+ const id=rnd()+rnd(),P=new Map(),N=new Map(),hs=[],cs=[];let mine={},n=0,was=null,left=false,ready;
+ const list=()=>[{peer:id,presence:mine,sameTab:true,kind:"viewer"},...[...P].sort((a,b)=>b[1].at-a[1].at).map(([k,x])=>({peer:k,presence:x.p,sameTab:false,kind:"viewer"}))];
+ const fire=()=>{if(!left)hs.forEach(h=>h({peers:list()}))};
+ const put=async bye=>{const m={i:id,n:++n,p:mine};if(bye)m.b=1;const iv=crypto.getRandomValues(new Uint8Array(12)),c=new Uint8Array(await C.encrypt({name:"AES-GCM",iv},key,te.encode(JSON.stringify(m)))),o=new Uint8Array(12+c.length);o.set(iv);o.set(c,12);R.forEach(r=>r.send(o))};
+ const up=()=>{const u=R.some(r=>r.ok);if(u){ready?.();put()}if(u!==was){was=u;cs.forEach(f=>f(u))}};
+ const msg=async d=>{let m;try{m=JSON.parse(td.decode(await C.decrypt({name:"AES-GCM",iv:d.slice(0,12)},key,d.slice(12))))}catch{return}
+  if(left||typeof m?.i!="string"||m.i===id||!(m.n>(N.get(m.i)||0)))return;N.set(m.i,m.n);
+  if(m.b){if(P.delete(m.i))fire();return}
+  const o=P.get(m.i),p=clean(m.p)||{},j=JSON.stringify(p);P.set(m.i,{p,j,at:o?.at||Date.now(),seen:Date.now()});if(!o)put();if(o?.j!==j)fire()};
+ const R=[];for(const u of RELAY)R.push(relay(u,topic,{up,msg}));
+ const beat=setInterval(()=>{R.forEach(r=>r.check());put();let ch=false;for(const[k,x]of P)if(Date.now()-x.seen>GONE){P.delete(k);ch=true}if(ch)fire()},BEAT);
+ const wake=()=>{if(document.visibilityState=="visible"){for(const x of P.values())x.seen=Math.max(x.seen,Date.now()-GONE+BEAT*2);R.forEach(r=>{r.check();r.wake()});put()}},hide=()=>put(true);
+ document.addEventListener("visibilitychange",wake);addEventListener("online",wake);addEventListener("pageshow",wake);addEventListener("pagehide",hide);
+ const leave=async()=>{if(left)return;left=true;clearInterval(beat);document.removeEventListener("visibilitychange",wake);removeEventListener("online",wake);removeEventListener("pageshow",wake);removeEventListener("pagehide",hide);await put(true);setTimeout(()=>R.forEach(r=>r.end()),300)};
+ try{await new Promise((ok,no)=>{ready=ok;if(R.some(r=>r.ok))ok();setTimeout(()=>no(new Error("bağlantı yok")),WAIT)})}catch(e){await leave();throw e}
+ return{presence:async p=>{mine={...mine,...JSON.parse(JSON.stringify(p))};await put()},onPeers:h=>{hs.push(h);setTimeout(fire)},onConnection:h=>{cs.push(h);setTimeout(()=>h(!!was))},leave}}
+window.claude={use:async n=>n=="room"&&globalThis.crypto?.subtle&&globalThis.WebSocket?{join}:null};
+// Davet linki: sayfa#oda-KOD
+addEventListener("click",async e=>{const b=e.target.closest?.("#shr");if(!b)return;const url=location.href.split("#")[0]+"#oda-"+document.querySelector(".code").textContent.trim();
+ try{if(navigator.share)await navigator.share({title:"Var mısın?",text:"Var mısın? Odama gel:",url});else{await navigator.clipboard.writeText(url);b.textContent="Link kopyalandı"}}catch(x){if(x?.name!="AbortError")b.textContent=url}});
+const inv=/^#oda-([a-z0-9]{4})$/i.exec(location.hash)?.[1];
+if(inv)addEventListener("DOMContentLoaded",()=>{let s=null;try{s=JSON.parse(sessionStorage.muz_sess||"null")}catch{}if(s?.me!=null)return;
+ document.getElementById("o-way-online")?.click();const c=document.getElementById("code");if(c){c.value=inv.toUpperCase();c.dispatchEvent(new Event("input",{bubbles:true}));c.scrollIntoView({block:"center"})}});}
+
 {
 const SLOTS=5,LOTS=SLOTS*2,MONEY=20;
 const $=i=>document.getElementById(i),esc=s=>String(s??"").replace(/[&<>"']/g,c=>`&#${c.charCodeAt()};`);
@@ -1492,7 +1543,7 @@ async function enter(me,code){
   r.onPeers(c=>{if(net.room===r)peers(c.peers)},dead);
   r.onConnection(u=>{if(net.room===r){net.up=u;bar()}},dead);
   if(me===0)push();else r.presence({guest:1,pid,nm:O.names[0].trim().replace(/^1\. oyuncu$/,"").slice(0,16)||"2. oyuncu"}).catch(dead);
- }catch{net={me:null,code:"",room:null,gid:null,on:false,gname:"",up:true};joinMsg="Bu sürümde ayrı telefonlarla oynanamaz. Aynı cihazı seçin."}
+ }catch{net={me:null,code:"",room:null,gid:null,on:false,gname:"",up:true};joinMsg="Odaya bağlanılamadı. İnternetini kontrol edip tekrar dene."}
  persist();draw()}
 function peers(list){
  const was=net.on,o=list.filter(p=>!p.sameTab&&p.kind=="viewer").map(p=>p.presence||{});
@@ -1627,8 +1678,8 @@ const grp=(h,b)=>`<div class="grp"><h3>${h}</h3>${b}</div>`;
 function setup(){
  const G=GM(),every=cats(),all=Object.fromEntries(Object.entries(every).filter(([,x])=>fits(x)));if(!all[O.cat])O.cat=Object.keys(all)[0]||"fut";const c=all[O.cat],ks=G.props?G.props(c):c.k,on=O.way=="online",host=net.me===0;if(!ks.includes(O.prop))O.prop="";
  const nameBox=(i,l)=>`<label for="n${i}">${l}<input id="n${i}" maxlength="16" autocomplete="off" value="${esc(O.names[i])}"></label>`;
- const room=host?`<div class="panel"><p>Oda kodun</p><div class="code">${esc(net.code)}</div><p>${net.on?`${esc(net.gname)} bağlandı. Kategoriyi seçip başlatabilirsin.`:"Rakibin bu sayfayı kendi telefonunda açıp “Ayrı telefonlar” bölümünden kodu girsin."}</p></div>`
- :`<div class="panel"><div class="row"><button class="go sm" id="mk" data-r="make">Oda kur</button><span>ya da</span><input id="code" maxlength="4" autocomplete="off" autocapitalize="characters" placeholder="Oda kodu" aria-label="Oda kodu"><button id="jn" data-r="join">Odaya gir</button></div><p class="note" role="status">${esc(joinMsg)||"Biri oda kurar, öteki kodu girer. İkinizin de claude.ai'ye giriş yapmış olması gerekir. Sayfanın sahibi, rakibi önce paylaş menüsünden davet etmelidir."}</p></div>`;
+ const room=host?`<div class="panel"><p>Oda kodun</p><div class="code">${esc(net.code)}</div><button class="go sm" id="shr" style="margin-bottom:12px">Davet linkini gönder</button><p>${net.on?`${esc(net.gname)} bağlandı. Kategoriyi seçip başlatabilirsin.`:"Rakibin bu sayfayı kendi telefonunda açıp “Ayrı telefonlar” bölümünden kodu girsin."}</p></div>`
+ :`<div class="panel"><div class="row"><button class="go sm" id="mk" data-r="make">Oda kur</button><span>ya da</span><input id="code" maxlength="4" autocomplete="off" autocapitalize="characters" placeholder="Oda kodu" aria-label="Oda kodu"><button id="jn" data-r="join">Odaya gir</button></div><p class="note" role="status">${esc(joinMsg)||"Adını yaz. Biriniz oda kurar, öteki kodu girip “Odaya gir”e basar. Hesap gerekmez."}</p></div>`;
  const gs=[...new Set(Object.values(all).map(x=>x.g))].filter(g=>g!="Kendi listelerin"),bt=([k,x])=>`<button class="cat" id="c-${k}" data-cat="${k}" aria-pressed="${k==O.cat}">${esc(x.n)}</button>`;
  const card=([k,x],i)=>`<button class="cat card" id="c-${k}" data-cat="${k}" aria-pressed="${k==O.cat}"><i>${String(i+1).padStart(2,"0")}</i>${esc(x.n)}<small>${x.base?esc((G.lb||"")+x.base):`${x.d.length} futbolcu`}</small></button>`;
  const mineL=Object.entries(all).filter(([,x])=>x.own);
