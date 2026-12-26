@@ -1406,9 +1406,9 @@ if(inv)addEventListener("DOMContentLoaded",()=>{let s=null;try{s=JSON.parse(sess
 // Anahtar yalnızca bu tarayıcıda (localStorage) durur, odaya ve bağlantılara yazılmaz.
 {const API="https://generativelanguage.googleapis.com/v1beta/",KEY="vm_hakem",MODELS=["gemini-flash-latest","gemini-flash-lite-latest"];
 let ses="";const get=()=>{try{return localStorage[KEY]||ses}catch{return ses}},set=k=>{ses=k;try{k?localStorage[KEY]=k:localStorage.removeItem(KEY)}catch{}};
-const call=async(path,key,body)=>{let r;const c=new AbortController,t=setTimeout(()=>c.abort(),45000);
+const call=async(path,key,body,stop)=>{let r;const c=new AbortController,t=setTimeout(()=>c.abort(),12000);if(stop){clearTimeout(t);if(stop.aborted)c.abort();stop.addEventListener("abort",()=>c.abort())}
  try{r=await fetch(API+path,{method:body?"POST":"GET",headers:{"x-goog-api-key":key,...(body?{"content-type":"application/json"}:{})},body:body&&JSON.stringify(body),signal:c.signal,referrerPolicy:"no-referrer"});const j=await r.json().catch(()=>({}));
-  if(r.ok)return j;const why=JSON.stringify(j);throw{code:/API_KEY_INVALID|API key not valid|API key expired/i.test(why)||r.status==401||r.status==403?"not_granted":r.status==429||r.status==503?"rate_limited":r.status==404?"no_model":"bad"}}
+  if(r.ok)return j;const why=JSON.stringify(j);throw{code:/API_KEY_INVALID|API key not valid|API key expired/i.test(why)||r.status==401||r.status==403?"not_granted":r.status==429||r.status>=500?"rate_limited":r.status==404?"no_model":"bad"}}
  catch(e){throw e?.code&&typeof e.code=="string"?e:{code:"net"}}finally{clearTimeout(t)}};
 const read=j=>{const t=(j.candidates?.[0]?.content?.parts||[]).filter(p=>!p.thought).map(p=>p.text||"").join(""),a=t.indexOf("{"),b=t.lastIndexOf("}");try{return JSON.parse(t.slice(a,b+1))}catch{throw{code:"bad"}}};
 const label=()=>{const b=document.getElementById("hkb");if(b)b.textContent=window.hakem.text()};
@@ -1425,11 +1425,22 @@ const show=msg=>{if(!dlg){dlg=document.createElement("dialog");dlg.id="hk";dlg.s
   q("form").onsubmit=async e=>{e.preventDefault();const k=q("#hki").value.trim();if(!k)return say("Önce anahtarı yapıştır.");if(!/^[\w.\-]{20,200}$/.test(k))return say("Bu bir anahtara benzemiyor. Tamamını kopyaladığından emin ol.");
    q("#hks").disabled=true;say("Anahtar deneniyor...");try{await call("models?pageSize=1",k);set(k);q("#hki").value="";label();dlg.close()}catch(x){say(x.code=="net"?"Google'a ulaşılamadı. İnternetini kontrol et.":x.code=="not_granted"?"Google bu anahtarı kabul etmedi. Yeniden kopyala.":"Anahtar şu an denenemedi. Biraz sonra tekrar dene.")}q("#hks").disabled=false}}
  dlg.querySelector("#hkm").textContent=msg||"";dlg.querySelector("#hkd").hidden=!get();if(!dlg.open)dlg.showModal()};
+// Önce asıl model az düşünerek cevaplar. Hata verirse hemen, geciktiyse HEDGE sonra yedek model de sorulur, ilk gelen geçerlidir. LIMIT dolunca bırakılır.
+const HEDGE=9000,LIMIT=30000;let wait=null;
+const one=async(path,key,text,stop)=>{const body={contents:[{role:"user",parts:[{text}]}],generationConfig:{responseMimeType:"application/json",thinkingConfig:{thinkingLevel:"low"}}};
+ try{return read(await call(path,key,body,stop))}catch(e){if(e.code!="bad"||stop.aborted)throw e;delete body.generationConfig.thinkingConfig;return read(await call(path,key,body,stop))}};
 const json=async text=>{const key=get();if(!key){show();throw{code:"not_granted"}}
- const body={contents:[{role:"user",parts:[{text}]}],generationConfig:{responseMimeType:"application/json"}};let last;
- try{for(const m of MODELS)try{return read(await call(`models/${m}:generateContent`,key,body))}catch(e){last=e;if(e.code=="not_granted"||e.code=="net")throw e}
-  if(last.code=="no_model"){const L=(await call("models?pageSize=200",key)).models||[],m=L.filter(x=>/gemini.*flash/.test(x.name)&&!/image|tts|live|audio|embed/.test(x.name)&&x.supportedGenerationMethods?.includes("generateContent")).at(-1);if(m)return read(await call(m.name+":generateContent",key,body))}
-  throw last}catch(e){if(e.code=="not_granted")show("Google anahtarı kabul etmedi. Yenisini oluşturup yapıştır.");throw e}};
+ const c=new AbortController,me=wait={at:Date.now(),stop:()=>c.abort()},lim=setTimeout(me.stop,LIMIT);
+ try{return await new Promise((ok,no)=>{let i=0,open=0,last=null;const cut=()=>no({code:"net"});c.signal.addEventListener("abort",cut);
+   const next=()=>{if(i>=MODELS.length)return;const m=MODELS[i++];open++;const t=setTimeout(next,HEDGE);
+    one(`models/${m}:generateContent`,key,text,c.signal).then(ok,async e=>{clearTimeout(t);open--;if(!last||e.code=="rate_limited")last=e;if(e.code=="not_granted")return no(e);if(i<MODELS.length)return next();if(open)return;
+     if(last.code!="no_model")return no(last);
+     try{const L=(await call("models?pageSize=200",key,null,c.signal)).models||[],x=L.filter(x=>/gemini.*flash/.test(x.name)&&!/image|tts|live|audio|embed/.test(x.name)&&x.supportedGenerationMethods?.includes("generateContent")).at(-1);if(!x)throw last;ok(await one(x.name+":generateContent",key,text,c.signal))}catch(e){no(e)}})};next()})}
+ catch(e){if(e.code=="not_granted")show("Google anahtarı kabul etmedi. Yenisini oluşturup yapıştır.");throw e}
+ finally{clearTimeout(lim);c.abort();if(wait===me)wait=null}};
+// Beklerken geçen süre ve vazgeçme düğmesi
+setInterval(()=>{if(!wait)return;const b=document.querySelector("#dock [data-a=judge]:disabled");if(!b)return;const n=Math.round((Date.now()-wait.at)/1000);b.dataset.t||=b.textContent;b.textContent=`${b.dataset.t} (${n} sn)`;
+ if(n>=5&&!document.getElementById("hkv")){const v=document.createElement("button");v.id="hkv";v.className="wide";v.style.cssText="width:100%;margin-top:12px";v.textContent="Bekleme, kazananı biz seçelim";v.onclick=()=>wait?.stop();b.after(v)}},500);
 window.hakem={text:()=>get()?"Anahtar kayıtlı, değiştir":"Hakemi kur (ücretsiz)",show};
 const old=window.claude.use;window.claude={use:async n=>n=="sample"?{json}:old(n)};
 addEventListener("click",e=>{if(e.target.closest?.("#hkb"))show()})}
@@ -1546,7 +1557,7 @@ async function judge(){
  try{
   const sample=await window.claude?.use?.("sample");if(!sample)throw{code:"not_granted"};
   j=q.parse(await sample.json(q.text,{cache:false}),cut);
- }catch(e){err=e?.code=="rate_limited"?"Hakem şu an cevap veremiyor. Bir dakika sonra tekrar dene. Sürerse bugünkü ücretsiz hakkın dolmuş olabilir.":e?.code=="not_granted"?"Hakem için ücretsiz bir anahtar gerekiyor. Ekledikten sonra hakem düğmesine tekrar bas.":"Hakem karar veremedi. Tekrar dene."}
+ }catch(e){err=e?.code=="rate_limited"?"Hakem şu an cevap veremiyor. Bir dakika sonra tekrar dene. Sürerse bugünkü ücretsiz hakkın dolmuş olabilir.":e?.code=="not_granted"?"Hakem için ücretsiz bir anahtar gerekiyor. Ekledikten sonra hakem düğmesine tekrar bas.":"Hakem zamanında cevap vermedi. Tekrar deneyebilir ya da kazananı siz seçebilirsiniz."}
  if(S!==G)return;G.busy=false;S.fx="";if(j)q.done(j);else G.err=err;commit()}
 
 // ---- Tıklamalar ----
