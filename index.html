@@ -91,6 +91,8 @@ summary{cursor:pointer;font-weight:700;font-size:17px;min-height:48px;display:fl
 .play{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.2fr) minmax(0,1fr);grid-template-rows:auto auto auto 1fr;gap:16px;max-width:1240px;margin:auto;padding:24px 16px}
 .play .wrap,.play .teams{display:contents}.play #tabs{grid-area:1/1/2/4;width:100%;margin:0;padding:0}.play #net{grid-area:2/1/3/4}.play .stage{grid-area:3/2;padding:0}.play #dock{grid-area:4/2;margin:0;align-self:start}
 .play .team{grid-area:3/1/5/2}.play .team+.team{grid-area:3/3/5/4}.play .lot{min-height:290px}}
+#hk{border:2px solid #c9a035;border-radius:16px;background:var(--pan);color:var(--ink);padding:18px;width:min(440px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto}#hk::backdrop{background:#000b}
+#hk form{display:grid;gap:12px}#hk ol{margin:0;padding-left:22px}#hk li{padding:4px 0}#hk a{color:var(--gold);display:inline-block;padding:6px 0}#hk input{width:100%;min-height:48px;border:1px solid #33475f;border-radius:10px;padding:8px 12px;background:#090f1a}#hkm:empty{display:none}#hkm{font-weight:700;color:var(--gold)}
 </style></head><body>
 <header id="brand"><b>Var mısın?</b><span>İki kişilik 16 oyun</span></header>
 <nav id="tabs" aria-label="Oyunlar"></nav>
@@ -1145,7 +1147,7 @@ Yalnızca şu JSON'u döndür, metinler sade Türkçe olsun ve her biri 200 kara
 const yemek={n:"Yemeğini inşa et",sub:"8 malzeme, 20'şer dolar, herkes 4 malzeme alır",sl:4,lb:"Taban: ",hd:"Şefin kararı",
  line:V=>`${esc(V.cn)}, tabanı ${esc(V.taban)}`,
  rules:["Bir yemek seçilir, tabanı ikinizde de hazırdır. Açık arttırmaya sırayla 8 malzeme çıkar ve hepsi açıktır.","Başta zar atılır, yüksek atan başlar. Sırası gelen en az 1$ ile teklif açmak zorundadır.","İyi malzemeyi satın al, yemeği bozacak malzemeyi para verip rakibinin tabağına koy. İkisinde de son teklifi veren öder.","Oyun 4-4 biter. Sonda yapay zekâ şef iki yemeği tadar ve kazananı seçer."],
- end:["Yemekler hazır","Şef tadıma başlasın","Şef tadıyor...","Yapay zekâ şef iki yemeği karşılaştırır ve kazananı seçer. İlk seferde izin isteyebilir."],
+ end:["Yemekler hazır","Şef tadıma başlasın","Şef tadıyor...","Yapay zekâ şef iki yemeği karşılaştırır ve kazananı seçer."],
  prompt:G=>`Sen iki kişilik bir yemek yapma oyununun esprili ama tarafsız şefisin. İki oyuncu aynı yemeği aynı tabanla hazırladı ve açık arttırmada dörder malzeme aldı.
 Yemek: ${G.cn}
 Taban: ${G.taban}
@@ -1159,7 +1161,7 @@ const tatil={n:"Tatil planla",sub:"Yer, konaklama, ulaşım ve aktivite için 20
  line:V=>`${esc(V.cn)}: ${esc(V.taban)}`,
  deck:c=>shuf(c.k.flatMap(k=>shuf(c.d.filter(x=>x.f[0][0]==k)).slice(0,2))).map(x=>({n:x.n,f:x.f,h:0})),
  rules:["Bir tatil türü seçilir. Açık arttırmaya sırayla 8 parça çıkar: 2 yer, 2 konaklama, 2 ulaşım ve 2 aktivite. Hepsi açıktır.","Başta zar atılır, yüksek atan başlar. Sırası gelen en az 1$ ile teklif açmak zorundadır.","Planına uyanı satın al, uymayanı para verip rakibinin tatiline koy. İkisinde de son teklifi veren öder.","Oyun 4-4 biter. Eksik kalan şey de tatili bozar: konaklaman yoksa hakem bunu görür. Kazananı yapay zekâ seçer."],
- end:["Tatiller hazır","Tatilleri karşılaştır","Bavullar açılıyor...","Yapay zekâ iki tatili hayal eder ve kazananı seçer. İlk seferde izin isteyebilir."],
+ end:["Tatiller hazır","Tatilleri karşılaştır","Bavullar açılıyor...","Yapay zekâ iki tatili hayal eder ve kazananı seçer."],
  prompt:G=>`Sen iki kişilik bir tatil planlama oyununun esprili ama tarafsız hakemisin. İki oyuncu aynı tür tatil için açık arttırmada dörder parça topladı.
 Tatil türü: ${G.cn} (${G.taban})
 Tatil 1:
@@ -1171,7 +1173,7 @@ ${ls(G,1,1)}
 const kahraman={n:"Süper kahraman takımı",sub:"10 güç, 20'şer dolar, sonda büyük dövüş",sl:5,lb:"",hd:"Dövüş bitti",
  line:V=>`Dövüş yeri: ${esc(V.cn)}`,
  rules:["Bir dövüş yeri seçilir. Açık arttırmaya sırayla 10 güç çıkar ve hepsi açıktır. Bazıları çok güçlü, bazıları tamamen işe yaramazdır.","Başta zar atılır, yüksek atan başlar. Sırası gelen en az 1$ ile teklif açmak zorundadır.","İşine yarayan gücü satın al, saçma olanı para verip rakibinin takımına koy. İkisinde de son teklifi veren öder.","Oyun 5-5 biter. Sonda yapay zekâ iki takımı seçtiğiniz yerde dövüştürür ve kazananı açıklar."],
- end:["Takımlar hazır","Dövüş başlasın","Dövüş sürüyor...","Yapay zekâ iki takımı dövüştürür ve kazananı açıklar. İlk seferde izin isteyebilir."],
+ end:["Takımlar hazır","Dövüş başlasın","Dövüş sürüyor...","Yapay zekâ iki takımı dövüştürür ve kazananı açıklar."],
  prompt:G=>`Sen iki kişilik bir süper kahraman oyununun heyecanlı ama tarafsız anlatıcısısın. Her takımda beş kahraman var ve her birinin tek bir gücü var.
 Dövüş yeri: ${G.cn} (${G.taban})
 Takım 1'in güçleri:
@@ -1240,7 +1242,7 @@ const kadro={n:"Kadro düellosu",sub:"Sırayla seçip 11 kurun, hakem maçı oyn
  loose:/^z1$/,
  paint(V,{nm,me}){const mine=me==null||me===V.turn,k=NEED.find(x=>x[0]==V.pos),h=V.p[V.turn].items.filter(x=>x.s==POS[V.pos]).length;
   return{cls:V.turn,big:"",tag:`${nm(V.turn)} seçiyor<b>${POS[V.pos]}</b>${h} / ${k[1]} seçildi`,dock:`<div class="row top"><h2>${me==null?"Sıra: "+nm(V.turn):mine?"Sıra sende":"Sıra rakipte"}</h2>${clock(V)}</div><div class="opts">${V.pool.map((n,i)=>btn("c"+i,esc(n),"",!mine)).join("")}</div>`}},
- end:["Kadrolar hazır","Maç başlasın","Maç oynanıyor...","Yapay zekâ hakem iki kadroyu maça çıkarır. İlk seferde izin isteyebilir."],
+ end:["Kadrolar hazır","Maç başlasın","Maç oynanıyor...","Yapay zekâ hakem iki kadroyu maça çıkarır."],
  ask(S){if(S.ph!="end"||S.j)return null;const L=i=>S.sq[i].map(x=>`${x[0]} (${POS[x[1]]})`).join(", ");return{
   text:`Sen iki kişilik bir kadro kurma oyununun tarafsız hakemi ve maç anlatıcısısın. Aşağıdaki iki 11 hayali bir maçta karşılaşıyor. Oyuncuları kariyerlerinin en iyi dönemindeki halleriyle düşün. Mevki dengesi, savunma, orta saha ve gol gücünü karşılaştır; takım sırası kararı etkilemesin. Güçlü kadro genelde kazansın, gerçekten denkse berabere bitebilir. Bu bir oyun, gerçek kişiler hakkında kırıcı ya da özel hayatla ilgili bir şey yazma.
 Takım 1: ${L(0)}
@@ -1394,6 +1396,38 @@ const inv=/^#oda-([a-z0-9]{4})$/i.exec(location.hash)?.[1];
 if(inv)addEventListener("DOMContentLoaded",()=>{let s=null;try{s=JSON.parse(sessionStorage.muz_sess||"null")}catch{}if(s?.me!=null)return;
  document.getElementById("o-way-online")?.click();const c=document.getElementById("code");if(c){c.value=inv.toUpperCase();c.dispatchEvent(new Event("input",{bubbles:true}));c.scrollIntoView({block:"center"})}});}
 
+// Claude dışındaki sürümün yapay zekâ hakemi. Oyuncunun kendi Gemini anahtarıyla doğrudan Google'a sorar.
+// Anahtar yalnızca bu tarayıcıda (localStorage) durur, odaya ve bağlantılara yazılmaz.
+{const API="https://generativelanguage.googleapis.com/v1beta/",KEY="vm_hakem",MODELS=["gemini-flash-latest","gemini-flash-lite-latest"];
+let ses="";const get=()=>{try{return localStorage[KEY]||ses}catch{return ses}},set=k=>{ses=k;try{k?localStorage[KEY]=k:localStorage.removeItem(KEY)}catch{}};
+const call=async(path,key,body)=>{let r;const c=new AbortController,t=setTimeout(()=>c.abort(),45000);
+ try{r=await fetch(API+path,{method:body?"POST":"GET",headers:{"x-goog-api-key":key,...(body?{"content-type":"application/json"}:{})},body:body&&JSON.stringify(body),signal:c.signal,referrerPolicy:"no-referrer"});const j=await r.json().catch(()=>({}));
+  if(r.ok)return j;const why=JSON.stringify(j);throw{code:/API_KEY_INVALID|API key not valid|API key expired/i.test(why)||r.status==401||r.status==403?"not_granted":r.status==429||r.status==503?"rate_limited":r.status==404?"no_model":"bad"}}
+ catch(e){throw e?.code&&typeof e.code=="string"?e:{code:"net"}}finally{clearTimeout(t)}};
+const read=j=>{const t=(j.candidates?.[0]?.content?.parts||[]).filter(p=>!p.thought).map(p=>p.text||"").join(""),a=t.indexOf("{"),b=t.lastIndexOf("}");try{return JSON.parse(t.slice(a,b+1))}catch{throw{code:"bad"}}};
+const label=()=>{const b=document.getElementById("hkb");if(b)b.textContent=window.hakem.text()};
+let dlg;
+const show=msg=>{if(!dlg){dlg=document.createElement("dialog");dlg.id="hk";dlg.setAttribute("aria-labelledby","hkt");dlg.innerHTML=`<form><h2 id="hkt">Yapay zekâ hakem</h2>
+<p>Hakem, Google'ın Gemini yapay zekâsını kullanır. Ücretsiz bir anahtar gerekir ve bunu bir kez yaparsın.</p>
+<ol><li><a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer">Google AI Studio</a> sayfasını aç ve Google hesabınla gir.</li><li><b>Create API key</b> düğmesine bas ve anahtarı kopyala.</li><li>Buraya yapıştırıp kaydet.</li></ol>
+<label for="hki">Anahtar</label><input id="hki" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Anahtarı buraya yapıştır">
+<p id="hkm" role="status"></p>
+<button class="go sm" id="hks">Kaydet</button><button type="button" id="hkd">Anahtarı sil</button><button type="button" id="hkx">Kapat</button>
+<p class="note">Anahtar yalnızca bu telefonda saklanır, rakibine gitmez. Kimseyle paylaşma. Oyundaki adlar ve parçalar Google'a gönderilir. Ücretsiz kullanımda Google bunları ürünlerini geliştirmek için kullanabilir.</p></form>`;document.body.append(dlg);
+  const q=i=>dlg.querySelector(i),say=t=>q("#hkm").textContent=t;
+  q("#hkx").onclick=()=>dlg.close();q("#hkd").onclick=()=>{set("");q("#hki").value="";q("#hkd").hidden=true;say("Anahtar silindi.");label()};
+  q("form").onsubmit=async e=>{e.preventDefault();const k=q("#hki").value.trim();if(!k)return say("Önce anahtarı yapıştır.");if(!/^[\w.\-]{20,200}$/.test(k))return say("Bu bir anahtara benzemiyor. Tamamını kopyaladığından emin ol.");
+   q("#hks").disabled=true;say("Anahtar deneniyor...");try{await call("models?pageSize=1",k);set(k);q("#hki").value="";label();dlg.close()}catch(x){say(x.code=="net"?"Google'a ulaşılamadı. İnternetini kontrol et.":x.code=="not_granted"?"Google bu anahtarı kabul etmedi. Yeniden kopyala.":"Anahtar şu an denenemedi. Biraz sonra tekrar dene.")}q("#hks").disabled=false}}
+ dlg.querySelector("#hkm").textContent=msg||"";dlg.querySelector("#hkd").hidden=!get();if(!dlg.open)dlg.showModal()};
+const json=async text=>{const key=get();if(!key){show();throw{code:"not_granted"}}
+ const body={contents:[{role:"user",parts:[{text}]}],generationConfig:{responseMimeType:"application/json"}};let last;
+ try{for(const m of MODELS)try{return read(await call(`models/${m}:generateContent`,key,body))}catch(e){last=e;if(e.code=="not_granted"||e.code=="net")throw e}
+  if(last.code=="no_model"){const L=(await call("models?pageSize=200",key)).models||[],m=L.filter(x=>/gemini.*flash/.test(x.name)&&!/image|tts|live|audio|embed/.test(x.name)&&x.supportedGenerationMethods?.includes("generateContent")).at(-1);if(m)return read(await call(m.name+":generateContent",key,body))}
+  throw last}catch(e){if(e.code=="not_granted")show("Google anahtarı kabul etmedi. Yenisini oluşturup yapıştır.");throw e}};
+window.hakem={text:()=>get()?"Anahtar kayıtlı, değiştir":"Hakemi kur (ücretsiz)",show};
+const old=window.claude.use;window.claude={use:async n=>n=="sample"?{json}:old(n)};
+addEventListener("click",e=>{if(e.target.closest?.("#hkb"))show()})}
+
 {
 const SLOTS=5,LOTS=SLOTS*2,MONEY=20;
 const $=i=>document.getElementById(i),esc=s=>String(s??"").replace(/[&<>"']/g,c=>`&#${c.charCodeAt()};`);
@@ -1505,7 +1539,7 @@ async function judge(){
  try{
   const sample=await window.claude?.use?.("sample");if(!sample)throw{code:"not_granted"};
   j=q.parse(await sample.json(q.text,{cache:false}),cut);
- }catch(e){err=e?.code=="rate_limited"?"Hakem şu an çok yoğun. Biraz bekleyip tekrar dene.":e?.code=="not_granted"?"Bu sürümde yapay zekâ hakem yok. Kazananı siz seçin.":"Hakem karar veremedi. Tekrar dene."}
+ }catch(e){err=e?.code=="rate_limited"?"Hakem şu an cevap veremiyor. Bir dakika sonra tekrar dene. Sürerse bugünkü ücretsiz hakkın dolmuş olabilir.":e?.code=="not_granted"?"Hakem için ücretsiz bir anahtar gerekiyor. Ekledikten sonra hakem düğmesine tekrar bas.":"Hakem karar veremedi. Tekrar dene."}
  if(S!==G)return;G.busy=false;S.fx="";if(j)q.done(j);else G.err=err;commit()}
 
 // ---- Tıklamalar ----
@@ -1656,7 +1690,7 @@ function paint(){
    dock.innerHTML=[0,1].map(i=>j.t?.[i]?`<h3 class="c${i}">${nm(i)} (Takım ${i+1})</h3><p class="say">${esc(j.t[i])}</p>`:"").join("")+(more[V.g]?.foot?more[V.g].foot(V):"")+(nx&&!over?`<p class="note">Sıradaki oyun: ${ALL[nx[0]]?.n||""}. Puanlar ${sc2}.</p>`:"")+(host?`<div class="row acts">${btn("again",V.m.len==1?"Tekrar oyna":over?(V.m.q?"Yeni turnuva":"Yeni seri"):V.m.q?"Sıradaki oyun":`${V.m.g+1}. oyuna geç`)}${btn("setup",V.m.len>1&&!over?(V.m.q?"Turnuvayı bitir":"Seriyi bitir"):"Ayarlara dön")}</div>`:wait)}
   else{const E=more[V.g]?.end;tag.innerHTML=`${E?E[0]:"Seçimler bitti"}<b>${V.busy?(E?E[2]:"Hakem inceliyor..."):"Söz hakemde"}</b>${esc(V.cn)}`;
    dock.innerHTML=!host?`<p class="note">${V.busy?"Yapay zekâ iki takımı karşılaştırıyor.":"Oda sahibi hakemi çağıracak."}</p>`:
-   `${btn("judge",V.busy?"İki takım karşılaştırılıyor":E?E[1]:"Hakem kararını ver","go ref",V.busy)}${V.err?manual():`<p class="note">${E?E[3]:"Yapay zekâ iki takımı kategoriye göre karşılaştırır ve kazananı seçer. İlk seferde izin isteyebilir."}</p>`}`}
+   `${btn("judge",V.busy?"İki takım karşılaştırılıyor":E?E[1]:"Hakem kararını ver","go ref",V.busy)}${V.err?manual():`<p class="note">${E?E[3]:"Yapay zekâ iki takımı kategoriye göre karşılaştırır ve kazananı seçer."}</p>`}`}
  }}
 // Yalnızca bu ekranda duran, gönderilmemiş seçim ve yazı
 let tmp={k:null},sent=null;
@@ -1691,6 +1725,7 @@ ${O.game!="auc"&&O.game!="hilo"?"":grp(O.game=="auc"?"Kör özellik":"Karşıla�
 ${grp("Süre",seg("secs",[[0,"Süresiz"],[15,"15 saniye"],[30,"30 saniye"]]))}
 ${G.coop||O.game=="turnuva"?"":grp("Maç",seg("len",[[1,"Tek oyun"],[3,"3 oyunluk seri"],[5,"5 oyunluk seri"]]))}
 ${grp("Ses",seg("snd",[[true,"Açık"],[false,"Kapalı"]]))}
+${grp("Yapay zekâ hakem",`<div class="row"><button class="cat" id="hkb">${hakem.text()}</button></div>`)}
 <button class="go" id="go" data-a="start" ${host&&!net.on?"disabled":""}>${host&&!net.on?"Rakip bekleniyor":"Oyunu başlat"}</button>`;
  return`<div class="setup">${host?"":`<div class="ways">${seg("way",[["local","Aynı cihaz"],["online","Ayrı telefonlar"]])}</div>`}
 <div class="names ${on||host?"one":""}">${on||host?nameBox(0,"Adın"):nameBox(0,"1. oyuncunun adı")+nameBox(1,"2. oyuncunun adı")}</div>${on||host?room:""}${on&&!host?"":rest}
