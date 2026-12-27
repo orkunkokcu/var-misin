@@ -60,6 +60,7 @@ h1,h2,h3,p,ul{margin:0}h1,h2{font-weight:900;line-height:1.1}
 summary{cursor:pointer;font-weight:700;font-size:17px;min-height:48px;display:flex;align-items:center;border-top:1px solid #2b3b52}summary::before{content:"+";width:1.2em;color:var(--gold);font-weight:900}[open]>summary::before{content:"–"}
 .path{list-style:none;padding:0;margin:12px 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:8px;text-align:start}.path li{border:1px solid #6b5820;border-radius:10px;padding:8px 10px;min-height:66px;display:flex;flex-direction:column;justify-content:center}.path small{font-size:13px;color:#7fe3a1}.path li b{font-size:17px;margin:0;color:var(--ink)}.path .new{border:2px solid var(--gold)}
 .lies{margin:10px 0 0;padding-left:26px;text-align:start}.lies li{padding:7px 0;border-top:1px solid #6b5820}.opts.one{grid-template-columns:1fr}.opts.one button{text-align:start}
+.xg{display:grid;grid-template-columns:minmax(0,.98fr) repeat(3,minmax(0,1fr));gap:6px;margin-bottom:14px}.xg>b{font-size:12.5px;letter-spacing:-.01em;line-height:1.15;display:grid;place-items:center;text-align:center;overflow-wrap:anywhere;padding:4px 0}.xg button{min-height:74px;padding:3px;font-size:12px;letter-spacing:-.01em;line-height:1.15;overflow-wrap:anywhere;opacity:1}.xg small{color:var(--mute);font-weight:500}.xg [aria-pressed=true]{border:3px solid var(--gold);background:#3a3010}.xg .o0{background:#1c5796;border-color:var(--blue);color:#fff}.xg .o1{background:#8f2a2f;border-color:var(--red);color:#fff}.xg .o2{background:#0a111c;color:var(--mute)}.xg .ex{background:none;border-style:dashed;color:var(--mute);font-weight:500}.xg .last{box-shadow:0 0 0 2px #fff}.xg .ln{box-shadow:0 0 0 3px var(--gold)}
 .pitch{margin-top:14px;padding:12px 4px;border-radius:14px;border:2px solid #5da97a;background:repeating-linear-gradient(#1c6b3a 0 56px,#185f33 56px 112px);display:grid;gap:8px}.pitch>div{display:flex;justify-content:space-evenly}.pitch button{flex:1 1 0;max-width:110px;background:none;border:0;padding:2px;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:12px;line-height:1.15;opacity:1;color:#fff}.pitch i{font-style:normal;width:40px;height:40px;flex:none;border-radius:50%;display:grid;place-items:center;background:#0b1626;border:2px solid #dfe7f2;font-size:17px;font-weight:900}.pitch span{background:#0b1626;border-radius:6px;padding:2px 5px;max-width:100%;overflow-wrap:anywhere}.pitch [aria-pressed=true] i{background:var(--gold);color:#1a1403}.pitch .o0 i{background:var(--blue);color:#06121f}.pitch .o1 i{background:var(--red);color:#1f0606}.pitch .o2 i{background:#6b7688}.pitch .last span{outline:2px solid var(--gold)}.pitch+.acts{margin-top:14px}
 .emo{font-size:clamp(44px,13vw,72px);line-height:1.25;margin:8px 0}.tag b.q{font-size:clamp(22px,5.5vw,32px);line-height:1.2}
 .msg{font-weight:700;margin:0 0 10px}.lab input{display:block;width:100%;min-height:48px;margin-top:6px;border:1px solid #33475f;border-radius:10px;padding:8px 12px;background:#090f1a}
@@ -95,7 +96,7 @@ summary{cursor:pointer;font-weight:700;font-size:17px;min-height:48px;display:fl
 #hk{border:2px solid #c9a035;border-radius:16px;background:var(--pan);color:var(--ink);padding:18px;width:min(440px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto}#hk::backdrop{background:#000b}
 #hk form{display:grid;gap:12px}#hk ol{margin:0;padding-left:22px}#hk li{padding:4px 0}#hk a{color:var(--gold);display:inline-block;padding:6px 0}#hk input{width:100%;min-height:48px;border:1px solid #33475f;border-radius:10px;padding:8px 12px;background:#090f1a}#hkm:empty{display:none}#hkm{font-weight:700;color:var(--gold)}
 </style></head><body>
-<header id="brand"><b>Var mısın?</b><span>İki kişilik 16 oyun</span></header>
+<header id="brand"><b>Var mısın?</b><span>İki kişilik 17 oyun</span></header>
 <nav id="tabs" aria-label="Oyunlar"></nav>
 <div id="net" hidden></div>
 <div class="stage" id="stage"><div class="lot"><div id="medal"></div><div class="tag" id="tag" aria-live="polite"></div></div><div class="dots" id="dots" aria-hidden="true"></div></div>
@@ -1015,6 +1016,7153 @@ Object.assign(window.CATS,{"qc": {"n": "Dünya ve yapılar", "g": "Soru konusu",
 
 </script>
 <script>
+// Futbol XOX verisi: futbolcu|kulüpleri|ülkeleri|tanınırlık|öteki yazılışı. Kaynak: Wikidata, tanınırlığa göre sıralı.
+window.XD={"c": ["Galatasaray", "Fenerbahçe", "Beşiktaş", "Trabzonspor", "Real Madrid", "Barcelona", "Atlético Madrid", "Sevilla", "Valencia", "Manchester United", "Manchester City", "Liverpool", "Chelsea", "Arsenal", "Tottenham", "Juventus", "Milan", "Inter", "Roma", "Napoli", "Lazio", "Fiorentina", "Bayern Münih", "Borussia Dortmund", "Bayer Leverkusen", "Paris Saint-Germain", "Marsilya", "Lyon", "Monaco", "Ajax", "PSV", "Porto", "Benfica", "Everton", "Newcastle United", "Başakşehir"], "u": ["Türkiye", "Brezilya", "Arjantin", "Fransa", "İspanya", "İtalya", "Almanya", "Hollanda", "Portekiz", "İngiltere", "Belçika", "Hırvatistan", "Nijerya", "Senegal", "Fildişi Sahili", "Kamerun", "Uruguay", "Kolombiya", "Sırbistan", "Polonya", "Danimarka", "İsveç", "Gana", "Fas", "Romanya", "Bosna-Hersek", "Çekya", "Şili", "İsviçre", "Norveç", "Avusturya", "ABD", "Cezayir", "Mali"]};
+window.XD.p=`Lionel Messi|5p|2|228
+Cristiano Ronaldo|49f|8|215
+Diego Maradona|57j|2|177
+Neymar|5p|1|160
+Zinedine Zidane|4f|3|148
+David Beckham|49gp|9|140
+Kylian Mbappé|4ps|3|135
+Johan Cruyff|5t|7|129
+Francesco Totti|i|5|126
+Ronaldo|45ghu|1|125
+Zlatan Ibrahimović|59fghpt|l|120
+Franz Beckenbauer|m|6|116
+Ronaldinho|5gp|1|115
+Luka Modrić|4eg|b|114
+Gianluigi Buffon|fp|5|114
+Luis Suárez|56bt|g|113
+Karim Benzema|4r|3|108
+Mesut Özil|14dz|6|107
+Robert Lewandowski|5mn|j|106
+Andrés Iniesta|5|4|105
+Thierry Henry|5dfs|3|104
+Frank Lampard|ac|9|104
+Michel Platini|f|3|104
+Lamine Yamal|5|4|103
+Miroslav Klose|km|6|102
+Iker Casillas|4v|4|101
+Antoine Griezmann|56|3|101
+Wayne Rooney|9x|9|101
+Kaká|4g|1|100
+Robin van Persie|19d|7|99
+Erling Haaland|an|t|99
+Harry Kane|em|9|99
+Manuel Neuer|m|6|99
+Steven Gerrard|b|9|97
+Josep Guardiola|5i|4|96|Pep Guardiola
+Xavi|5|4|96|Xavi Hernández
+Thomas Müller|m|6|96
+Eusébio|w|8|95
+Ferenc Puskás|4|4|94
+Kevin De Bruyne|acj|a|94
+Didier Drogba|0cq|e|93
+Eden Hazard|4c|a|93
+Arjen Robben|4cmu|7|93
+Paul Pogba|9fs|3|93
+Sadio Mané|bm|d|93
+James Rodríguez|4msvx|h|92
+Fernando Torres|6bcg|4|92
+Mario Balotelli|abghq|5|92
+Lukas Podolski|0dhm|6|91
+Alfredo Di Stéfano|4|24h|91
+Samuel Eto'o|45chx|f|91
+Gerard Piqué|59|4|91
+Roberto Baggio|fghl|5|91
+Carlo Ancelotti|gi|5|91
+Gerd Müller|m|6|91
+Sergio Ramos|47p|4|90
+Sergio Agüero|56a|2|90
+Franck Ribéry|0lmq|3|89
+Romelu Lukaku|19chijx|a|89
+Gary Lineker|5ex|9|89
+Olivier Giroud|cdg|3|89
+Marco van Basten|gt|7|89
+Thibaut Courtois|46c|a|88
+Xabi Alonso|4bm|4|88
+Marcus Rashford|59|9|88
+Julio Iglesias|4|4|87
+Diego Forlán|69h|g|87
+Alessandro Del Piero|f|5|87
+Philipp Lahm|m|6|87
+Toni Kroos|4mo|6|86
+Ousmane Dembélé|5np|3|86
+Cesc Fàbregas|5cds|4|86
+Edinson Cavani|89jp|g|86
+Andrea Pirlo|fgh|5|86
+Ángel Di María|49fpw|2|85
+David Villa|568|4|85
+Dani Alves|57fp|1|85|Daniel Alves
+Fabio Cannavaro|4fhj|5|84
+Hugo Lloris|er|3|84
+Roberto Carlos|14h|1|83
+Vinicius Júnior|4|1|83
+Raúl González Blanco|4|4|83|Raúl
+Bobby Charlton|9|9|83
+Michael Ballack|cmo|6|83
+Paolo Maldini|g|5|83
+Oliver Kahn|m|6|83
+David de Gea|69l|4|82
+Jude Bellingham|4n|9|81
+Sergio Busquets|5|4|81
+Éric Cantona|9q|3|81
+John Terry|c|9|81
+Michael Owen|49by|9|80
+Luís Figo|45h|8|80
+Casemiro|49v|1|80
+Marcelo Vieira|4|1|80
+Ivan Rakitić|57|b|80
+Romário|58tu|1|80
+Paulo Dybala|fi|2|80
+Jordi Alba|58|4|79
+Rivaldo|5g|1|79
+Carles Puyol|5|4|79
+Didier Deschamps|8cfq|3|79
+Jérôme Boateng|amr|6|79
+Riyad Mahrez|a|w|79
+Wesley Sneijder|04ht|7|78
+Raphaël Varane|49|3|78
+Nemanja Vidić|9h|i|78
+Edwin van der Sar|9ft|7|78
+Hernán Crespo|cghk|2|78
+Marco Reus|n|6|78
+Louis van Gaal|t|7|78
+N'Golo Kanté|1c|3|77
+Robinho|4agz|1|77
+Yaya Touré|5as|e|77
+David Silva|8a|4|77
+Jordan Henderson|bct|9|77
+Dennis Bergkamp|dht|7|77
+Jürgen Klinsmann|ehms|6|77
+Mario Götze|mnu|6|77
+Pepe|24v|8|76
+Gonzalo Higuaín|4cfgj|2|76
+Ruud van Nistelrooy|49u|7|76
+Sami Khedira|4f|6|76
+Arturo Vidal|5fhm|r|76
+Philippe Coutinho|5bhm|1|76
+Rodri|56a|4|76
+Mario Mandžukić|6fgm|b|76
+Diego Godín|6h|g|76
+Bastian Schweinsteiger|9m|6|76
+Carlos Tévez|9af|2|76
+Raheem Sterling|abcd|9|76
+Juan Mata|089c|4|75
+Pepe Reina|5bgjkm|4|75
+Alexis Sánchez|579dhq|r|75
+Rio Ferdinand|9|9|75
+Ruud Gullit|cgu|7|75
+Thiago Emiliano da Silva|cgpv|1|75|Thiago Silva
+Petr Čech|cd|q|75
+Mats Hummels|imn|6|75
+Alan Shearer|y|9|75
+Nani|189k|8|74
+Achraf Hakimi|4hnp|n|74
+Lilian Thuram|5fs|3|74
+Víctor Valdés|59|4|74
+Virgil van Dijk|b|7|74
+Alisson|bi|1|74|Alisson Becker
+Javier Mascherano|5b|2|73
+Diego Costa|6c|14|73
+Diogo Jota|6bv|8|73
+Harry Maguire|9|9|73
+Paul Scholes|9|9|73
+Patrick Vieira|adfgh|3|73
+Kevin Keegan|by|9|73
+Ashley Cole|cdi|9|73
+David Luiz|cdpw|1|73
+Giorgio Chiellini|fil|5|73
+Arda Turan|056z|0|72
+Mario Gómez|2lm|6|72
+Wojciech Szczęsny|5dfi|j|72
+Roberto Firmino|b|1|72
+Bukayo Saka|d|9|72
+Ivan Perišić|ehmnu|b|72
+Javier Zanetti|h|2|72
+Álvaro Morata|046cfg|4|71
+Leonardo Bonucci|1fgh|5|71
+Álvaro Arbeloa|4b|4|71
+Mikel Arteta|5dpx|4|71
+Deco|5cvw|8|71
+Pedri|5|4|71
+Bruno Fernandes|9|8|71
+Xherdan Shaqiri|bhmr|s|71
+Paolo Rossi|fg|5|71
+Joshua Kimmich|m|6|71
+Nicolas Anelka|14abcdfp|3|70
+Dani Carvajal|4o|4|70
+Michael Laudrup|45fkt|k|70
+Klaas-Jan Huntelaar|4gtu|7|70
+Ferran Torres|58ap|4|70
+Mario Kempes|8|2|70
+Ashley Young|9hx|9|70
+Michael Carrick|9e|9|70
+Christian Eriksen|9eht|k|70
+André Schürrle|cno|6|70
+David Trezeguet|fs|3|70
+Frank Rijkaard|gt|7|70
+Edin Džeko|1ahil|p|69
+Luis Enrique|45|4|69
+Marc-André ter Stegen|5t|6|69
+Ronald Koeman|5tu|7|69
+Memphis Depay|569ru|7|69
+Éric Abidal|5rs|3|69
+Patrice Évra|9fqs|3|69
+Vincent Kompany|a|a|69
+Gabriel Batistuta|hil|2|69
+Dunga|l|1|69
+Raúl Albiol|48j|4|68
+David Alaba|4m|u|68
+Samuel Umtiti|5r|3|68
+Diego Simeone|67hk|2|68
+Dino Zoff|fj|5|68
+Salvatore Schillaci|fh|5|68
+Radamel Falcao|069csv|h|67
+İlkay Gündoğan|05an|6|67
+Gheorghe Hagi|045|o|67
+Arda Güler|14|0|67|Αrda Güler
+Rafael van der Vaart|4et|7|67
+Clarence Seedorf|4ght|7|67
+Federico Valverde|4|g|67
+Gavi|5|4|67
+Dejan Lovren|br|b|67
+Kai Havertz|cdo|6|67
+Theo Walcott|dx|9|67
+Per Mertesacker|d|6|67
+Jens Lehmann|dgn|6|67
+Filippo Inzaghi|fg|5|67
+Giuseppe Meazza|fgh|5|67
+Julian Draxler|pw|6|67
+Guus Hiddink|u|7|67
+Hulk|v|1|67
+Jordan Pickford|x|9|67
+Dirk Kuyt|1b|7|66
+Mikel John Obi|3c|c|66
+Isco Suarez|478|4|66|Isco
+Antonio Rüdiger|4ci|6|66
+Davor Šuker|47d|b|66
+Michael Essien|4cgr|m|66
+Ansu Fati|5s|4|66
+César Azpilicueta|67cq|4|66
+Julián Álvarez|6a|2|66
+Samir Nasri|7adq|3|66
+Shkodran Mustafi|8dx|6|66
+Luke Shaw|9|9|66
+Ole Gunnar Solskjær|9|t|66
+Gianluigi Donnarumma|agp|5|66
+Declan Rice|d|9|66
+Fredrik Ljungberg|d|l|66|Freddie Ljungberg
+Lautaro Martínez|h|2|66
+Roberto Mancini|k|5|66
+Mauro Icardi|0hp|2|65
+Dele Alli|2ex|9|65
+Ricardo Quaresma|25chv|8|65
+Thiago Alcántara|5bm|4|65
+Jesús Navas|7a|4|65
+Bebeto|7|1|65
+Gary Neville|9|9|65
+Peter Schmeichel|9a|k|65
+Phil Foden|a|9|65
+Cole Palmer|ac|9|65
+Jamie Carragher|b|9|65
+Divock Origi|bg|a|65
+Branislav Ivanović|c|i|65
+Emiliano Martínez|cd|2|65
+Pavel Nedvěd|fk|q|65
+Antonio Conte|f|5|65
+Gennaro Gattuso|g|5|65
+Cafu|gi|1|65
+Alberto Gilardino|gl|5|65
+Karl-Heinz Rummenigge|hm|6|65
+Bruno Alves|1v|8|64
+Trent Alexander-Arnold|4b|9|64
+Fábio Coentrão|4sw|8|64
+Nacho|4|4|64
+Ricardo Carvalho|4csv|8|64
+Martin Ødegaard|4d|t|64
+Thomas Vermaelen|5dit|a|64
+Danny Welbeck|9cd|9|64
+Sergio Romero|9s|2|64
+Joe Hart|ae|9|64
+Kasper Schmeichel|a|k|64
+Bacary Sagna|ad|3|64
+Willian Borges da Silva|cd|1|64|Willian
+Santi Cazorla|d|4|64
+Júlio César Soares Espíndola|hw|1|64|Júlio César
+Daniele De Rossi|i|5|64
+Claudio Ranieri|i|5|64
+Jakub Błaszczykowski|ln|j|64
+Frederico Chaves Guedes|r|1|64|Fred
+Leroy Sané|0am|6|63
+Kevin-Prince Boateng|25egln|m|63
+Ciro Immobile|27fkn|5|63
+Vicente del Bosque|4|4|63
+Mateo Kovačić|4ach|b|63
+Bernardo Silva|4asw|8|63
+Paul Breitner|4m|6|63
+Dani Olmo|5|4|63
+Toby Alderweireld|6et|a|63
+Koke Resurrección|6|4|63|Koke
+Leonardo Araújo|8gp|1|63
+Phil Jones|9|9|63
+Fabien Barthez|9qs|3|63
+Marouane Fellaini|9x|a|63
+James Milner|aby|9|63
+Kyle Walker|aeg|9|63
+Fernando Luiz Roza|a|1|63|Fernandinho
+Marcel Desailly|cgq|3|63
+Timo Werner|ce|6|63
+Nicklas Bendtner|df|k|63
+Franco Baresi|g|5|63
+Sócrates|l|1|63
+Michael Olise|m|3|63
+Jamal Musiala|m|6|63
+Leighton Baines|x|9|63
+Kepa Arrizabalaga|4cd|4|62
+Lucas Vázquez|4o|4|62
+Rodrygo|4|1|62
+Eduardo Camavinga|4|3|62
+Patrick Kluivert|58gtuy|7|62
+Thiago Motta|56hp|15|62
+Claudio Bravo|5a|r|62
+João Félix|56cgw|8|62
+Axel Witsel|6nw|a|62
+Maxi Rodríguez|6b|2|62
+Nicolás Otamendi|8avw|2|62
+Cody Gakpo|bu|7|62
+Emre Can|bfmno|6|62
+Oscar dos Santos Emboaba Junior|c|1|62|Oscar
+Jack Wilshere|d|9|62
+Granit Xhaka|do|s|62
+Tomáš Rosický|dn|q|62
+Jan Vertonghen|etw|a|62
+Alessandro Nesta|gk|5|62
+Diego Milito|h|2|62
+Benjamin Pavard|hmq|3|62
+Rudi Völler|ioq|6|62
+Hakim Ziyech|0ct|n|61
+Victor Osimhen|0j|c|61
+Rafael Leão|0g|8|61
+Richarlison|3ex|1|61
+Bojan Krkić|5git|4|61
+Juan Román Riquelme|5|2|61
+João Cancelo|58afhmw|8|61
+Gabriel Jesus|5ad|1|61
+Frenkie de Jong|5t|7|61
+Raphinha|5|1|61
+Fernando Llorente|7efj|4|61
+Chris Smalling|9iv|9|61
+Jadon Sancho|9cn|9|61
+John Stones|ahx|9|61
+Kolo Touré|abd|e|61
+Enzo Fernández|acw|2|61
+Alexander Isak|bny|l|61
+Alexandre Pato|cg|1|61
+Claudio Marchisio|f|5|61
+Fabio Capello|fgi|5|61
+Blaise Matuidi|fp|3|61
+Adrien Rabiot|fgpq|3|61
+Andreas Brehme|hm|6|61
+Marco Verratti|p|5|61
+Dimitri Payet|q|3|61
+Marco Asensio|14p|4|60
+Adil Rami|178gq|3|60
+Claude Makelélé|4cpq|3|60
+Luis Aragonés|46|4|60
+Mark van Bommel|5gmu|7|60
+Ibrahim Afellay|5u|7|60
+Giovanni van Bronckhorst|5d|7|60
+Pedro Rodríguez Ledesma|5cik|4|60|Pedro
+Marcos Rojo|9|2|60
+Federico Chiesa|bfl|5|60
+Luis Díaz|bmv|h|60
+Gary Cahill|c|9|60
+Andrea Barzagli|f|5|60
+Benedikt Höwedes|f|6|60
+Kingsley Coman|fmp|3|60
+Sulley Muntari|gh|m|60
+Marco Materazzi|hkx|5|60
+Rui Patrício|i|8|60
+Lorenzo Insigne|j|5|60
+Dragan Stojković|q|i|60
+Aleksandar Mitrović|y|i|60
+Milan Baroš|0br|q|59
+Hakan Şükür|0h|0|59
+Raul Meireles|1bcv|8|59
+Daniel Sturridge|3abc|9|59
+Florent Malouda|3cr|3|59
+Antonio Cassano|4ghi|5|59
+Marc Cucurella|45c|4|59|Marc Hagit Cucurella
+Henrik Larsson|59|l|59
+Sergi Roberto|5|4|59
+Laurent Blanc|59hjq|3|59
+Anthony Martial|79rs|3|59
+Daley Blind|9mt|7|59
+Tim Howard|9x|v|59
+Jack Grealish|ax|9|59
+Maicon Douglas Sisenando|ahis|1|59|Maicon
+Vedran Ćorluka|aeo|b|59
+Christian Pulisic|cgn|v|59
+Robert Pires|dq|3|59
+Paul Gascoigne|ekxy|9|59
+Rui Costa|glw|8|59
+Hakan Çalhanoğlu|gho|0|59
+Stephan El Shaarawy|gis|5|59
+Landon Donovan|mox|v|59
+Hansi Flick|m|6|59
+Bixente Lizarazu|mp|3|59
+João Moutinho|sv|8|59
+Ryan Babel|02bt|7|58
+Fernando Muslera|0k|g|58
+Miralem Pjanić|25fir|p|58
+Dušan Vlahović|2fl|i|58
+Nuri Şahin|4bn|0|58
+Fernando Gago|48i|2|58
+Aurélien Tchouaméni|4s|3|58
+Edgar Davids|5efght|7|58
+Jules Koundé|57|3|58
+Martín Demichelis|6am|2|58
+Lucas Hernández|6mp|3|58
+Matthijs de Ligt|9fmt|7|58
+Gareth Barry|ax|9|58
+Alexis Mac Allister|b|2|58
+Florian Wirtz|bo|6|58
+William Gallas|cdeq|3|58
+David Ospina|dj|h|58
+Serge Gnabry|dm|6|58
+Viktor Gyökeres|d|l|58
+Eric Dier|ems|9|58
+Jermain Defoe|e|9|58
+Clint Dempsey|e|v|58
+Zbigniew Boniek|fi|j|58
+Douglas Costa|fm|1|58
+Adriano Leite Ribeiro|hil|1|58|Adriano
+Massimiliano Allegri|j|5|58
+Ivica Olić|m|b|58
+Désiré Doué|p|3|58
+Dries Mertens|0ju|a|57
+André Ayew|1q|m|57
+Alex Oxlade-Chamberlain|2bd|9|57
+Raymond Kopa|4|3|57
+Javier Saviola|457sw|2|57
+Esteban Cambiasso|4h|2|57
+Ibrahima Konaté|4b|3|57
+Lucas Digne|5ipx|3|57
+Paulinho|5e|1|57
+Andreas Christensen|5c|k|57
+Filipe Luís Kasmirski|6ct|1|57|Filipe Luís
+Jesse Lingard|9|9|57
+Mason Mount|9c|9|57
+Peter Crouch|be|9|57
+Simon Mignolet|b|a|57
+John Arne Riise|bis|t|57
+Georginio Wijnaldum|bipuy|7|57
+Salomon Kalou|c|e|57
+Nacho Monreal|d|4|57
+Mikel Merino|dny|4|57
+Luca Toni|film|5|57
+Omar Sívori|fj|25|57
+Giovanni Trapattoni|f|5|57
+Fabio Quagliarella|fjl|5|57
+Jean-Pierre Papin|gmq|3|57
+Marko Arnautović|h|u|57
+Ramón Díaz|hjls|2|57
+Daniel Passarella|hl|2|57
+Renato Sanches|impw|8|57
+Careca|j|1|57
+Lionel Scaloni|k|2|57
+Jorge de Amorim Oliveira Campos|mo|1|57|Jorginho
+Leon Goretzka|m|6|57
+Steve Mandanda|q|3|57
+Roger Milla|s|f|57
+Frank de Boer|05t|7|56
+Rüştü Reçber|125|0|56
+Simon Kjær|17gi|k|56
+Marko Marin|37cl|6|56
+Gervinho|3di|e|56
+Ezequiel Garay|48w|2|56
+Danilo Luiz da Silva|4afv|1|56|Danilo
+Walter Samuel|4hi|2|56
+Santiago Bernabéu Yeste|4|4|56
+Jasper Cillessen|58t|7|56
+Gianluca Zambrotta|5fg|5|56
+Héctor Bellerín|5d|4|56
+Nemanja Matić|9cirw|i|56
+Youri Tielemans|9s|a|56
+Juan Sebastián Verón|9chk|2|56
+Aleksandar Kolarov|ahik|i|56
+Glen Johnson|bc|9|56
+Daniel Agger|b|k|56
+Reece James|c|9|56
+Juan Guillermo Cuadrado|cfhl|h|56|Juan Cuadrado
+Łukasz Fabiański|d|j|56
+Arkadiusz Milik|fjoqt|j|56
+Youri Djorkaeff|hps|3|56
+Dejan Stanković|hk|i|56
+Yann Sommer|hm|s|56
+Maarten Stekelenburg|istx|7|56
+Marcos Aoás Corrêa|ip|1|56|Marquinhos
+Holger Badstuber|m|6|56
+Javi Martínez|m|4|56
+Roman Weidenfeller|n|6|56
+Haris Seferović|0lw|s|55
+Vincent Aboubakar|2v|f|55
+Domagoj Vida|2o|b|55
+Fábio Tavares|34bs|1|55|Fabinho
+Thomas Meunier|3np|a|55
+Julen Lopetegui|45|4|55
+José Antonio Reyes|467dw|4|55
+Luka Jović|4glw|i|55
+Brahim Abdelkader Díaz|4ag|4n|55|Brahim Díaz
+Éder Militão|4v|1|55
+Anthony Gordon|5xy|9|55
+Pau Cubarsí|5|4|55
+Kieran Trippier|6aey|9|55
+Christian Vieri|6fghkls|5|55
+Joan Capdevila|6w|4|55
+John Heitinga|6tx|7|55
+Éver Banega|678h|2|55
+Yassine Bounou|67|n|55
+Yannick Ferreira Carrasco|6s|a|55|Yannick Carrasco
+Iago Aspas|7b|4|55
+Owen Hargreaves|9am|9|55
+Ander Herrera|9p|4|55
+Aymeric Laporte|a|4|55
+Joe Cole|bc|9|55
+Emile Heskey|b|9|55
+Djibril Cissé|bkq|3|55
+Ross Barkley|cx|9|55
+Paulo Ferreira|cv|8|55
+Stephan Lichtsteiner|dfk|s|55
+Laurent Koscielny|d|3|55
+Alexandre Lacazette|dr|3|55
+Danny Rose|ey|9|55
+Aaron Lennon|ex|9|55
+Osvaldo Ardiles|ep|2|55
+Moussa Sissoko|ey|3|55
+Lúcio|fhmo|1|55
+Mattia De Sciglio|fgr|5|55
+Leandro Paredes|fip|2|55
+Dida|g|1|55
+Ignazio Abate|gj|5|55
+Gianni Rivera|g|5|55
+Daniele Massaro|gil|5|55
+Philippe Mexès|gi|3|55
+Stefan de Vrij|hk|7|55
+Marcelo Brozović|h|b|55
+Fabián Ruiz|jp|4|55
+Eric Maxim Choupo-Moting|mp|f|55
+Matthias Ginter|n|6|55
+Presnel Kimpembe|p|3|55
+Hatem Ben Arfa|pqry|3|55
+Phil Jagielka|x|9|55
+Nigel de Jong|0agt|7|54
+Hamit Altıntop|04m|0|54
+Robert Enke|15w|6|54
+Victor Moses|1bch|c|54
+Ederson Santana de Moraes|1aw|1|54|Ederson
+André Onana|39ht|f|54
+Jorge Valdano|4|2|54
+Fernando Hierro|4|4|54
+Marcos Llorente|46|4|54
+Martín Cáceres|57fkl|g|54
+Johan Neeskens|5t|7|54
+Emmanuel Petit|5cds|3|54
+Txiki Beguiristain|5|4|54|Txiki Begiristain
+Norberto Murara Neto|58dfl|1|54|Neto
+Paulo Futre|6gqvw|8|54
+Rodrigo De Paul|68|2|54
+Alessandro Florenzi|8gip|5|54
+Teddy Sheringham|9e|9|54
+Rafael Pereira da Silva|9rz|1|54
+Lisandro Martínez|9t|2|54
+Matteo Darmian|9gh|5|54
+Pablo Zabaleta|a|2|54
+Daniel Van Buyten|amq|a|54
+Adam Lallana|b|9|54
+Bradley Barcola|bpr|3|54
+Gianluca Vialli|cf|5|54
+Kalidou Koulibaly|cj|d|54
+Jorginho|cdj|5|54
+Sol Campbell|dey|9|54
+Gilberto Silva|d|1|54
+Bernd Leno|do|6|54
+Gabriel Martinelli|d|1|54
+Hernanes|fhk|1|54
+Medhi Benatia|fimq|n|54
+Manuel Locatelli|fg|5|54
+Riccardo Montolivo|gl|5|54
+Giacinto Facchetti|h|5|54
+Radja Nainggolan|hi|a|54
+Javier Pastore|ip|2|54
+Niko Kovač|mo|b|54
+Jonathan Tah|mo|6|54
+Sepp Maier|m|6|54
+Nuno Mendes|p|8|54
+Jérémy Toulalan|rs|3|54
+Danijel Subašić|s|b|54
+Breel Embolo|s|s|54
+Gerald Vanenburg|tu|7|54
+Yakubu Aiyegbeni|x|c|54|Yakubu
+Nélson Semedo|15w|8|53
+Mathieu Valbuena|1qr|3|53
+Álvaro Negredo|2478a|4|53
+İlhan Mansız|2|0|53
+Denzel Dumfries|4hu|7|53
+Álvaro Odriozola|4lm|4|53
+Theo Hernandez|46g|3|53
+Julio Salinas|56|4|53
+Luuk de Jong|57uvy|7|53
+Ernesto Valverde|5|4|53
+Franck Kessié|5g|e|53
+José María Giménez|6|g|53
+Carlos Marchena|78w|4|53
+Salvatore Sirigu|7jlp|5|53
+Erik Lamela|7ei|2|53
+Pablo Aimar|8w|2|53
+Roberto Ayala|8gj|2|53
+Hélder Postiga|8ekv|8|53
+Wes Brown|9|9|53
+Tomasz Kuszczak|9|j|53
+Anderson Luís de Abreu Oliveira|9lv|1|53|Anderson
+Manuel Akanji|ahn|s|53
+Rúben Dias|aw|8|53
+Rayan Cherki|ar|3|53
+Gaël Clichy|adz|3|53
+Andy Carroll|by|9|53
+Darwin Núñez|bw|g|53
+Adrian Mutu|cfhl|o|53
+Denis Zakaria|cfs|s|53
+Kieran Gibbs|d|9|53
+Sead Kolašinac|dq|p|53
+Nwankwo Kanu|dht|c|53
+David Raya|d|4|53
+Alex Iwobi|dx|c|53
+Rodrigo Bentancur|ef|g|53
+Gunnar Nordahl|gi|l|53
+Yoann Gourcuff|gr|3|53
+Ricardo Rodríguez|gu|s|53
+Jérémy Ménez|gips|3|53
+Giuseppe Bergomi|h|5|53
+Obafemi Martins|hy|c|53
+Matthias Sammer|hn|6|53
+Nicolò Barella|h|5|53
+Seydou Doumbia|iy|e|53
+Paulo Roberto Falcão|i|1|53
+Ezequiel Lavezzi|jp|2|53
+Raphaël Guerreiro|mn|8|53
+Uli Hoeneß|m|6|53
+Kevin Trapp|p|6|53
+Patrick Mboma|p|f|53
+Jordan Ayew|q|m|53
+Jonás Gutiérrez|y|2|53
+Emre Belözoğlu|016hyz|0|52
+Fatih Terim|0|0|52
+Jô|0ax|1|52
+Michy Batshuayi|0128cnq|a|52
+Burak Yılmaz|0123|0|52
+Alpay Özalan|12|0|52
+Guti Hernández|24|4|52|Guti
+Gary Medel|27h|r|52
+Wout Weghorst|29t|7|52
+Marc Bartra|35n|4|52
+Alexander Sørloth|36|t|52
+Valdir Pereira|4|1|52|Didi
+Christian Panucci|4cghis|5|52
+Jerzy Dudek|4b|j|52
+Pablo Sarabia|47p|4|52
+Dani Ceballos|4d|4|52
+Ferland Mendy|4r|3|52
+Alexandre Song|5d|f|52|Alex Song
+Seydou Keita|578iq|x|52
+Francisco Alcácer|58n|4|52|Paco Alcácer
+Yerry Mina|5lx|h|52
+Ronald Araújo|5b|g|52
+Nikola Kalinić|6gil|b|52
+Šime Vrsaljko|6h|b|52
+Ademola Lookman|6x|c|52
+Luís Fabiano|7v|1|52
+Philippe Senderos|8dgx|s|52
+Tom Cleverley|9x|9|52
+Ben Foster|9|9|52
+Andrew Cole|9ady|9|52|Andy Cole
+Kobbie Mainoo|9|9|52
+David Seaman|ad|9|52
+Joey Barton|aqy|9|52
+Alberto Aquilani|bfgil|5|52
+Ryan Gravenberch|bmt|7|52
+Noni Madueke|cdu|9|52
+Ben Chilwell|c|9|52
+Kurt Zouma|cx|3|52
+Mario Pašalić|cgs|b|52
+Gianfranco Zola|cj|5|52
+Eduardo da Silva|d|b|52
+William Saliba|dq|3|52
+Mathieu Debuchy|dy|3|52
+Manuel Almunia|d|4|52
+Lucas Moura|ep|1|52
+Nacer Chadli|esz|an|52
+Mauro Camoranesi|f|5|52
+Federico Bernardeschi|fl|5|52
+Niclas Füllkrug|gn|6|52
+Lucas Biglia|gkz|2|52
+Siniša Mihajlović|hik|i|52
+Rodrigo Palacio|h|2|52
+Dante Bonfim Costa Santos|m|1|52|Dante
+Niklas Süle|mn|6|52
+Dayot Upamecano|m|3|52
+Vitinha|pv|8|52
+Jairzinho|q|1|52
+Nebil Fekir|r|3|52|Nabil Fekir
+Kamil Glik|s|j|52
+Slaven Bilić|x|b|52
+Fabian Schär|y|s|52
+Lucas Torreira|06dl|g|51
+Luiz Gustavo|1mq|1|51
+Jay-Jay Okocha|1p|c|51
+Daniel Güiza|15|4|51|Daniel González Güiza
+Loris Karius|2by|6|51
+Leandro Trossard|2d|a|51
+Juan Francisco Torres|46|4|51|Juanfran Torres
+Paco Gento|4|4|51
+José María Callejón|4jl|4|51|José Callejón
+Gabriel Heinze|49ipq|2|51
+Marc Overmars|5dt|7|51
+Demetrio Albertini|56gk|5|51
+Ion Andoni Goikoetxea|5|4|51|Jon Andoni Goikoetxea
+Manu Trigueros|5|4|51
+Phillip Cocu|5u|7|51
+Arthur Melo|5bfl|1|51
+Eric García|5a|4|51
+Saúl Ñíguez|67c|4|51
+Christian Abbiati|6fg|5|51
+Thomas Lemar|6s|3|51
+Matheus Cunha|69|1|51
+Khalid Boulahrouz|7c|7|51
+Alberto Moreno|7b|4|51
+André Silva|7gv|8|51
+Louis Saha|9ekxy|3|51
+Victor Lindelöf|9w|l|51
+Robert Green|c|9|51
+Thorgan Hazard|cnu|a|51
+Tony Adams|d|9|51
+Vincenzo Iaquinta|f|5|51
+Fabio Grosso|fhr|5|51
+Jürgen Kohler|fmn|6|51
+Oliver Bierhoff|gs|6|51
+Massimo Ambrosini|gil|5|51
+Alessandro Costacurta|g|5|51
+Ivan Strinić|gj|b|51
+Alcides Ghiggia|gi|5g|51
+Davide Astori|gil|5|51
+Mike Maignan|g|3|51
+Piotr Zieliński|hj|j|51
+Marcus Thuram|h|3|51
+Claudio Caniggia|iw|2|51
+Patrik Schick|io|q|51
+Guillermo Stábile|j|2|51
+Torsten Frings|mn|6|51
+Marcell Jansen|m|6|51
+Corentin Tolisso|mr|3|51
+Vedad Ibišević|p|p|51
+Idrissa Gueye|px|d|51
+Yohan Cabaye|py|3|51
+André-Pierre Gignac|q|3|51
+Rinus Michels|t|7|51
+Eren Derdiyok|0o|s|50
+Joseph Yobo|1qx|c|50
+Miloš Krasić|1f|i|50
+Roberto Soldado|148e|4|50
+Diego Lugano|1p|g|50
+Nathan Aké|1ac|7|50
+Sofyan Amrabat|19lt|n|50
+Nihat Kahveci|2|0|50
+Ante Rebić|2gl|b|50
+Robert Prosinečki|457|b|50
+Marcos Alonso Mendoza|45cl|4|50
+Iván Zamorano|47h|r|50
+Emerson Ferreira da Rosa|4fgio|1|50|Emerson
+Christian Karembeu|4|3|50
+Alphonse Areola|4p|3|50
+Emilio Butragueño|4|4|50
+Luis Suárez Miramontes|5h|4|50|Luis Suárez
+André Gomes|58wx|8|50
+Richard Witschge|5t|7|50
+Karim Adeyemi|5n|6|50
+Fermín López|5|4|50
+Vavá|6|1|50
+Thomas Partey|6d|m|50
+Luis Muriel|7l|h|50
+Diogo Dalot|9gv|8|50
+Noussair Mazraoui|9t|n|50
+Wayne Bridge|ac|9|50
+Benjamin Mendy|aqs|3|50
+Jérémy Doku|a|a|50
+Joško Gvardiol|a|b|50
+Joe Gomez|b|9|50
+Joël Matip|b|f|50
+Ramires|cw|1|50
+Eberechi Eze|d|9|50
+Sebastian Larsson|d|l|50
+Sylvain Wiltord|dqr|3|50
+Abou Diaby|dq|3|50
+Niko Kranjčar|e|b|50
+Stipe Pletikosa|e|b|50
+Mirko Vučinić|fi|i|50
+Silvio Piola|fk|5|50
+Alex Sandro|fv|1|50
+Leonardo Spinazzola|fij|5|50
+Antonio Candreva|fhk|5|50
+Zvonimir Boban|g|b|50
+Roberto Donadoni|g|5|50
+Charles De Ketelaere|g|a|50
+Nicolás Burdisso|hi|2|50
+Sandro Mazzola|h|5|50
+Robin Gosens|hl|6|50
+Vincenzo Montella|i|5|50
+Michael Bradley|i|v|50
+Andrea Belotti|ilw|5|50
+Edmundo|jl|1|50
+Giovanni Di Lorenzo|j|5|50
+Simone Inzaghi|k|5|50
+Pedro Troglio|k|2|50
+Thomas Hitzlsperger|kmx|6|50
+Artur Boruc|l|j|50
+Jan Koller|ns|q|50
+Łukasz Piszczek|n|j|50
+Marcel Schmelzer|n|6|50
+Julian Brandt|not|6|50
+Lars Bender|o|6|50
+João Neves|pw|8|50
+Enzo Francescoli|q|g|50
+Piotr ≈öwierczewski|q|j|50|Piotr Świerczewski
+Juninho Pernambucano|r|1|50
+Kevin Großkreutz|0n|6|49
+Morgan De Sanctis|07fijs|5|49
+Cláudio Taffarel|0|1|49
+Sofiane Feghouli|08|w|49
+Mason Greenwood|19q|9|49
+Volkan Demirel|1|0|49
+Mauricio Isla|1fq|r|49
+Dušan Tadić|1t|i|49
+Hugo Almeida|2v|8|49
+Esteban Granero|4|4|49
+Lassana Diarra|4cdpq|3|49
+Aleix Vidal|457|4|49
+Endrick Felipe|4r|1|49|Endrick
+Nico Paz|4|2|49
+Bernd Schuster|456o|6|49
+Allan Simonsen|5|k|49
+Gaizka Mendieta|58k|4|49
+Adama Traoré|5|4|49
+Sergino Dest|5gtu|v|49
+Nahuel Molina|6i|2|49
+Cristian Romero|6ef|2|49
+Wissam Ben Yedder|7s|3|49
+Michael Krohn-Dehli|7t|k|49
+Grzegorz Krychowiak|7p|j|49
+Aritz Aduriz|8|4|49
+Fabian Delph|ax|9|49
+Wilfried Bony|a|e|49
+Gerónimo Rulli|aqt|2|49
+Kelechi Iheanacho|a|c|49
+Stewart Downing|b|9|49
+Mamadou Sakho|bp|3|49
+Christian Benteke|b|a|49
+Scott Parker|cey|9|49
+Asmir Begović|cgx|p|49
+Christopher Nkunku|cgp|3|49
+Bruno Guimarães|dry|1|49
+Randal Kolo Muani|efp|3|49
+Xavi Simons|epu|7|49
+Andreas Möller|fn|6|49
+Simone Pepe|fi|5|49
+Igor Tudor|f|b|49
+Gaetano Scirea|f|5|49
+Moise Kean|flpx|5|49
+Marco Borriello|fgi|5|49
+Jon Dahl Tomasson|gy|k|49
+Francesco Toldo|ghl|5|49
+Cesare Maldini|g|5|49
+Juan Alberto Schiaffino|gi|5g|49
+Lucas Paquetá|gr|1|49
+Cristian Chivu|hit|o|49
+Álvaro Recoba|h|g|49
+Valon Behrami|jkl|s|49
+Sergej Milinković-Savić|k|i|49
+Mehmet Scholl|m|6|49
+Rafinha|m|1|49
+Renato Augusto|o|1|49
+Raymond Domenech|pr|3|49
+Basile Boli|qs|3|49
+Nicolás Tagliafico|rt|2|49
+Diego Benaglio|s|s|49
+Jaroslav Plašil|s|q|49
+Gregory van der Wiel|1pt|7|48
+Mateja Kežman|16cpu|i|48
+Ariel Ortega|18|2|48
+Simão Sabrosa|256w|8|48
+Demba Ba|2cyz|d|48
+Nicolas Pépé|3d|e|48
+Joselu|4y|4|48
+Christoph Metzelder|4n|6|48
+Santiago Cañizares|48|4|48
+Fernando Morientes|48bqs|4|48
+Gabriel Milito|5|2|48
+Andoni Zubizarreta|58|4|48
+Edmílson Gomes|5r|1|48|Edmílson
+Rafael Alcântara|5hp|1|48|Rafinha
+Clément Lenglet|567ew|3|48
+José Manuel Pinto|5|4|48
+Alejandro Balde|5|4|48
+Tiago Mendes|6cfrw|8|48
+Jimmy Floyd Hasselbaink|6c|7|48
+Carlos Bacca|7g|h|48
+Enzo Maresca|7fl|5|48
+Luis de la Fuente|7|4|48
+Nikola Žigić|8|i|48
+Eduardo Vargas|8jx|r|48
+José Luis Gayà|8|4|48
+Phil Neville|9x|9|48
+Jaap Stam|9gktu|7|48
+Karel Poborský|9kw|q|48
+Marcel Sabitzer|9mn|u|48
+Antony Matheus dos Santos|9t|1|48|Antony dos Santos
+Marc Guehi|ac|9|48
+Shaun Wright-Phillips|ac|9|48
+David James|ab|9|48
+Lucas Leiva|bk|1|48
+Roberto Di Matteo|ck|5|48
+Brian Laudrup|cglmt|k|48
+Marco Amelia|cgi|5|48
+Eduardo Carvalho|cwz|8|48
+Malo Gusto|cr|3|48
+Mathieu Flamini|dgq|3|48
+Cédric Soares|dh|8|48
+Martín Zubimendi|d|4|48
+Folarin Balogun|ds|v|48
+Moussa Dembélé|e|a|48|Mousa Dembélé
+Davinson Sánchez|e|h|48
+Giampiero Boniperti|f|5|48
+Olof Mellberg|f|l|48
+Simone Perrotta|fi|5|48
+Massimo Oddo|gjkm|5|48
+Giampaolo Pazzini|ghl|5|48
+Nuno Gomes|lw|8|48
+Sebastian Kehl|n|6|48
+Alexander Frei|n|s|48
+Sébastien Haller|nt|e|48
+Christoph Kramer|o|6|48
+Exequiel Palacios|o|2|48
+Pauleta|p|8|48
+Valdo Filho|pw|1|48|Valdo
+Abédi Pelé|qr|m|48
+Florian Thauvin|qy|3|48
+Djibril Sidibé|sx|3|48
+Tim Krul|ty|7|48
+Marcus Berg|u|l|48
+Edílson|w|1|48|Edílson Capetinha
+Dominic Calvert-Lewin|x|9|48
+Nikola Vlašić|x|b|48
+Dominik Livaković|15|b|47
+Matteo Guendouzi|1dkq|3|47
+Adriano Correia|257|1|47|Adriano Correia Claro
+João Mário|2hw|8|47
+Antônio Carlos Zago|2i|1|47
+Diego López Rodríguez|47g|4|47|Diego López
+Rodrigo Moreno Machado|48w|4|47|Rodrigo
+Míchel Salgado|4|4|47
+Sergio Canales|48|4|47|Sergio Canales Madrazo
+Hans Krankl|5|u|47
+Vítor Baía|5v|8|47
+Carles Rexach|5|4|47
+Nolito|57aw|4|47
+Martin Braithwaite|5|k|47
+Miranda|6h|1|47
+Ángel Correa|6|2|47
+Suso|7bg|4|47
+Joaquín Sánchez|8l|4|47|Joaquín
+Marcelinho Carioca|8|1|47
+Simone Zaza|8f|5|47
+Carlos Soler|8p|4|47
+Paul Ince|9bh|9|47
+Ron-Robert Zieler|9|6|47
+Amad Diallo|9|e|47
+Wilfredo Caballero|ac|2|47|Willy Caballero
+Nathaniel Clyne|b|9|47
+Loïc Rémy|cqry|3|47
+Alex Rodrigo Dias da Costa|cgpu|1|47
+Édouard Mendy|c|d|47
+Matthew Upson|d|9|47
+Kim Källström|dr|l|47
+Alf Ramsey|e|9|47
+Benoît Assou-Ekotto|e|f|47
+Giovani Lo Celso|ep|2|47
+Hasan Salihamidžić|fm|p|47
+Cesare Prandelli|f|5|47
+Federico Balzaretti|fil|5|47
+Kwadwo Asamoah|fh|m|47
+Claudio Gentile|fl|5|47
+Marko Pjaca|fl|b|47
+Kenan Yıldız|f|0|47
+José Altafini|fgj|15|47
+Marek Jankulovski|gj|q|47
+Alessio Romagnoli|gik|5|47
+Gonçalo Ramos|gpw|8|47
+Gilmar Rinaldi|h|1|47
+Fábio Simplício|i|1|47
+Roy Makaay|m|7|47
+Willy Sagnol|ms|3|47
+Stefan Kiessling|o|6|47|Stefan Kießling
+Marko Pantelić|pt|i|47
+Andreas Köpke|q|6|47
+Sidney Govou|r|3|47
+Maximiliano Pereira|vw|g|47|Maxi Pereira
+Juan Fernando Quintero|v|h|47
+Rúben Amorim|w|8|47
+Wilfried Zaha|09r|9e|46
+Blerim Džemaili|0j|s|46
+Stephen Appiah|1f|m|46
+Cenk Tosun|12x|0|46
+Washington|1|1|46|Washington Stecanela Cerqueira
+Fred|19|1|46
+Yusuf en-Nusayri|17|n|46|Youssef En-Nesyri
+John Carew|28ir|t|46
+José Bosingwa|3cv|8|46
+Fernando Redondo|4g|2|46
+Asier Illarramendi|4|4|46
+Jesé Rodríguez|4p|4|46
+Daniel Parejo|48|4|46|Dani Parejo
+Günter Netzer|4|6|46
+Ludovic Giuly|5iprs|3|46
+Juliano Belletti|5c|1|46
+Paulino Alcántara|5|4|46
+Gerard Deulofeu|57x|4|46
+Malcom|5|1|46
+Fabricio Coloccini|6gy|2|46
+Cristian Rodríguez|6pvw|g|46
+Baltazar Maria de Morais Júnior|6v|1|46|Baltazar
+Moacir Rodrigues Santos|67|1|46
+Robin Le Normand|6|4|46
+Christian Poulsen|7bft|k|46
+António Alberto Bastos Pimparel|7v|8|46|Beto
+Adnan Januzaj|79nz|a|46
+Kasper Dolberg|7t|k|46
+Sébastien Squillaci|7drs|3|46
+Enzo Pérez|8w|2|46|Enzo Nicolás Pérez
+Juan Bernat|8mpw|4|46
+Tom Heaton|9|9|46
+Duncan Edwards|9|9|46
+Fábio Pereira da Silva|9|1|46|Fabio
+Anders Lindegaard|9|k|46
+Morgan Schneiderlin|9x|3|46
+Alejandro Garnacho|9c|2|46
+Kalvin Phillips|a|9|46
+Andreas Isaksson|afu|l|46
+Sebastián Coates|b|g|46
+Aaron Ramsdale|dy|9|46
+Jay Bothroyd|d|9|46
+Ian Wright|d|9|46
+Johan Djourou|d|s|46
+Gabriel dos Santos Magalhães|d|1|46|Gabriel Magalhães
+Darren Bent|e|9|46
+Michael Dawson|e|9|46
+Pierre-Emile Højbjerg|emq|k|46
+Antonio Cabrini|f|5|46
+Thomas Häßler|fin|6|46
+Sebastian Giovinco|f|5|46
+Marcelo Salas|fk|r|46
+Marco Tardelli|fh|5|46
+Alessandro Altobelli|fh|5|46
+Domenico Berardi|f|5|46
+Timothy Weah|fpq|v|46
+Francisco Conceição|ftv|8|46
+Taye Taiwo|gq|c|46
+Márcio Amoroso|gn|1|46
+Mario Yepes|gp|h|46
+Mbaye Niang|g|d|46
+Walter Gargano|hj|g|46
+Davy Klaassen|htx|7|46
+Enzo Bearzot|h|5|46
+Hugo Campagnaro|hj|2|46
+Aldair|iw|1|46
+Vincent Candela|i|3|46
+Juan Silveira dos Santos|io|1|46|Juan
+Bogdan Lobonț|ilt|o|46
+Toninho Cerezo|i|1|46
+Fábio Júnior Pereira|i|1|46|Fábio Júnior
+Donyell Malen|inu|7|46
+Milan Badelj|kl|b|46
+Kevin Mirallas|lx|a|46
+Vlada Avramov|l|i|46
+Stefan Effenberg|lm|6|46
+Antonio Rukavina|n|i|46
+Sigfried Held|n|6|46
+Paulo César Fonseca do Nascimento|n|1|46|Tinga
+Erik Durm|n|6|46
+Oliver Neuville|o|6|46
+Warren Zaïre-Emery|p|3|46
+Carlos Mozer|qw|1|46
+Ismaïla Sarr|q|d|46
+Fábio Santos Romeu|s|1|46|Fábio Santos
+Wim Jansen|t|7|46
+Ola Toivonen|u|l|46
+Luisão|w|1|46
+Nikica Jelavić|x|b|46
+Zvjezdan Misimović|0m|p|45
+Emmanuel Eboué|0d|e|45
+Mehmet Topal|0128z|0|45
+Steven Nzonzi|07i|3|45
+Pavel Horváth|0|q|45
+Filip Kostić|1fu|i|45
+Brian Steen Nielsen|1|k|45
+Adem Ljajic|2hil|i|45
+Eric Bailly|29q|e|45
+Ricardo Zamora|45|4|45
+Antonio Adán|46|4|45
+Bodo Illgner|4|6|45
+Yan Diomande|4|e|45|Yan Diomandi
+Munir El Haddadi|578|4n|45
+Pedro Porro|5ae|4|45
+Joan García|5|4|45
+Raúl García|6|4|45
+Rade Bogdanović|6|i|45
+Alejandro Grimaldo|6ow|4|45|Álex Grimaldo
+Álex Baena|6|4|45
+Antonio Puerta|7|4|45
+Federico Fazio|7ei|2|45
+Ricardo Costa|8v|8|45
+Michael Keane|9x|9|45
+Jack Butland|9|9|45
+Mikaël Silvestre|9dh|3|45
+Zoran Tošić|9|i|45
+Rasmus Højlund|9j|k|45
+Antoine Semenyo|a|m|45
+Callum Hudson-Odoi|co|9|45
+Jimmy Greaves|cegn|9|45
+Frank Lebœuf|cq|3|45|Frank Leboeuf
+Christian Atsu|cvxy|m|45
+Emerson Palmieri|ciqr|5|45
+Pedro Neto|ck|8|45
+Nicolas Jackson|cm|d|45
+Jurriën Timber|dt|7|45
+Riccardo Calafiore|di|5|45|Riccardo Calafiori
+Marouane Chamakh|d|n|45
+Muhammed Kudüs|et|m|45|Mohammed Kudus
+William Troost-Ekong|e|c|45
+Emanuele Giaccherini|fj|5|45
+Angelo Ogbonna|f|5|45
+Merih Demiral|f|0|45
+Nils Liedholm|g|l|45
+Cristián Zapata|g|h|45
+Álvaro Pereira|hv|g|45
+Iván Córdoba|h|h|45
+Walter Zenga|h|5|45
+Sérgio Conceição|hkv|8|45
+Alessandro Bastoni|h|5|45
+Tin Jedvaj|io|b|45
+André-Frank Zambo Anguissa|jq|f|45
+Hans-Jörg Butt|mow|6|45
+Mazinho Oliveira|m|1|45
+Ismael Saibari|mu|n|45
+Neven Subotić|n|i|45
+Sven Bender|no|6|45
+Roman Bürki|n|s|45
+Nico Schlotterbeck|n|6|45
+Hennie Meijer|t|7|45|Henny Meijer
+John van Loen|t|7|45
+Hans Gillhaus|u|7|45
+Silvestre Varela|v|8|45
+Edu Marangon|v|1|45
+Nick Pope|y|9|45
+Felipe Melo|0fhl|1|44
+Elano Blumer|0a|1|44|Elano
+Albert Riera|0ab|4|44
+Brad Friedel|0bey|v|44
+Younès Belhanda|0|n|44
+Christian Corrêa Dionisio|0p|1|44
+Alex Telles|079hv|1|44
+Emre Mor|01n|0|44
+Diego Ribas da Cunha|16fv|1|44
+Harald Schumacher|1mn|6|44|Toni Schumacher
+Idriss Carlos Kameni|1|f|44|Carlos Kameni
+Semih Şentürk|1z|0|44
+Tammy Abraham|2cgi|9|44
+Vágner Love|2s|1|44
+Jean-Marie Pfaff|3m|a|44
+Javi García|4aw|4|44
+José Antonio Camacho|4|4|44
+Júlio Baptista|47di|1|44
+Predrag Mijatović|48l|i|44
+Míchel|4|4|44
+Jesús Vallejo|4|4|44
+Dean Huijsen|4fi|4|44
+Joan Gamper|5|s|44
+Maxwell Cabelino Andrade|5hpt|1|44|Maxwell
+Ronald de Boer|5t|7|44
+Boudewijn Zenden|5bcqu|7|44
+László Kubala|5|4|44
+Antonio de la Cruz|5|4|44
+Iñigo Martínez|5|4|44
+Conor Gallagher|6ce|9|44
+Gabriel Fernández Arenas|6|4|44|Gabriel Fernández Arena
+Nicolás González|6fl|2|44
+Emir Spahić|7o|p|44
+Thomas Delaney|7n|k|44
+Alejandro Gómez|7|2|44|Papu Gómez
+Gonzalo Montiel|7|2|44
+Eliaquim Mangala|8avx|3|44
+Gonçalo Guedes|8pw|8|44
+Anthony Réveillère|8jr|3|44
+Bryan Robson|9|9|44
+Dean Henderson|9|9|44
+Giuseppe Rossi|9ly|5|44
+Joleon Lescott|ax|9|44
+Morgan Rogers|ac|9|44
+Robbie Fowler|ab|9|44
+Kazimierz Deyna|a|j|44
+Fabio Borini|bcgi|5|44
+El-Hadji Diouf|b|d|44|El Hadji Diouf
+Jeremie Frimpong|bo|7|44
+Ryan Bertrand|c|9|44
+Fikayo Tomori|cg|9|44
+Ezri Konsa|d|9|44
+Michel Vorm|e|7|44
+Eljero Elia|ftz|7|44
+Antonio Nocerino|fg|5|44
+Robert Kovač|fmno|b|44
+Angelo Peruzzi|fhik|5|44
+Luis Monti|f|25|44
+Mattia Perin|f|5|44
+Weston McKennie|f|v|44
+Teun Koopmeiners|f|7|44
+Paolo Di Canio|fgjk|5|44
+Luiz Adriano|g|1|44
+Cristian Zaccardo|g|5|44
+Giacomo Bonaventura|gl|5|44
+Bryan Cristante|giw|5|44
+Gianluca Pagliuca|h|5|44
+Fredy Guarín|hv|h|44
+Juan Jesus|hij|1|44
+Matías Vecino|hkl|g|44
+Kevin Strootman|iqu|7|44
+Víctor Ibarbo|i|h|44
+Joubert Araújo Martins|j|1|44
+Alex Meret|j|5|44
+Federico Marchetti|k|5|44
+Alessandro Diamanti|l|5|44
+Tim Borowski|m|6|44
+Danijel Pranjić|m|b|44
+Klaus Augenthaler|m|6|44
+Michael Rummenigge|mn|6|44
+Sebastian Rudy|m|6|44
+Sven Ulreich|m|6|44
+Julian Ryerson|n|t|44
+Simon Rolfes|o|6|44
+Ramon Menezes Hubner|o|1|44|Ramon Menezes
+Tranquillo Barnetta|o|s|44
+Admir Mehmedi|o|s|44
+Danilo Luís Hélio Pereira|pv|8|44|Danilo Pereira
+Lucho González|qv|2|44
+Jean Tigana|qr|3|44
+Lasse Schøne|t|k|44|Lasse Schöne
+Alessandro Oliveira|v|1|44|Alessandro Cambalhota
+Bruno Martins Indi|v|7|44
+Jan Bednarek|v|j|44
+Mirandinha|y|1|44|Francisco Ernandi Lima da Silva
+Ayoze Pérez|y|4|44
+Hakan Yakın|0p|s|43
+Tomáš Ujfaluši|06l|q|43
+Bafétimbi Gomis|0qr|3|43
+Michal Kadlec|1o|q|43
+İslam Süleymani|1rsy|w|43|Islam Slimani
+Didier Zokora|37e|e|43
+Steve McManaman|4ab|9|43
+Geremi Njitap|4cy|f|43|Geremi
+Luca Zidane|4|w|43
+Zé Roberto|4mo|1|43
+Alen Halilović|5g|b|43
+Jordi Cruyff|59t|7|43
+Sylvio Mendes Campos Júnior|5ad|1|43|Sylvinho
+Jérémy Mathieu|58|3|43
+Héctor Scarone|5h|g|43
+Jackson Martínez|6v|h|43
+Maniche|6chvw|8|43
+Juan Musso|6|2|43
+Piotr Trochowski|7m|6|43
+Axel Rodrigues de Arruda|7|1|43
+Gabriel Mercado|7|2|43
+Marcos Acuña|7|2|43
+José Enrique Sánchez|8by|4|43|José Enrique
+David Albelda|8|4|43
+Borja Iglesias|8o|4|43
+Harvey Elliott|8b|9|43
+Alan Smith|9y|9|43
+Federico Macheda|9|5|43
+Senne Lammens|9|a|43
+Scott Carson|ab|9|43
+Elliot Anderson|ay|9|43
+Micah Richards|al|9|43
+Dedryck Boyata|a|a|43
+Martin Kelly|b|9|43
+Ray Clemence|be|9|43
+Rickie Lambert|b|9|43
+Alex Manninger|bdfl|u|43
+Ruben Loftus-Cheek|cg|9|43
+Robert Huth|c|6|43
+Baba Rahman|c|m|43
+Tiémoué Bakayoko|cgjs|3|43
+Robert Sánchez|c|4|43
+James Maddison|e|9|43
+Paul Robinson|e|9|43
+Ledley King|e|9|43
+Dejan Kulusevski|ef|l|43
+Juan Foyth|e|2|43
+Sandro Tonali|egy|5|43
+Albin Ekdal|f|l|43
+Daniele Bonera|g|5|43
+Krzysztof Piątek|glz|j|43
+Matteo Pessina|g|5|43
+Luigi Di Biagio|hik|5|43
+Keita Baldé|hks|d|43
+Federico Dimarco|h|5|43
+Lorenzo Pellegrini|i|5|43
+Christian Maggio|jl|5|43
+Jonathan de Guzmán|j|7|43
+Edson Braafheid|km|7|43
+Marco Parolo|k|5|43
+Sebastian Rode|mn|6|43
+Euzebiusz Smolarek|n|j|43|Ebi Smolarek
+Gio Reyna|n|v|43|Giovanni Reyna
+René Adler|o|6|43
+Clemens Fritz|o|6|43
+França|o|1|43|Françoaldo Sena de Souza
+Robert Andrich|o|6|43
+Alain Giresse|q|3|43
+Nicolas N'Koulou|qrs|f|43|Nicolas Nkoulou
+Nayif Akred|q|n|43|Nayef Aguerd
+Gérald Passi|s|3|43
+Dennis Rommedahl|tu|k|43
+Argélico Fucks|vw|1|43|Argel Fuchs
+Diogo Costa|v|8|43
+Bruno Cortez|w|1|43
+José Fonte|w|8|43
+Bernard Anício Caldeira Duarte|x|1|43|Bernard
+Victor Anichebe|x|c|43
+Serge Aurier|0ep|e|42
+Altay Bayındır|19|0|42
+Manuel Fernandes|28wx|8|42
+Gökhan İnler|2jz|s|42
+Marc Janko|3v|u|42
+Teófilo Gutiérrez|3|h|42
+Oscar Ruggeri|4|2|42
+Mohamed Sissoko|48bflp|x|42
+Kiko Casilla|4|4|42
+Diego Llorente|4i|4|42
+Sergio Reguilón|4679e|4|42
+Christophe Dugarry|5gq|3|42
+Juan Pablo Sorín|5fkp|2|42
+Luis García|56b|4|42
+Quini|5|4|42
+Cristian Tello|5lv|4|42
+Francisco Trincão|5|8|42
+Alessio Cerci|6gil|5|42
+Quique Setién|6|4|42
+Santiago Arias|6ou|h|42
+Andrés Palop|78o|4|42
+Frédéric Kanouté|7er|x|42
+Ørjan Nyland|7|t|42
+Gabriel Popescu|8|o|42
+Nicky Butt|9y|9|42
+Steve Bruce|9|9|42
+Joshua Zirkzee|9m|7|42
+Mame Diouf|9|d|42|Mame Biram Diouf
+Nico O'Reilly|a|9|42
+Marc-Vivien Foé|ar|f|42
+John Guidetti|a|l|42
+Costel Pantilimon|a|o|42
+Douglas Luiz|af|1|42
+Tijjani Reijnders|ag|7|42
+Dominic Solanke|bce|9|42
+Christian Ziege|begm|6|42
+Hugo Ekitike|bp|3|42
+Celestine Babayaro|cy|c|42
+Ola Aina|c|c|42
+Denílson Pereira Neves|d|1|42
+Harry Winks|e|9|42
+Fraser Forster|ey|9|42
+Steve Perryman|e|9|42
+Heurelho Gomes|eu|1|42
+Roberto Pereyra|fh|2|42
+Zdeněk Grygera|ft|q|42
+Domenico Criscito|fh|5|42
+Raimundo Orsi|f|25|42
+Dino Baggio|fhk|5|42
+Gianpiero Combi|f|5|42
+Franco Causio|fh|5|42
+Alessandro Matri|fgkl|5|42
+Dario Šimić|ghs|b|42
+Urby Emanuelson|git|7|42
+Pablo Armero|gj|h|42
+Diego Laxalt|gh|g|42
+Alexis Saelemaekers|gi|a|42
+Jeison Murillo|h|h|42
+Marko Livaja|h|b|42
+Giovanni Simeone|jl|2|42
+David Neres|jtw|1|42
+Senad Lulić|k|p|42
+Felipe Anderson|kv|1|42
+Carlos Sánchez Moreno|l|h|42|Carlos Sánchez
+Hans-Georg Schwarzenbeck|m|6|42|Georg Schwarzenbeck
+Pascal Groß|n|6|42
+Gonzalo Castro|no|6|42
+Gregor Kobel|n|s|42
+Kevin Volland|os|6|42
+Aleksandar Dragović|o|u|42
+İzzeddin Unahi|q|n|42|Azzedine Ounahi
+Jean Makoun|r|f|42
+Adrien Silva|s|8|42
+Heiko Westermann|t|6|42
+Joël Veltman|t|7|42
+André Ooijer|tu|7|42
+Nuno|v|8|42|Nuno Espírito Santo
+Rúben Neves|v|8|42
+Osmar Donizete Cândido|w|1|42
+Dan Burn|y|9|42
+Cheick Tioté|y|e|42
+Nordin Amrabat|0u|n|41
+José Sosa|1236gjm|2|41
+Diego Perotti|17i|2|41
+Gordon Schildenfeld|2|b|41
+Wilfred Ndidi|2|c|41
+Stéphane Mbia|37q|f|41
+Amancio Amaro|4|4|41
+Guillermo Varela|49|g|41
+Antoni Ramallets|5|4|41
+Carles Aleñá|5|4|41
+Moussa Wagué|5|d|41
+Jean-Clair Todibo|5w|3|41
+Ubaldo Fillol|6|2|41
+Rubén Baraja|68|4|41
+Kévin Gameiro|678p|3|41
+Daniel Wass|68w|k|41
+Eduardo Salvio|6w|2|41
+Giuliano Simeone|6|2|41
+Ruben Vargas|7|s|41
+Youssouf Fofana|7gs|3|41
+Francis Coquelin|8d|3|41
+Fábio Aurélio|8b|1|41
+Hugo Viana|8y|8|41
+Donny van de Beek|9tx|7|41
+Bryan Mbeumo|9|f|41
+Dietmar Hamann|abmy|6|41
+Gélson Fernandes|a|s|41
+Felix Nmecha|a|6|41
+Jonjo Shelvey|by|9|41
+Curtis Jones|bh|9|41
+Markus Babbel|bm|6|41
+Vladimír Šmicer|b|q|41
+Mikel San José|b|4|41
+Alou Diarra|bmqr|3|41
+Glenn Hoddle|ces|9|41
+Davide Zappacosta|ci|5|41
+João Pedro|c|1|41
+Calum Chambers|d|9|41
+Alan Ball Jr.|dx|9|41
+Vito Mannone|ds|5|41
+Rob Holding|d|9|41
+Vlad Chiricheș|ej|o|41
+David Ginola|epxy|3|41
+Gianluca Pessotto|fg|5|41
+Daniele Rugani|flt|5|41
+Francesco Acerbi|ghk|5|41
+Samuel Chukwueze|g|c|41
+Éder Citadin Martins|h|5|41|Éder
+Ricardo Gabriel Álvarez|hv|2|41|Ricky Álvarez
+Matteo Politano|hij|5|41
+Gabriel Barbosa Almeida|hw|1|41|Gabriel Barbosa
+Bruno Conti|i|5|41
+Jordan Veretout|ilqr|3|41
+Rafael Tolói|i|15|41
+Duván Zapata|j|h|41
+Mariano Andújar|j|2|41
+Germán Pezzella|l|2|41
+Nikola Milenković|l|i|41
+Bernardo Fernandes da Silva|m|1|41
+Tom Starke|mo|6|41
+Konrad Laimer|m|u|41
+Serdar Taşçı|mz|6|41
+David Odonkor|n|6|41
+Youssoufa Moukoko|n|6|41
+Milton Queiroz da Paixão|o|1|41|Tita
+Benjamin Henrichs|os|6|41
+Raí Souza Vieira de Oliveira|p|1|41|Raí
+Thilo Kehrer|pst|6|41
+Duje Ćaleta-Car|qr|b|41
+Anthony Lopes|r|8|41
+Jean-Philippe Mateta|r|3|41
+Nicolás Lodeiro|t|g|41
+Lutsharel Geertruida|u|7|41
+Vieirinha|v|8|41
+Muhamed Bešić|x|p|41
+Kevin Nolan|y|9|41
+Daryl Janmaat|y|7|41
+Faustino Asprilla|y|h|41
+Patrick van Aanholt|0uy|7|40
+Mathias Jørgensen|1u|k|40
+Eduardo Antunes Coimbra|1|1|40|Edu Coimbra
+Cengiz Ünder|12iqz|0|40
+Stefan Kuntz|2|6|40
+Alexander Nübel|2ms|6|40
+Orkun Kökçü|2w|0|40
+João Pereira|38w|8|40
+Iván Helguera|48i|4|40
+Cicinho|4i|1|40
+Udo Lattek|5mno|6|40
+Maxi López|5g|25|40
+Cosmin Contra|6g|o|40
+Juan Carlos Valerón|6|4|40
+Adrián López Álvarez|6v|4|40
+Luciano Vietto|67|2|40
+Cristian Ansaldi|6hm|2|40
+Geoffrey Kondogbia|678hqs|3|40
+Grégory Coupet|6pr|3|40
+Gelson Martins|6s|8|40
+Thiago Almada|6|2|40
+Lucas Ocampos|7gqst|2|40
+Marko Dmitrović|7|i|40
+Claudio López|8k|2|40
+Johnny Rep|8t|7|40
+Vicente Guaita|8|4|40
+Rainer Bonhof|8|6|40
+Nemanja Maksimović|8|i|40
+Andreas Pereira|89k|1|40
+Guido Rodríguez|8|2|40
+Danny Drinkwater|9c|9|40
+Sam Johnstone|9|9|40
+Odion Ighalo|9|c|40
+Manuel Ugarte|9p|g|40
+David Pizarro|ahil|r|40
+Roger Hunt|b|9|40
+Milan Jovanović|b|i|40
+Gabriel Paletta|bg|5|40
+Jack Cork|c|9|40
+Trevoh Chalobah|c|9|40
+Tore André Flo|c|t|40
+Axel Disasi|cs|3|40
+Wesley Fofana|c|3|40
+Emile Smith Rowe|d|9|40
+Ainsley Maitland-Niles|dirx|9|40
+İsmail bin Nasır|dgq|w|40|Ismaël Bennacer
+Nabil Bentaleb|ey|w|40
+Roberto Bettega|f|5|40
+Jean-Alain Boumsong|fry|3|40
+Pablo Osvaldo|fhilv|5|40|Dani Osvaldo
+Ciro Ferrara|fj|5|40
+Stefan Reuter|fmn|6|40
+Pietro Rava|f|5|40
+Alfredo Foni|fk|5|40
+Stefano Pioli|fl|5|40
+Zeki Çelik|fi|0|40
+Amauri|fjl|5|40
+Oguchi Onyewu|gy|v|40
+Matías Fernández|gl|r|40
+Taribo West|gh|c|40
+Davide Calabria|g|5|40
+Victor Nsofor Obinna|h|c|40|Victor Obinna
+Enzo Scifo|hs|a|40
+Rolando|hjqv|8|40
+Sejad Salihović|h|p|40
+Thomas Berthold|im|6|40
+Juan Camilo Zúñiga|j|h|40
+Federico Fernández|jy|2|40
+Allan Marques Loureiro|jx|1|40|Allan
+Leander Dendoncker|j|a|40
+Pedro Petrone|l|g|40
+Giancarlo Antognoni|l|5|40
+Diego Contento|m|6|40
+Julian Green|m|v|40
+Horst Hrubesch|n|6|40
+Adrián Ramos|n|h|40
+Jonas Hofmann|no|6|40
+Julian Weigl|nw|6|40
+Mahmoud Dahoud|n|6|40
+Jens Nowotny|o|6|40
+Ulf Kirsten|o|6|40
+Josip Drmić|o|s|40
+Nadiem Amiri|o|6|40
+Mickaël Landreau|p|3|40
+Luis Fernandez|p|3|40
+Layvin Kurzawa|ps|3|40
+Aliou Cissé|p|d|40
+Rémy Cabella|qy|3|40
+Nilmar|r|1|40
+Bernard Lacombe|r|3|40
+Viktor Fischer|t|k|40
+Wilfred Bouma|u|7|40
+Willy van de Kerkhof|u|7|40
+José Alberto Costa|v|8|40|José Costa
+Ivan Toney|y|9|40
+Johan Elmander|0|l|39
+Mário Jardel|0v|1|39
+Faryd Mondragón|0|h|39
+Cédric Carrasso|0q|3|39
+Hakan Balta|0|0|39
+Pierre van Hooijdonk|1w|7|39
+Moussa Sow|1|d|39
+Ozan Tufan|13|0|39
+Les Ferdinand|2ey|9|39
+Gabriel Paulista|268d|1|39
+Salih Özcan|2n|0|39
+Andreas Cornelius|3|k|39
+Uli Stielike|4|6|39
+Mahamadou Diarra|4rs|x|39
+Royston Drenthe|4x|7|39
+Juan Esnáider|46fv|2|39
+Sergio García de la Fuente|5|4|39
+Óscar Mingueza|5|4|39
+Nicolás González Iglesias|58avy|4|39
+Costinha|6sv|8|39
+Marc Pubill|6|4|39
+Daniel Bertoni|7jl|2|39
+Quincy Promes|7t|7|39
+Ludwig Augustinsson|7|l|39
+Sergio Rico|7p|4|39
+Joaquín Correa|7fhkq|2|39
+Miguel Monteiro|8w|8|39
+Diego Alves Carreira|8|1|39|Diego Alves
+Mazinho|8l|1|39
+Timo Hildebrand|8|6|39
+Fraizer Campbell|9e|9|39
+Anthony Elanga|9y|l|39
+Trevor Francis|a|9|39
+Adam Johnson|a|9|39
+Jack Rodwell|ax|9|39
+DaMarcus Beasley|au|v|39
+Matija Nastasić|al|i|39
+Matheus Nunes|a|8|39
+Stephen Warnock|b|9|39
+Danny Ings|b|9|39
+Gordon Milne|b|9|39
+Karl-Heinz Riedle|bkn|6|39
+Doniéber Alexander Marangon|bi|1|39|Doni
+Jermaine Pennant|bd|9|39
+Adrián San Miguel del Castillo|b|4|39|Adrián
+Armand Traoré|df|d|39
+Reiss Nelson|d|9|39
+Jakub Kiwior|dv|j|39
+Tom Huddlestone|e|9|39
+Martin Peters|e|9|39
+Andros Townsend|exy|9|39
+Micky van de Ven|e|7|39
+Lucas Bergvall|e|l|39
+Ryan Sessegnon|e|9|39
+Alen Bokšić|fkq|b|39
+Kurt Hamrin|fgjl|l|39
+Tarcisio Burgnich|fhj|5|39
+Gleison Bremer Silva Nascimento|f|1|39|Bremer
+Nick Woltemade|fy|6|39
+Dominic Adiyiah|g|m|39
+Gunnar Gren|gl|l|39
+Fulvio Collovati|ghi|5|39
+Strahinja Pavlović|gs|i|39
+Julio Ricardo Cruz|hk|2|39
+Aron Winter|hkt|7|39
+Gabriele Oriali|hl|5|39
+Francesco Graziani|il|5|39
+Marten de Roon|i|7|39
+Samuel Kuffour|imt|m|39
+Mário Rui|ijw|8|39
+Robin Olsen|ix|l|39
+Miguel Pérez Cuesta|j|4|39
+René van de Kerkhof|ku|7|39
+Michael Rensing|mo|6|39
+Mario Basler|m|6|39
+Olaf Thon|m|6|39
+Alessandro Schöpf|m|u|39
+Aleksandar Pavlović|m|6|39
+Mladen Petrić|n|b|39
+Fredi Bobic|n|6|39
+Bernd Schneider|o|6|39
+Sebastian Boenisch|o|j|39
+Charles Aránguiz|o|r|39
+Klaus Allofs|q|6|39
+Aimé Jacquet|r|3|39
+Freddy Adu|sw|v|39
+Demy de Zeeuw|t|7|39
+Piet Keizer|t|7|39
+Jan Vennegoor of Hesselink|u|7|39
+Paulo Bento|w|8|39
+John Anthony Brooks|w|v|39|John Brooks
+Andrija Živković|w|i|39
+Dixie Dean|x|9|39
+Callum Wilson|y|9|39
+Papiss Cissé|y|d|39
+Rigobert Song|03b|f|38
+Gheorghe Popescu|05eu|o|38
+Bogdan Stancu|0|o|38
+Jason Denayer|0ar|a|38
+Iñaki Peña|05|4|38
+Jeremain Lens|12u|7|38
+Emmanuel Emenike|1|c|38
+Çağlar Söyüncü|16|0|38
+Rafa Silva|2w|8|38
+Jefferson de Oliveira Galvão|3|1|38|Jefferson
+Jonathan Woodgate|4ey|9|38
+Robert Jarni|4f|b|38
+Santiago Solari|46h|2|38
+Manuel Sanchís Hontiyuelo|4|4|38
+Miguel Muñoz|4|4|38
+Rubén de la Red|4|4|38|Rubén
+Borja Mayoral|4i|4|38
+Víctor Muñoz Villanueva|4b|4|38|Víctor Muñoz
+Franco Mastantuono|4l|2|38
+Mauricio Pellegrino|58b|2|38
+Fernando Couto|5kv|8|38
+Sandro Ramírez|578x|4|38
+Juan Gutiérrez Moreno|6|4|38|Juanito
+Nicolás Gaitán|6w|2|38
+Augusto Fernández|68|2|38
+Renan Lodi|6q|1|38
+Anton Polster|7|u|38|Toni Polster
+Marco Di Vaio|8fks|5|38
+Nobby Stiles|9|9|38
+Viv Anderson|9d|9|38
+Vanja Milinković-Savić|9j|i|38
+Tyrell Malacia|9|7|38
+James Trafford|a|9|38
+Åge Hareide|a|t|38
+Sergio Gómez|an|4|38
+Ayyoub Bouaddi|a|n|38
+Conor Coady|bx|9|38
+Jarell Quansah|bo|9|38
+Patrik Berger|bn|q|38
+Mark González|b|r|38
+Taiwo Awoniyi|b|c|38
+Patrick Bamford|c|9|38
+Carlo Cudicini|cegk|5|38
+Henrique Hilário|cv|8|38
+Steve Sidwell|cd|9|38
+Carl Jenkinson|d|9|38
+Ethan Nwaneri|dnq|9|38
+Lewis Holtby|e|6|38
+Marcos Senesi|e|2|38
+Kevin Danso|e|u|38
+Felice Borel|fj|5|38
+Paulo Sousa|fhnw|8|38
+Pietro Vierchowod|fgil|5|38
+Gian Piero Gasperini|f|5|38
+Giovanni Ferrari|fh|5|38
+Kerim Alajbegović|f|p|38
+Helmut Haller|f|6|38
+Pietro Anastasi|fh|5|38
+Giuseppe Favalli|ghk|5|38
+Vikash Dhorasoo|gpr|3|38
+Mauro Tassotti|gk|5|38
+Roque Júnior|go|1|38
+Roberto De Zerbi|gj|5|38
+Jens Petter Hauge|g|t|38
+Élber Giovane|gmr|1|38|Giovane Élber
+Angelo Palombo|hl|5|38
+Mauro Zárate|hkl|2|38
+Andrea Ranocchia|h|5|38
+Roberto Gagliardini|h|5|38
+Stefano Sensi|h|5|38
+Nicolò Zaniolo|hl|5|38
+Houssem Aouar|i|3w|38
+Gianluca Mancini|il|5|38
+Ruud Krol|jt|7|38
+Giacomo Raspadori|j|5|38
+José María Basanta|l|2|38
+Bouna Sarr|mq|d|38
+Ömer Toprak|no|0|38
+Victor Ikpeba|ns|c|38
+Ramy Bensebaini|n|w|38
+Karim Bellarabi|o|6|38
+Isaac Kiese Thelin|o|l|38
+Adam Hložek|o|q|38
+Bernard Lama|p|3|38
+Safet Sušić|p|p|38
+Christophe Jallet|pr|3|38
+Raïs M'Bolhi|q|w|38
+Amine Gouiri|qr|w|38
+Terence Kongolo|s|7|38
+Bora Milutinoviç|s|i|38
+Tomáš Galásek|t|q|38
+Brian Brobbey|t|7|38
+Stijn Schaars|u|7|38
+Jetro Willems|uy|7|38
+Philipp Max|u|6|38
+Yacine Brahimi|v|w|38
+Armando Teixeira|w|8|38|Petit
+Michel Preud'homme|w|a|38
+Kieron Dyer|y|9|38
+Richard Kingson|0|m|37
+Hasan Şaş|0|0|37
+Kaan Ayhan|0|06|37
+Tanguy Ndombele|0ejr|3|37
+Murat Yakın|1|s|37
+Pierre Webó|1z|f|37
+Kennet Andersson|1k|l|37
+Luís Neto|1|8|37
+Max Meyer|1|6|37
+Tomáš Sivok|2|q|37
+José Kléberson|29|1|37
+Duško Tošić|2|i|37
+Şenol Güneş|3|0|37
+Maxi Gómez|38|g|37
+Yusuf Yazıcı|3|0|37
+Quique Sánchez Flores|48|4|37
+Raúl Asencio|4|4|37
+Santillana|4|4|37
+Luis Alberto Romero|57bk|4|37|Luis Alberto
+Fernando Navarro|57|4|37
+Miguel Ángel Nadal|5|4|37
+Henrique Adriano Buss|5jo|1|37|Henrique
+Albert Ferrer|5c|4|37
+Emmanuel Amuneke|5|c|37|Emmanuel Amunike
+Michael Reiziger|5gtu|7|37
+Marc Casadó|5|4|37
+Jesper Grønkjær|6ct|k|37
+Miguel Ángel Moyà|68|4|37
+Joel Robles|6x|4|37
+Moussa Dembélé|6r|3|37
+Nemanja Gudelj|7t|i|37
+Tomáš Vaclík|7|q|37
+Tanguy Nianzou|7mp|3|37
+Stuart Pearce|ay|9|37
+Liam Delap|ac|9|37
+Marko Grujić|bv|i|37
+Terry Venables|ce|9|37
+Lucas Piazón|c|1|37
+Marco van Ginkel|cgu|7|37
+Kenedy|cy|1|37
+Maxence Lacroix|c|3|37
+Eddie Nketiah|d|9|37
+Emmanuel Frimpong|d|m|37
+Fabrice Muamba|d|9|37
+Jermaine Jenas|ey|9|37
+Herbert Chapman|e|9|37
+Radu Drăgușin|efl|o|37
+Étienne Capoue|e|3|37
+João Palhinha|emw|8|37
+Miloš Veljković|e|i|37
+Steven Bergwijn|etu|7|37
+Marco Storari|fgijl|5|37
+Fabrizio Ravanelli|fkq|5|37
+Paolo Montero|f|g|37
+Mark Iuliano|f|5|37
+Sunday Oliseh|fnt|c|37
+Roberto Boninsegna|fh|5|37
+Loïs Openda|fr|a|37
+Pierre Kalulu|fg|3|37
+Sérgio Cláudio dos Santos|g|1|37|Serginho
+Enrico Albertosi|gl|5|37
+Ciprian Tătărușanu|glr|o|37
+Malick Thiaw|gy|6|37
+Karl-Heinz Schnellinger|gi|6|37
+Marco Delvecchio|hi|5|37
+Sébastien Frey|hl|3|37
+Giuseppe Signori|hk|5|37
+Manu Koné|i|3|37
+Leo Østigård|j|t|37
+Sebastian Deisler|m|6|37
+Josip Stanišić|m|b|37
+Maximilian Beier|n|6|37
+Jobe Bellingham|n|9|37
+Jacek Krzynówek|o|j|37
+Odilon Kossounou|o|e|37
+Ibrahim Mbaye|p|d|37
+Marius Trésor|q|3|37
+Manuel Amoros|qrs|3|37
+Bamba Dieng|q|d|37
+Lisandro López|rv|2|37
+Dado Pršo|s|b|37
+Diego Pérez|s|g|37
+Sani Kaita|s|c|37
+Naldo|s|1|37
+Przemysław Tytoń|tu|j|37
+Vurnon Anita|ty|7|37
+Siem de Jong|tuy|7|37
+Danny Blind|t|7|37
+Erwin Koeman|u|7|37
+Hans van Breukelen|u|7|37
+Zakaria Aboukhlal|u|n|37
+Branco|v|1|37
+José Sá|v|8|37
+Filip Đuričić|w|i|37
+Rafik Halliche|w|w|37
+Leon Osman|x|9|37
+Ramiro Funes Mori|x|2|37
+Shola Ameobi|y|c|37
+Joelinton|y|1|37
+Fernando Meira|0w|8|36
+Emiliano Insúa|06b|2|36
+Jimmy Durmaz|0|l|36
+Noa Lang|0jtu|7|36
+Ozan Kabak|0b|0|36
+Abel Xavier|0biuwx|8|36
+Leo Franco|06|2|36
+Max Kruse|1|6|36
+Tuncay Şanlı|1|0|36
+Joshua King|19x|t|36
+Nebil Dirar|1s|n|36|Nabil Dirar
+Allan Saint-Maximin|1sy|3|36
+Mert Müldür|1|0|36
+Reto Ziegler|1ef|s|36
+Daniel Amartey|2|m|36
+Douglas Pereira dos Santos|25w|1|36|Douglas
+Halil Altıntop|3|0|36
+Paweł Brożek|3|j|36
+Sol Bamba|36ep|e|36
+Eren Albayrak|3z|0|36
+Mislav Oršić|3|b|36
+Iván Campo|48|4|36
+Borja Valero|4hl|4|36
+Mario Hermoso|46io|4|36|Mario Hermoso Canseco
+Patrik Andersson|5m|l|36
+Juan Antonio Pizzi|58v|4|36
+Abdüssamed ez-Zelzuli|5|n|36|Abde Ezzalzouli
+Vitor Roque|5|1|36
+Daniel Aranzubia|6|4|36|Dani Aranzubia
+Koffi Ndri Romaric|7|e|36|Romaric
+Paulo Henrique Chagas de Lima|7|1|36|Paulo Henrique Ganso
+Arouna Koné|7ux|e|36
+Vicente Iborra|7|4|36
+Pablo Hernández Domínguez|8|4|36
+Vicente Rodríguez|8|4|36
+Cristiano Lucarelli|8j|5|36
+Kily González|8h|2|36
+Miroslav Đukić|8|i|36
+Rabah Madjer|8v|w|36
+Samu Castillejo|8g|4|36
+Arnaut Danjuma|8ex|7|36
+Hugo Guillamón|8|4|36
+Peter Beardsley|9abxy|9|36
+Jonathan Spector|9|v|36
+Ritchie De Laet|9|a|36
+Ben Amos|9|9|36
+Alexander Büttner|9t|7|36
+Ángelo Henríquez|9|r|36
+Facundo Pellistri|9|g|36
+Seko Fofana|av|e|36
+Tosin Adarabioyo|ace|9|36
+Roméo Lavia|ac|a|36
+Emlyn Hughes|b|9|36
+Jan Kromkamp|bu|7|36
+Levi Colwill|c|9|36
+Jeffrey Bruma|cu|7|36
+Pierluigi Casiraghi|cfk|5|36
+Slaviša Jokanović|c|i|36
+Benoît Badiashile|cjs|3|36
+Ian Maatsen|cn|7|36
+Carney Chukwuemeka|cn|u|36
+Jorrel Hato|c|7|36
+Matt Turner|d|v|36
+Joe Willock|dy|9|36
+Djed Spence|eh|9|36
+Chris Waddle|eqy|9|36
+Sébastien Bassong|ey|f|36
+Pape Matar Sarr|ef|d|36
+Luka Vušković|e|b|36
+Kevin Wimmer|e|u|36
+Yves Bissouma|et|x|36
+Darko Kovačević|fk|i|36
+Luigi Allemandi|fhik|5|36
+Stefano Sturaro|f|5|36
+Kamil Grabara|f|j|36
+Eric Gerets|gu|a|36
+Lorenzo Buffon|ghl|5|36
+Davide Santon|hiy|5|36
+Zdravko Kuzmanović|hl|i|36
+Joel Obi|h|c|36
+Hansi Müller|h|6|36
+Davide Frattesi|hk|5|36
+Michel Bastos|ir|1|36
+Martin Dahlin|i|l|36
+Clément Grenier|ir|3|36
+Christian Wilhelmsson|i|l|36
+Nicola Zalewski|i|j|36
+Nemanja Radonjić|iqw|i|36
+Nereo Rocco|j|5|36
+Mathias Olivera|j|g|36
+Giorgio Chinaglia|k|5|36
+Roberto Sensini|k|2|36
+Walter Mazzarri|l|5|36
+Christian Nørgaard|l|k|36
+Josip Brekalo|l|b|36
+David Jarolím|m|q|36
+Martin Jol|m|7|36
+Sandro Wagner|m|6|36
+Gianluca Gaudino|m|6|36
+Marco Friedl|m|u|36
+Sergej Barbarez|no|p|36
+Abdou Diallo|nps|d|36
+Danko Lazovic|ou|i|36
+Julian Baumgartlinger|o|u|36
+Emiliano Buendía|o|2|36
+Moussa Diaby|op|3|36
+Victor Boniface|o|c|36
+Guillaume Hoarau|p|3|36
+Youssouf Sabaly|p|d|36
+Christophe Galtier|q|3|36
+Gaël Givet|qs|3|36
+Brice Samba|q|3|36
+Facundo Medina|q|2|36
+Quinten Timber|q|7|36
+John Mensah|r|m|36
+Jacek BƒÖk|r|j|36|Jacek Bąk
+Léo Dubois|r|3|36
+Stéphane Ruffier|s|3|36
+Krépin Diatta|s|d|36
+Simon Adingra|st|e|36
+Sander Boschker|t|7|36
+Arie Haan|tu|7|36
+Riechedly Bazoer|t|7|36
+Erik Pieters|u|7|36
+Timmy Simons|u|a|36
+Cássio Ramos|u|1|36|Cássio Bramitos
+Yvon Mvogo|u|s|36
+Jorge Fucile|v|g|36
+Liédson|v|8|36
+Nuno Valente|vx|8|36
+Steven Defour|v|a|36
+Ricardo Pereira|v|8|36
+Dodi Lukebakio|w|a|36
+Andrew Johnson|x|9|36
+James Tarkowski|x|9|36
+Niclas Alexandersson|x|l|36
+Dan Gosling|xy|9|36
+Amadou Mvom Onana|x|a|36|Amadou Onana
+Okan Buruk|02hz|0|35
+Kerem Demirbay|0o|06|35
+Fernando Francisco Reges|07av|1|35|Fernando Reges
+DeAndre Yedlin|0ey|v|35
+Kerem Aktürkoğlu|01wz|0|35
+Vincent Janssen|1e|7|35
+İrfan Kahveci|1z|0|35
+Roman Neustädter|1|6|35
+Andreas Beck|2|6|35
+Jermaine Jones|2o|6v|35
+Tiago Manuel Dias Correia|29w|8|35|Bebé
+Daniel Amokachi|2x|c|35
+Thomas Gravesen|4x|k|35
+Alfonso Pérez|45q|4|35
+Aitor Karanka|4|4|35
+Freddy Rincón|4j|h|35
+Ignacio Zoco|4|4|35
+José Santamaría|4|4g|35
+Fernando Pacheco Flores|4|4|35
+Jesús Fernández Collado|4|4|35
+Albert Luque|5ty|4|35
+Sonny Anderson|5qrs|1|35
+Abelardo Fernández|5|4|35
+Roberto Dinamite|5|1|35
+Emerson Royal|5eg|1|35
+Chadi Riad|5|n|35
+Marc Guiu|5c|4|35|Marc Guiu Paz
+Sergio Asenjo|6|4|35
+Mario Suárez Mata|68l|4|35|Mario Suárez
+Jonathan Castro Otto|6|4|35
+Morten Hjulmand|6|k|35
+Matías Almeyda|7hk|2|35
+Maxime Gonalons|7ir|3|35
+Jonas Gonçalves Oliveira|8w|1|35|Jonas
+Umar Sadiq|8i|c|35|Sadiq Umar
+Eray Cömert|8|s|35
+Aly Cissokho|8brv|3|35
+Ray Wilkins|9cgp|9|35
+David Platt|9df|9|35
+Henning Berg|9|t|35
+Rico Lewis|a|9|35
+Bert Trautmann|a|6|35
+Aleix García Serrano|ao|4|35|Aleix García
+Iliman Ndiaye|aqx|d|35
+Jamie Redknapp|be|9|35
+Charles Itandje|b|f|35
+Fábio Carvalho|b|8|35
+Carlton Cole|c|9|35
+Peter Bonetti|c|9|35
+Ross Turnbull|c|9|35
+Franco Di Santo|c|2|35
+Mario Stanić|cw|b|35
+Tomáš Kalas|c|q|35
+Malang Sarr|csv|3|35
+Mamadou Sarr|cr|d|35
+Martin Keown|dx|9|35
+Benjamin White|d|9|35|Ben White
+David Bentley|de|9|35
+Håvard Nordtveit|d|t|35
+Lauren Etame Mayer|d|f|35|Lauren
+Paulo Gazzaniga|e|2|35
+Pascal Chimbonda|e|3|35
+Steffen Iversen|e|t|35
+Adel Taarabt|egw|n|35
+Angelo Di Livio|fil|5|35
+Manolo Gabbiadini|fj|5|35
+Khéphren Thuram|fs|3|35
+Alberto Paloschi|g|5|35
+Andrea Poli|gh|5|35
+Salvatore Bocchetti|g|5|35
+Djamel Mesbah|g|w|35
+Damiano Tommasi|hi|5|35
+Giuseppe Baresi|h|5|35
+Rodrigo Taddei|i|1|35
+Lukasz Skorupski|i|j|35|Łukasz Skorupski
+Rick Karsdorp|i|7|35
+Amin Younes|j|6|35
+Aljoša Asanović|j|b|35
+Ștefan Radu|k|o|35
+David Rozehnal|kpy|q|35
+Enrico Chiesa|kl|5|35
+Álvaro Rafael González|k|g|35
+Jordan Lukaku|k|a|35
+Mario Bolatti|lv|2|35
+Martin Jørgensen|l|k|35
+Anthony Vanden Borre|l|a|35
+Abdülhamid Sabiri|l|n|35|Abdelhamid Sabiri
+Thomas Helmer|mn|6|35
+Malik Tillman|mou|v|35
+Julian Schieber|n|6|35
+Emanuel Pogatetz|o|u|35
+Pascal Zuberbühler|o|s|35
+Nicolai Jørgensen|o|k|35
+Mark Flekken|o|7|35
+Nordi Mukiele|op|3|35
+Marcelo Gallardo|ps|2|35
+Maghnes Akliouche|ps|3|35
+Karl-Heinz Förster|q|6|35|Karlheinz Förster
+Amine Harit|q|n|35
+Amar Dedić|qwy|p|35
+Maciej Rybus|r|j|35
+Mohammed Salisu|s|m|35
+Markus Rosenberg|t|l|35
+Marco Bizot|t|7|35
+Wim Kieft|tu|7|35
+Finidi George|t|c|35
+Borna Sosa|t|b|35
+Oscar Hiljemark|u|l|35
+Kléber Laube Pinheiro|v|1|35
+Stefan Mitrović|w|i|35
+Lars Jacobsen|x|k|35
+Stéphane Guivarc'h|y|3|35
+Sven Botman|y|7|35|Sven Norman Botman
+Kader Keita|0r|e|34|Abdul Kader Keïta
+Saša Ilić|0|i|34
+Jean Michaël Seri|0|e|34|Jean Seri
+Lazar Marković|13bw|i|34
+Mert Günok|12z|0|34
+Rade Krunić|1g|p|34
+Ferdi Kadıoğlu|1|0|34
+Aílton Gonçalves da Silva|2|1|34
+Ramazan Özcan|2o|u|34
+Matteo Ferrari|2hix|5|34
+Ronny Johnsen|29y|t|34
+Rafael Martín Vázquez|4q|4|34
+Pirri|4|4|34
+Philipp Lienhart|4|u|34
+Fran García|4|4|34
+Daniel Pacheco|56b|4|34|Dani Pacheco
+Fran Mérida|56d|4|34
+Francesco Coco|5gh|5|34
+Sergi Barjuán|56|4|34
+Juninho Paulista|6|1|34
+João Vieira Pinto|6w|8|34
+Pablo Barrios|6|4|34
+Samu Aghehowa|6v|4|34
+Víctor Machín Pérez|67|4|34|Vitolo
+Hedwiges Maduro|78t|7|34
+Benoît Trémoulinas|7|3|34
+Andreas Hinkel|7|6|34
+Marko Rog|7j|b|34
+Djibril Sow|7|s|34
+Manuel Jiménez Jiménez|7|4|34
+Roger Byrne|9|9|34
+Bill Foulkes|9|9|34
+Kieran Richardson|9|9|34
+Nick Powell|9|9|34
+Leny Yoro|9|3|34
+Patrick Dorgu|9|k|34
+Colin Bell|a|9|34
+Émile Mpenza|a|a|34
+Stefan Ortega|a|6|34
+Ian Callaghan|b|9|34
+Diego Cavalieri|b|1|34
+Oussama Assaidi|b|n|34
+Nathaniel Chalobah|cj|9|34
+Diego Moreira|cgw|8a|34
+Luís Boa Morte|d|8|34
+Yaya Sanogo|dt|3|34
+Chuba Akpom|dt|9|34
+Krystian Bielik|d|j|34
+Bobby Zamora|e|9|34
+Luke Young|e|9|34
+Ryan Mason|e|9|34
+Noureddine Naybet|e|n|34
+Benjamin Stambouli|ep|3|34
+Tomáš Pekhart|e|q|34
+David Limberský|e|q|34
+Jorge Andrade|fv|8|34
+Paolo De Ceglie|fq|5|34
+Aldo Serena|fgh|5|34
+Mauricio Pinilla|fhi|r|34
+Luca Antonini|g|5|34
+Giovanni Galli|gjl|5|34
+Mattia Destro|ghi|5|34
+Roberto Rosato|g|5|34
+Ardon Jashari|g|s|34
+Alen Stevanović|h|i|34
+Sabri Lamouchi|hqrs|3|34
+Danilo D'Ambrosio|hl|5|34
+Abel Balbo|il|2|34
+Mapou Yanga-Mbiwa|iry|3|34
+Eraldo Monzeglio|i|5|34
+Enrique Guaita|i|25|34
+Matías Viña|i|g|34
+Alain Boghossian|jq|3|34
+György Garics|j|u|34
+Stefano Mauri|k|5|34
+Thomas Doll|k|6|34
+Lucas Martínez Quarta|l|2|34
+Alban Lafont|l|3e|34
+Andreas Herzog|m|u|34
+Jens Jeremies|m|6|34
+Jan Wouters|mtu|7|34
+Mitchell Weiser|mo|6|34
+Wolfgang Dremmler|m|6|34
+Chris Richards|m|v|34
+Otto Addo|n|m|34
+Hans Tilkowski|n|6|34
+Miloš Jojić|nz|i|34
+Marius Wolf|n|6|34
+Dan-Axel Zagadou|n|3|34
+Carlos Bianchi|p|2|34
+Abdelaziz Barrada|pq|n|34
+François Clerc|r|3|34
+Alassane Pléa|ru|3|34
+Saïd Benrahma|r|w|34
+Lacina Traoré|sx|e|34
+Miralem Sulejmani|tw|i|34
+Denny Landzaat|t|7|34
+Wesley Sonck|t|a|34
+Răzvan Marin|t|o|34
+Florian Grillitsch|t|u|34
+Johan Vonlanthen|u|s|34
+Davy Pröpper|u|7|34
+Paul Verhaegh|u|7|34
+Fagner Conserva Lemos|u|1|34|Fagner
+Guus Til|u|7|34
+Otávio Edmilson da Silva Monteiro|v|18|34|Otávio
+Nélson Oliveira|w|8|34
+Jonas Lössl|x|k|34
+Jack Colback|y|9|34
+Abdoulaye Faye|y|d|34
+Jamaal Lascelles|y|9|34
+Matz Sels|y|a|34
+Matias Fernandez Pardo|y|a|34|Matias Fernandez-Pardo
+Marek Heinz|0|q|33
+Tobias Linderoth|0x|l|33
+Aurélien Chedjou|0z|f|33
+Gabriel Tamaș|0|o|33
+Tugay Kerimoğlu|0|0|33
+Izet Hajrović|0|ps|33
+Selçuk İnan|03|0|33
+Bruma|01uw|8|33
+Przemysław Frankowski|0|j|33
+Yunus Akgün|0|0|33
+Barış Alper Yılmaz|0|0|33
+Steven Caulker|1be|9|33
+Mevlüt Erdinç|1pz|0|33
+Talisca|12w|1|33
+Diego Carlos|17|1|33
+Sebastian Szymański|1|j|33
+Alexis Ruano Delgado|278|4|33
+Okay Yokuşlu|3|0|33
+César Sánchez|48e|4|33
+Julien Faubert|4|3|33
+Sávio Bortolini Pimentel|4|1|33|Sávio
+Luis del Sol|4fi|4|33
+Jesús María Pereda|457|4|33
+Iván de la Peña|5kq|4|33
+Gabri García|5t|4|33
+Eusebio Sacristán|56|4|33
+Oier Olazábal Paredes|5|4|33|Oier Olazábal
+Roony Bardghji|5|l|33
+Germán Burgos|6|2|33
+Dirceu|6j|1|33
+Ignacio Camacho|6|4|33
+Javier Manquillo|6bqy|4|33
+Ivica Dragutinović|7|i|33
+Marcelo Zalayeta|7fj|g|33
+Franco Vázquez|7|5|33
+Ricardo Oliveira|8g|1|33
+Stefano Fiore|8kl|5|33
+Pablo Piatti|8|2|33
+Jocelyn Angloma|8hpq|3|33
+Steve Coppell|9|9|33
+Gabriel Obertan|9y|3|33
+Éric Djemba-Djemba|9|f|33
+Tyler Blackett|9|9|33
+Timothy Fosu-Mensah|9o|7|33
+Scott Sinclair|ac|9|33
+Dickson Etuhu|a|c|33
+Sylvain Distin|apxy|3|33
+Claudio Reyna|ao|v|33
+Enes Ünal|a|0|33
+Patrick Roberts|a|9|33
+Eike Immel|an|6|33
+Danny Murphy|be|9|33
+Phil Neal|b|9|33
+Philipp Degen|bn|s|33
+Jordon Ibe|b|9|33
+Nabil El Zhar|b|n|33
+Stéphane Henchoz|b|s|33
+Jan Mølby|bt|k|33
+Kenneth Omeruo|c|c|33
+Sam Hutchinson|c|9|33
+Jamie Gittens|cn|9|33
+Estêvão Willian|c|1|33|Estevão
+Max Dowman|d|9|33
+Younès Kaboul|e|3|33
+Gilberto da Silva Melo|eh|1|33
+Nicola Berti|ehl|5|33
+Guglielmo Vicario|ef|5|33
+Oliver Skipp|e|9|33
+Mounir El Hamdaoui|elt|n|33
+Yuri Berchiche|ep|4|33
+Clinton Njie|eqr|f|33
+Luigi Bertolini|f|5|33
+Umberto Caligaris|f|5|33
+Cristiano Zanetti|fhil|5|33
+Simone Padoin|f|5|33
+Ivan Ergić|f|i|33
+Daniel Fonseca|fij|g|33
+Emil Audero|f|5|33|Emil Audero Mulyadi
+Federico Gatti|f|5|33
+Cristian Brocchi|ghkl|5|33
+Florin Răducioiu|gs|o|33
+Luca Antonelli|g|5|33
+Amarildo Tavares da Silveira|gil|1|33
+Pierino Prati|gil|5|33
+Mateo Musacchio|gk|2|33
+Bartosz Salamon|g|j|33
+Daniel Maldini|g|5|33
+Herbert Prohaska|hi|u|33
+Juan Pablo Carrizo|hk|2|33
+Amedeo Amadei|hij|5|33
+Mauro Bellugi|hj|5|33
+Valentino Lazaro|hwy|u|33
+Yann M'Vila|h|3|33
+Attilio Ferraris|ik|5|33
+Gerson|ilq|1|33|Gerson Santos Putin
+Faouzi Ghoulam|j|w|33
+Paolo Cannavaro|j|5|33
+Eliseu Pereira dos Santos|kw|8|33|Eliseu
+Cristian Daniel Ledesma|k|5|33
+Boulaye Dia|k|d|33
+Jonathan Ikoné|lp|3|33
+Antonín Barák|l|q|33
+Carsten Jancker|m|6|33
+Thorsten Fink|m|6|33
+Marin Pongračić|m|6b|33
+Andreas Ottl|m|6|33
+Thomas Strunz|m|6|33
+Manuel Friedrich|no|6|33
+Stéphane Chapuisat|n|s|33
+Marwin Hitz|n|s|33
+Daniel Svensson|n|l|33
+Jacob Bruun Larsen|n|k|33
+Joey Veerman|nu|7|33
+Yıldıray Baştürk|o|0|33
+Pirmin Schwegler|o|s|33
+Hans Sarpei|o|m|33
+Dominique Rocheteau|p|3|33
+Arnau Tenas|p|4|33|Arnau Francisco Tenas Bazan
+Norberto Alonso|q|2|33
+Habib Beye|qy|d|33
+Luis Suárez|q|h|33
+Boubacar Kamara|q|3|33
+Maxwel Cornet|r|e|33
+Moussa Niakhaté|r|d|33
+Jakob Poulsen|s|k|33
+Michel Hidalgo|s|3|33
+Nampalys Mendy|s|3d|33
+Tim de Cler|t|7|33
+Remko Pasveer|tu|7|33
+Ruud Geels|tu|7|33
+Moses Simon|t|c|33
+Rasmus Kristensen|t|k|33
+Dominik Kotarski|t|b|33
+Adri van Tiggelen|u|7|33
+Simon Poulsen|u|k|33
+Helton Arruda|v|1|33|Helton
+Gonçalo Paciência|v|8|33
+Zeki Amdouni|w|s|33
+John Ruddy|xy|9|33
+Antonee Robinson|x|v|33
+Harvey Barnes|y|9|33
+Charles N'Zogbia|y|3|33
+Mohamed Diamé|y|d|33
+Emil Krafth|y|l|33
+Gökhan Zan|02|0|32
+Cristiano Marques Gomes|0or|1|32|Cris
+Colin Kâzım-Richards|01|0|32
+Uğurcan Çakır|03|0|32
+André Santos|1d|1|32
+Alex de Souza|1|1|32
+Nathan Redmond|2|9|32
+Ricardo Luís Pozzi Rodrigues|2|1|32|Ricardinho
+Ogenyi Onazi|3k|c|32
+Dame N'Doye|3|d|32
+Adrian Mierzejewski|3|j|32
+Borna Barišić|3|b|32
+Pedro León|4|4|32
+Josep Samitier|45|4|32
+Francisco Buyo|47|4|32
+Rafael Gordillo|4|4|32
+Luis Milla|458|4|32
+Lucas Silva Borges|4q|1|32|Lucas Silva
+Santiago Ezquerro|56|4|32
+Víctor Muñoz|5|4|32
+Alberto Botía|57|4|32
+Raúl Vicente Amarilla|5|4|32|Raúl Amarilla
+Rafa Mir|578|4|32
+Vladimir Jugović|6fhks|i|32
+Óliver Torres|6v|4|32
+Florent Sinama-Pongolle|6b|3|32|Florent Sinama Pongolle
+José Chamot|6gk|2|32
+Matías Kranevitter|67|2|32
+Sergio Escudero Palomo|7|4|32
+Maximilian Wöber|7t|u|32
+Bryan Gil|78e|4|32
+Miguel Ángel Angulo|8|4|32
+Eduardo César Gaspar|8d|1|32|Edu
+Fabián Orellana|8|r|32
+Stefan Schwarz|8dlow|l|32
+Cristhian Mosquera|8d|4|32
+Ryan Shawcross|9|9|32
+James Wilson|9|9|32
+Cameron Borthwick-Jackson|9|9|32
+Carlos Baleba|9|f|32
+Don Revie|a|9|32
+Nedum Onuoha|a|9c|32
+Savinho|aeu|1|32
+Nick Barmby|bex|9|32
+Jon Flanagan|b|9|32
+Stig Inge Bjørnebye|b|t|32
+Gus Poyet|ce|g|32
+Slobodan Rajković|cu|i|32
+Mbark Boussoufa|ct|n|32
+Keira Walsh|c|9|32
+Tariq Lamptey|c|9m|32
+Myles Lewis-Skelly|d|9|32
+Emiliano Viviano|dhl|5|32
+Guy Demel|dn|e|32
+Jake Livermore|e|9|32
+Kyle Walker-Peters|e|9|32
+Mathys Tel|em|3|32
+Adam Smith|e|9|32
+Fabrizio Miccoli|fglw|5|32
+Sandro Salvadore|fg|5|32
+Gino Colaussi|f|5|32
+Nicola Legrottaglie|fg|5|32
+Marco Motta|fi|5|32
+Moreno Torricelli|fl|5|32
+Alessio Tacchinardi|f|5|32
+Virginio Rosetta|f|5|32
+Mattia Caldara|fg|5|32
+Rolando Mandragora|f|5|32
+Alessandro Mancini|ghi|1|32|Mancini
+Alberico Evani|g|5|32
+Angelo Anquilletti|g|5|32
+Riccardo Saponara|gl|5|32
+Andrea Conti|g|5|32
+Fodé Ballo-Touré|gs|d|32
+Kerlon|ht|1|32|Kerlon Moura Souza
+Wim Jonk|htu|7|32
+Mario Corso|h|5|32
+Angelo Domenghini|hi|5|32
+Saphir Taïder|h|w|32
+Leandro Cufré|is|2|32
+Paulo Sérgio Silvestre do Nascimento|imo|1|32|Paulo Sérgio
+Giuseppe Giannini|ij|5|32
+Leandro Castán|i|1|32
+Mile Svilar|iw|a|32
+Ante Ćorić|i|b|32
+Diego Demme|j|6|32
+Rafael Cabral|j|1|32
+Rabiu Afolabi|js|c|32
+Alessandro Gamberini|jl|5|32
+Alessandro Buongiorno|j|5|32
+Jesper Lindstrøm|j|k|32
+Moritz Leitner|kn|6|32
+Mattia Zaccagni|k|5|32
+Roger Ibañez|k|1|32
+Gonzalo Javier Rodríguez|l|2|32|Gonzalo Rodríguez
+Márcio Roberto dos Santos|lt|1|32
+Gaetano Castrovilli|l|5|32
+Edimilson Fernandes|l|s|32
+Nils Petersen|m|6|32
+Søren Lerby|mstu|k|32
+Jan Kirchhoff|m|6|32
+Fiete Arp|m|6|32
+Dieter Hoeneß|m|6|32
+Bernd Förster|m|6|32
+Christian Wörns|nop|6|32
+Nico Schulz|n|6|32
+Maximilian Philipp|n|6|32
+Carsten Ramelow|o|6|32
+Amine Adli|o|n|32
+Paul Le Guen|p|3|32
+Bonaventure Kalou|p|e|32
+Joël Bats|p|3|32
+Lucas Beraldo|p|1|32
+Benoît Cheyrou|q|3|32
+Héctor Yazalde|q|2|32
+Bernard Genghini|qs|3|32
+Jonathan Clauss|q|3|32
+Álvaro González Soberón|q|4|32
+Patrick Müller|rs|s|32
+Jimmy Briand|r|3|32
+Kenny Tete|rt|7|32
+Pablo Contreras|s|r|32
+Patrick Battiston|s|3|32
+Wilfried Singo|s|e|32
+Lorenzo Ebecilio|t|7|32
+Luciano Narsingh|tu|7|32
+Luc Nilis|u|a|32
+Huub Stevens|u|7|32
+André Almeida|w|8|32
+Fredrik Aursnes|w|t|32
+Brian McBride|x|v|32
+Kevin Mbabu|y|s|32
+Matt Targett|y|9|32
+Ümit Davala|0gh|0|31
+Servet Çetin|01|0|31
+Didier Six|0q|3|31
+Florin Andone|0|o|31
+Viorel Moldovan|1|o|31
+Julien Escudé|27t|3|31
+Eduardo Gonçalves de Oliveira|2|1|31
+Gökdeniz Karadeniz|3|0|31
+Lewis Baker|3c|9|31
+Raúl Bravo|4|4|31
+Nenê|4ps|1|31
+Agne Simonsson|4|l|31
+Rafael Alkorta|4|4|31
+Álvaro Domínguez Soto|46|4|31|Álvaro Domínguez
+Pablo Gabriel García|46g|g|31
+Chendo|4|4|31
+Raúl de Tomás|4w|4|31
+Willian José|4|1|31
+Reinier|4n|1|31
+Winston Bogarde|5cgt|7|31
+Diego Capel|57|4|31
+José Mari Bakero|5|4|31
+Guillermo Amor|5l|4|31
+Jordi Gómez|5|4|31
+Estanislau Basora|5|4|31
+Luis Cubilla|5|g|31
+Antonio López Guerrero|6|4|31|Antonio López
+Pablo Ibáñez|6|4|31
+Mariano Pernía|6|4|31
+Andoni Goikoetxea Olaskoaga|6|4|31|Andoni Goikoetxea
+Cléber Santana|6|1|31
+Felipe Augusto de Almeida Monteiro|6v|1|31
+Duda|7|8|31
+Daniel Ayala|7b|4|31
+Nicolás Pareja|7|2|31
+Marcos Lopes|7as|8|31
+Frank Arnesen|8tu|k|31
+Amedeo Carboni|8il|5|31
+Jonathan Viera|8|4|31
+Zakaria Bakkali|8u|a|31
+Yunus Musah|8g|v|31
+Gary Pallister|9|9|31
+Angel Gomes|9q|9|31
+James Garner|9x|9|31
+Jesper Olsen|9t|k|31
+Richard Wright|adx|9|31
+Alf-Inge Håland|a|t|31|Alf-Inge Haaland
+Ben Mee|a|9|31
+Rio Ngumoha|b|9|31
+Tiago Ilori|b|8|31
+Andrea Dossena|bj|5|31
+Salif Diao|bs|d|31
+Stefan Bajcetic|b|4|31
+Dennis Wise|c|9|31
+Josh McEachran|c|9|31
+Mineiro|c|1|31
+Magnus Hedman|c|l|31
+Mike Penders|c|a|31
+Tony Woodcock|d|9|31
+Quincy Owusu-Abeyie|dt|m|31
+Jérémie Aliadière|d|3|31
+Tom Carroll|e|9|31
+Steed Malbranque|er|3|31
+Romeo Benetti|fghi|5|31
+Tommaso Rocchi|fhk|5|31
+Raffaele Palladino|f|5|31
+Antonio Mirante|fgi|5|31
+Riccardo Orsolini|f|5|31
+Johann Vogel|gu|s|31
+Martin Laursen|g|k|31
+Marco Donadel|gjl|5|31
+Claudio Borghi|g|2|31
+Andrea Bertolacci|gi|5|31
+hachim mastour|g|n|31
+José Mauri|g|5|31
+Raoul Bellanova|gh|5|31
+Riccardo Ferri|h|5|31
+Andy van der Meyde|htux|7|31
+Marco Benassi|hl|5|31
+Alfred Duncan|hl|m|31
+Olivier Dacourt|hix|3|31
+Antar Yahia|h|w|31
+Jair da Costa|hi|1|31
+Ernesto Mascheroni|h|5g|31
+Cristiano Biraghi|hl|5|31
+Vampeta|hpu|1|31
+Cesare Bovo|i|5|31
+Amedeo Biavati|i|5|31
+Roberto Pruzzo|il|5|31
+Neil El Aynaoui|i|n|31
+Kenneth Taylor|kt|7|31
+Marius Lăcătuș|l|o|31
+Ianis Hagi|l|o|31
+Thomas Linke|m|6|31
+Mickaël Cuisance|mq|3|31|Michaël Cuisance
+Paul Wanner|mu|6u|31
+Lennart Karl|m|6|31
+Matthew Amoah|n|m|31
+Felipe Santana|n|1|31
+Frank Mill|n|6|31
+Leonardo Bittencourt|n|6|31
+Jeremy Toljan|n|6|31
+Felix Passlack|n|6|31
+Diego Placente|o|2|31
+Jurica Vranješ|o|b|31
+Sidney Sam|o|6|31
+Thomas Brdarić|o|6|31
+Lucas Alario|o|2|31
+Levin Öztunalı|o|6|31
+Wendell|ov|1|31|Wendell Nascimento Borges
+Patrick Pentz|o|u|31
+Mitchel Bakker|op|7|31
+Steve Gohouri|p|e|31
+Yvon Le Roux|pqs|3|31
+Jérôme Rothen|ps|3|31
+Karim Ziani|q|w|31
+Klas Ingesson|qu|l|31
+Miguel Lopes|rv|8|31
+Elisha Owusu|r|m|31
+Ralf Edström|su|l|31
+Jerko Leko|s|b|31
+Bruno Bellone|s|3|31
+Benjamin Moukandjo|s|f|31
+Ismail Jakobs|s|6d|31
+Nicolai Boilesen|t|k|31
+Niki Zimling|t|k|31
+Henk Timmer|t|7|31
+Eyong Enoh|t|f|31
+Tijani Babangida|t|c|31
+Robert de Pinho de Souza|u|1|31
+Ibrahim Sangaré|u|e|31
+Orlando Engelaar|u|7|31
+Fernando Gomes|v|8|31
+Cristian Săpunaru|v|o|31
+Jorge Costa|v|8|31
+Willy Boly|v|e|31
+Paulo Fonseca|v|8|31
+Rogelio Funes Mori|w|2|31
+Franco Cervi|w|2|31
+Alexander Bah|w|k|31
+Ray Wilson|x|9|31
+Marcus Hahnemann|x|v|31
+Tom Davies|x|9|31
+Tino Livramento|y|9|31
+Steven Taylor|y|9|31
+Mehdi Abeid|yz|w|31
+Adam Armstrong|y|9|31
+Henri Saivet|y|d|31
+Omar Elabdellaoui|0a|t|30
+Adrian Ilie|028|o|30
+Bülent Korkmaz|0|0|30
+Badou Ndiaye|03|d|30
+Samuel Holmén|1z|l|30
+Milan Rapaić|1|b|30
+Fabian Ernst|2|6|30
+Raimond Aumann|2m|6|30
+Oğuzhan Özyakup|2d|0|30
+Marcelo Antônio Guedes Filho|2ru|1|30
+Roberto Hilbert|2o|6|30
+Abdul Majeed Waris|3v|m|30
+Carl Medjani|3bs|w|30
+Lars Olsen|3|k|30
+Essaïd Belkalem|3|w|30
+Miguel Torres Gómez|4|4|30
+Ismael Urzaiz|4t|4|30
+José Manuel Jurado|46|4|30
+Héctor Rial|4q|4|30
+José Emilio Amavisca|4|4|30
+Albert Celades|45|4|30
+Jacinto Quincoces|4|4|30
+Philippe Christanval|5qs|3|30
+Francisco José Carrasco|5|4|30|Lobo Carrasco
+Gerard López|58s|4|30
+Thomas Christiansen|5|4|30
+Ignasi Miquel|5d|4|30
+Ferran Olivella|5|4|30
+Carles Pérez|5i|4|30
+Marc Bernal|5|4|30
+Rúben Micael|6v|8|30
+Ángel Javier Arizmendi|68|4|30
+Raphaël Wicky|6|s|30
+Larbi Benbarek|6q|3|30
+Pizzi|6wz|8|30
+Jesús Gámez|6y|4|30
+Marco Andreolli|7hi|5|30
+Ilie Dumitrescu|7e|o|30
+Karim Rekik|7aqu|7|30
+Coke|7|4|30|Jorge Andújar Moreno
+Curro Torres|8|4|30
+Asier del Horno|8c|4|30
+Ignacio María González|8sy|g|30
+Alejandro Damián Domínguez|8|2|30|Alejandro Domínguez
+Miodrag Belodedici|8|o|30
+Goran Vlaović|8|b|30
+Santiago Mina|8|4|30|Santi Mina
+Selim Amallah|8|an|30
+Jesper Blomqvist|9gx|l|30
+John Sivebæk|9s|k|30
+Brandon Williams|9|9|30
+Javier Garrido|ak|4|30
+Pablo Marí|adl|4|30
+Claudio Echeverri|aow|2|30
+Bernard Diomède|b|3|30
+Glenn Hysén|blu|l|30
+Alex Teixeira|bh|1|30
+Pajtim Kasami|bk|s|30
+Sepp van den Berg|b|7|30
+Nathaniel Phillips|b|9|30|Nat Phillips
+Vivian Woodward|ce|9|30
+Lee Dixon|d|9|30
+Paul Mariner|d|9|30
+Nacer Barazite|ds|7|30
+Henri Lansbury|d|9|30
+Anders Limpar|dx|l|30
+Lauren James|d|9|30
+Fábio Vieira|dv|8|30
+Bill Nicholson|e|9|30
+Darren Anderton|e|9|30
+Erik Edman|e|l|30
+Pedro Mendes|ev|8|30
+Matthew Etherington|e|9|30
+Kyle Naughton|e|9|30
+Kasey Keller|e|v|30
+Pierluigi Gollini|eijl|5|30
+Frederik Sørensen|f|k|30
+Stefano Tacconi|fh|5|30
+Pietro Serantoni|fhi|5|30
+Richmond Boakye|f|m|30
+Jhon Lucumí|f|h|30
+Nicolò Fagioli|f|5|30
+Koni De Winter|fg|a|30
+Digão|g|1|30
+Marco Simone|gps|5|30
+Gabriel Vasconcellos Ferreira|gj|1|30|Gabriel
+Luka Romero|gk|2|30
+Ivano Bordon|h|5|30
+Luc Castaignos|h|7|30
+Lennart Skoglund|h|l|30
+Alejandro Scopelli|hiw|25|30
+Pietro Ferraris|hj|5|30
+Dodô|hi|1|30|José Rodolfo Pires Ribeiro
+Giancarlo De Sisti|il|5|30
+Antonio Juliano|j|5|30
+Nikola Maksimović|j|i|30
+Hassan Yebda|jw|w|30
+Libor Kozák|k|q|30
+Valon Berisha|k|t|30
+Dušan Basta|k|i|30
+Filip Đorđević|k|i|30
+Facundo Roncaglia|l|2|30
+Thomas Kraft|mr|6|30
+Lothar Emmerich|n|6|30
+Fábio Silva|nuv|8|30
+Patrick Helmes|o|6|30
+Teddy Lucic|o|l|30
+Jan Heintze|ou|k|30
+Robson Ponte|o|6|30
+Reinaldo da Cruz Oliveira|p|1|30|Reinaldo
+Danijel Ljuboja|p|i|30
+Modeste M'Bami|pq|f|30|Modeste Mbami
+Jean-Christophe Bahebeck|p|3|30
+Ethan Mbappé|p|3|30
+Bakari Koné|q|e|30
+Benoît Pedretti|qr|3|30
+Abdelkader Ghezzal|r|w|30
+Nadir Belhadj|r|w|30
+Pavel Šulc|r|q|30
+Castello Lukeba|r|3|30
+Claude Puel|s|3|30
+Petter Hansson|s|l|30
+Jemerson|s|1|30
+Ismaïl Aissati|tu|n|30
+John van 't Schip|t|7|30
+Jaïro Riedewald|t|7|30
+Anwar El Ghazi|tux|7|30
+Eric Addo|u|m|30
+Marc Degryse|u|a|30
+Derrick Luckassen|u|m|30
+Ricardo Pepi|u|v|30
+Daniel Fernandes|v|8|30
+Jonathan Urretaviscaya|w|g|30
+Caio Lucas Fernandes|w|1|30|Caio Lucas
+James Vaughan|x|9|30
+Eldin Jakupović|x|s|30
+Baye Oumar Niasse|x|d|30|Oumar Niasse
+Abdoulaye Doucouré|x|x|30
+Tyias Browning|x|9|30
+Dwight McNeil|x|9|30
+Sammy Ameobi|y|9c|30
+Philippe Albert|y|a|30
+Edin Višća|z|p|30
+Bruno Quadros|0|1|29
+Abdülkerim Bardakçı|0|0|29
+Sabri Sarıoğlu|0|0|29
+Tanju Çolak|01|0|29
+Sérgio Oliveira|0iv|8|29
+Mehmet Aurelio|123|0|29
+Mert Nobre|12|1|29|Márcio Nobre
+Uche Okechukwu|1|c|29
+Jhon Durán|1w|h|29
+Óscar Córdoba|2|h|29
+Thomas Myhre|2x|t|29
+Rodrigo Tello|2|r|29
+Laurie Cunningham|49q|9|29
+José Luis Caminero|46|4|29
+Miguel Pardeza|4|4|29
+Mutiu Adepoju|4|c|29
+José Manuel Ochotorena|48|4|29
+Igor Jovićević|4|b|29
+Goyo Benito|4|4|29
+César Rodríguez Álvarez|5|4|29
+Rubén Iván Martínez|5|4|29
+Josep Maria Fusté|5|4|29
+Santiago Bueno|5|g|29
+Abel Ruiz|5|4|29
+Juan Miranda|5|4|29
+Gerard Martín|5|4|29
+Kiko|6|4|29
+Daniel Díaz|6|2|29|Cata Díaz
+Adelardo Rodríguez|6|4|29
+Roberto Jiménez Gago|6w|4|29
+Javier Irureta|6|4|29
+Enrique Collar|68|4|29
+Santiago Denia Sánchez|6|4|29|Santi Denia
+Isacio Calleja|6|4|29
+Arthur Vermeeren|6|a|29
+Sergio Camello|6|4|29
+Aldo Duscher|7|2|29
+Guido Pizarro|7|2|29
+Ivan Jurić|7|b|29
+Renato Dirnei Florêncio|7|1|29
+Johannes Geis|7|6|29
+Albert Sambi Lokonga|7d|a|29
+Emiliano Moretti|8fl|5|29
+Faas Wilkes|8h|7|29
+Víctor Aristizábal|8|h|29
+Joachim Björklund|8|l|29
+Alex Stepney|9c|9|29
+Tommy Taylor|9|9|29
+Danny Guthrie|9by|9|29
+Ayden Heaven|9d|9|29
+Peter Reid|ax|9|29
+Darius Vassell|a|9|29
+Justin Fashanu|ay|9|29
+Pablo Maffeo|a|4|29
+Lukas Nmecha|a|6|29
+Paul Konchesky|be|9|29
+Ray Kennedy|bd|9|29
+Terry McDermott|by|9|29
+Daniele Padelli|bh|5|29
+David N'Gog|bp|3|29|David Ngog
+Sander Westerveld|bx|7|29
+Jack Robinson|b|9|29
+Graeme Le Saux|c|9|29
+Chris Sutton|c|9|29
+Ed de Goey|c|7|29
+Mario Melchiot|ct|7|29
+Papy Djilobodji|c|d|29
+Marcus Bettinelli|c|9|29
+Matt Miazga|c|v|29
+Filip Jörgensen|c|k|29
+Leon Britton|d|9|29
+Kristoffer Olsson|d|l|29
+Rémi Garde|dr|3|29
+Wayne Routledge|ey|9|29
+Sandro Raniere|e|1|29
+Georges-Kévin N'Koudou|eqs|3f|29|Georges-Kévin Nkoudou
+Alessandro Birindelli|f|5|29
+Marco Marchionni|fl|5|29
+Mattia Cassani|fl|5|29
+Jonathan Zebina|fi|3|29
+Cristian Molinaro|f|5|29
+Olivier Kapo|fs|3|29
+Ugo Locatelli|fh|5|29
+Fabio Pecchia|fj|5|29
+Jonathan Biabiany|gh|3|29
+Andrea Petagna|g|5|29
+Nevio Scala|ghil|5|29
+Ferruccio Valcareggi|gl|5|29
+Rodrigo Ely|g|15|29
+Ciriaco Sforza|hm|s|29
+Rubén Sosa|hkn|g|29
+Denis Alibek|h|o|29|Denis Alibec
+Ivica Ivušić|h|b|29
+José Ángel Valdés|iv|4|29
+Leonardo Balerdi|inq|2|29
+Luca Pellegrini|i|5|29
+Anass Salah-Eddine|it|7n|29
+Benjamin Tahirović|it|p|29
+Giuseppe Cavanna|j|5|29
+Michele Andreolo|jk|5g|29
+Luca Marchegiani|k|5|29
+Marvin Compper|l|6|29
+Manuel Pasqual|l|5|29
+Pedro Gonçalves|l|8|29|Pedro António Pereira Gonçalves
+Patrick Owomoyela|n|6|29
+Marvin Ducksch|n|6|29
+Wolfgang Rolff|o|6|29
+Marko Babić|o|b|29
+Stefan Reinartz|o|6|29
+Constant Djakpa|o|e|29
+Dieter Herzog|o|6|29
+Guéla Doué|o|e|29
+Peguy Luyindula|pqr|3|29
+Ricardo Gomes|pw|1|29
+Senny Mayulu|p|3|29
+Rod Fanni|q|3|29
+Morgan Amalfitano|q|3|29
+Wilson Oruma|q|c|29
+Valère Germain|qs|3|29
+Morgan Sanson|q|3|29
+César Delgado|r|2|29
+Mário Coluna|rw|8|29
+Lamine Gassama|r|d|29
+Henri Bedimo|r|f|29
+Rachid Ghezzal|rs|w|29
+Sergi Darder|r|4|29
+Lucas Tousart|r|3|29
+Rémy Vercoutre|r|3|29
+Emir Bajrami|s|l|29
+Nikola Pokrivač|s|b|29
+Zakaria Labyad|tu|n|29
+Piet Schrijvers|t|7|29
+Darío Cvitanich|t|2|29
+Václav Černý|t|q|29
+Arthur Numan|u|7|29
+Jeroen Zoet|u|7|29
+Dennis Man|u|o|29
+Quim|w|8|29
+Jakub Wawrzyniak|w|j|29
+Facundo Ferreyra|wy|2|29
+Mehdi Carcela|w|an|29|Mehdi Carcela-González
+Richard Ríos|w|h|29
+Nigel Martyn|x|9|29
+James Beattie|x|9|29
+Marlon Harewood|y|9|29
+Xisco|y|4|29
+Sean Longstaff|y|9|29
+Jacob Ramsey|y|9|29
+Yoan Gouffran|y|3|29
+Davie Selke|z|6|29
+Flávio Conceição|04n|1|28
+Stjepan Tomas|01|b|28
+Carlos Alberto de Oliveira Capone|0|1|28|Carlos Alberto de Oliveira
+Rüdiger Abramczik|0n|6|28
+Éder Aleixo de Assis|1|1|28|Éder
+Ümit Özat|1|0|28
+Mamadou Niang|12q|d|28|Mamadou Niang Babacar Ndiaye
+Samet Akaydın|13|0|28
+Tolgay Arslan|2|06|28
+Erkan Zengin|23|l|28
+Hugo Rodallega|3|h|28
+Arkadiusz Głowacki|3|j|28
+Ondřej Čelůstka|3|q|28
+Manuel da Costa|3luz|n|28
+David Mateos|4|4|28
+Carlos Diogo|4|g|28
+Francisco Pavón|4|4|28
+Pedro Munitis|4|4|28
+Ricardo Rocha|4|1|28
+Ricardo Gallego|4|4|28
+Juanito|46|4|28
+Rubén Yáñez|4|4|28
+Miguel Gutiérrez|4jo|4|28
+Salvador Sadurní|5|4|28
+Javier Urruticoechea|5|4|28
+José Ramón Alexanko|5|4|28
+Migueli|5|4|28
+Juan Manuel Asensi|5|4|28
+Jordan Larsson|5|l|28
+Martin Hongla|5|f|28
+Pablo Torre|5|4|28
+Ariel Ibagaza|6|2|28
+Léo Baptistão|6|1|28
+Manu del Moral|67|4|28|Manuel del Moral
+José Francisco Molina|68|4|28
+Luis Islas|6|2|28
+Joaquín Peiró|6hi|4|28
+Mista|68|4|28
+Diego Alonso|68|g|28
+Josuha Guilavogui|6|3|28
+Johnny Cardoso|6|v|28
+Samuel Lino|68|1|28
+Timothée Kolodziejczak|7r|3|28
+Abdoulay Konko|7fk|3|28
+José Campaña|7v|4|28
+Jonathas de Jesus|7|1|28
+Jorge Carrascal|7|h|28
+Tino Costa|8l|2|28|Alberto Costa
+Bernardo Corradi|8ahk|5|28
+Paulo Sérgio Rosa|8|1|28|Viola
+Dennis Viollet|9|9|28
+Brian Kidd|9adx|9|28
+Sylvan Ebanks-Blake|9|9|28
+Francis Lee|a|9|28
+Danny Mills|a|9|28
+Stuart Taylor|ad|9|28
+Djamel Abdoun|a|w|28
+Zack Steffen|a|v|28
+Chris Kirkland|b|9|28
+David Nugent|b|9|28
+Øyvind Leonhardsen|be|t|28
+Stephen Darby|b|9|28
+Igor Bišćan|b|b|28
+Alexander Kačaniklić|b|l|28
+Samet Yeşil|bo|6|28|Samed Yeşil
+Pedro Chirivella|b|4|28
+Rhian Brewster|b|9|28
+Jérémy Jacquet|b|3|28
+Peter Osgood|c|9|28
+Emerson Thome|cw|1|28
+Jürgen Macho|c|u|28
+Serey Die|c|e|28
+Kiernan Dewsbury-Hall|cx|9|28
+Datro Fofana|c|e|28|David Datro Fofana
+Lesley Ugochukwu|c|3|28
+Rami Shaaban|d|l|28
+John Jensen|d|k|28
+Gedion Zelalem|d|6v|28
+Jeff Reine-Adélaïde|dr|3|28
+Nuno Tavares|dw|8|28
+Timothée Atouba|et|f|28
+Bruno Uvini|ej|1|28
+Archie Gray|e|9|28
+Cameron Carter-Vickers|e|v|28
+Luca Marrone|f|5|28
+Federico Peluso|fk|5|28
+Mario Varglien|f|5|28
+Gianluca Lapadula|fj|5|28
+Lloyd Kelly|fy|9|28
+Felipe Mattioni|gx|1|28
+Matías Silvestre|gh|2|28
+Roberto Mussi|g|5|28
+Fernando De Napoli|gj|5|28
+Franco Tancredi|gi|5|28
+Thomas Helveg|gh|k|28
+Luca Castellazzi|h|5|28
+Pierre Womé|hi|f|28
+Attilio Demaría|h|25|28
+Franco Selvaggi|hi|5|28
+Aristide Guarneri|hj|5|28
+Armando Castellazzi|h|5|28
+Gianpiero Marini|h|5|28
+Harald Nielsen|hj|k|28
+Mario Bertini|hl|5|28
+George Pușcaș|h|o|28
+Iván Marcano|i|4|28
+Eusebio Di Francesco|i|5|28
+Jonas Thern|ijw|l|28
+Renato Gaúcho|i|1|28
+Ervin Zukanović|ijl|p|28
+Miguel Britos|j|g|28
+Fabio Liverani|jkl|5|28
+Leonardo Pavoletti|j|5|28
+Lorenzo De Silvestri|kl|5|28
+Paolo Pulici|l|5|28
+Per Krøldrup|lx|k|28
+Karl Mai|m|6|28
+Oscar Lewicki|m|l|28
+Breno Borges|m|1|28
+Flemming Povlsen|nu|k|28
+Lars Ricken|n|6|28
+Oliver Kirch|n|6|28
+Fredrik Stenman|o|l|28
+Thomas Dooley|o|v|28
+Gustavo Puerta|o|h|28
+Siaka Tiéné|p|e|28
+Nicolas Douchez|p|3|28
+Daniel Bravo|pqrs|3|28
+Lucas Chevalier|p|3|28
+Foued Kadir|q|w|28
+Rudi Skácel|q|q|28
+Souleymane Diawara|q|d|28
+Paulo César Caju|q|1|28
+Martin Terrier|r|3|28
+Yassine Benzia|r|w|28
+Lukman Haruna|s|c|28
+Uwa Elderson Echiéjilé|s|c|28|Elderson Echiéjilé
+Ivan Cavaleiro|sw|8|28
+Youssef Aït Bennasser|s|n|28
+Pietro Pellegri|s|5|28
+Bryan Roy|t|7|28
+John Bosman|tu|7|28
+Adam Maher|u|7|28
+Ivica Kralj|uv|i|28
+Jerdy Schouten|u|7|28
+Marco Estrada|x|r|28
+Lee Bowyer|y|9|28
+Jackie Milburn|y|9|28
+Peter Withe|y|9|28
+James Tavernier|y|9|28
+Peter Løvenkrands|y|k|28
+Mbo Mpenza|0|a|27
+Caner Erkin|012h|0|27
+Semih Kaya|0|0|27
+Ahmet Çalık|0|0|27
+Mariano|07|1|27|Mariano Ferreira Filho
+Gökhan Gönül|12|0|27
+Anthony Šerić|2k|b|27
+Vedran Runje|2q|b|27
+Gökhan Töre|2c|0|27
+Denis Drăguș|3|o|27
+Javier García Portillo|4l|4|27
+Joaquín Caparrós|4|4|27
+Luis Regueiro|4|4|27
+Miguel Ángel González Suárez|4|4|27
+Marcos Alonso Imaz|4|4|27|Marquitos
+Dejan Petković|47|i|27
+Carlos Peña|4|2|27|Carlos Alberto Peña
+Roberto Fernández Bonillo|58|4|27|Robert Fernández
+Ruud Hesp|5|7|27
+Miguel Ángel Alonso|5|4|27|Periko Alonso
+Julio Alberto Moreno|56|4|27|Julio Alberto
+Marlon|5|1|27
+Adrián Bernabé|5a|4|27
+Ilias Akhomach|5|n|27
+Zvonimir Vukić|6|i|27
+Luis Amaranto Perea|6|h|27
+Luciano Galletti|6j|2|27
+Guilherme Siqueira|68hkw|1|27
+Rubén Pérez del Mármol|6|4|27
+Alemão|6j|1|27
+Feliciano Rivilla|6|4|27
+Rafael Santos Borré|6|h|27
+Tom De Mul|7t|a|27
+Darío Silva|7|g|27
+Lautaro Acosta|7|2|27
+José Ángel Crespo|7|4|27
+Daniel Carriço|7|8|27
+Sébastien Corchia|7w|3|27
+Álvaro Fernández|7s|4|27
+David Navarro|8|4|27
+Marco Caneira|8hw|8|27
+Fabián Estoyanoff|8|g|27
+Sisinio González Martínez|8|4|27
+Salif Keïta|8q|x|27
+Bruno Zuculini|8a|2|27
+Carles Gil|8|4|27
+Rúben Vezo|8|8|27
+Uroš Račić|8|i|27
+Neil Webb|9|9|27
+Dion Dublin|9|9|27
+Arnold Mühren|9t|7|27
+Ravel Morrison|9k|9|27
+Matty James|9|9|27
+Michael Tarnat|am|6|27
+Ousmane Dabo|ahks|3|27
+Paul Bosvelt|a|7|27
+Olivier Ntcham|a|3f|27
+Ivan Ilić|a|i|27
+Michael Johnson|ax|9|27
+Phil Thompson|b|9|27
+Sammy Lee|b|9|27
+Gerry Byrne|b|9|27
+Anthony Le Tallec|b|3|27
+Roy Evans|b|9|27
+Ryan Kent|b|9|27
+Fara Williams|bx|9|27
+Tom Ince|b|9|27
+Andre Wisdom|b|9|27
+Lewis Hall|cy|9|27
+Josh Acheampong|c|9|27
+Ted Drake|d|9|27
+Paul Merson|d|9|27
+Kenny Sansom|dxy|9|27
+Steve Bould|d|9|27
+Stan Mortensen|d|9|27
+Isaac Hayden|dy|9|27
+Alan Mullery|e|9|27
+Grzegorz Rasiak|e|j|27
+Ricardo Villa|e|2|27
+Destiny Udogie|e|5|27
+Mateus Fernandes|e|8|27
+Giancarlo Bercellino|fk|5|27
+Dario Knežević|f|b|27
+Matteo Brighi|fi|5|27
+Fabián Carini|fh|g|27
+Rubinho|f|1|27
+Rômulo Souza Orestes Caldeira|fkl|5|27|Rômulo
+Roberto Anzolin|f|5|27
+André Cruz|gj|1|27
+Flavio Roma|gks|5|27
+Ibrahim Ba|gq|3|27
+Antonio Valentín Angelillo|ghi|25|27
+Dino Sani|g|1|27
+Houssine Kharja|hilp|n|27
+Robert Acquafresca|h|5|27
+Khalilou Fadiga|h|d|27
+Ezequiel Schelotto|h|5|27
+Ishak Belfodil|hr|w|27
+Jérémie Bréchet|hru|3|27
+Carlos Augusto|h|1|27
+Sebastiano Espositon|h|5|27|Sebastiano Esposito
+Stefano Okaka|i|5|27
+Giacomo Losi|i|5|27
+Ezequiel Ponce|i|2|27
+Giandomenico Mesto|j|5|27
+Omar El Kaddouri|j|n|27
+Germán Denis|j|2|27
+Anfilogino Guarisi|k|15|27
+Wesley Hoedt|k|7|27
+Taty Castellanos|k|2|27
+Rafał Wolski|l|j|27
+Oliver Christensen|l|k|27
+Gernot Rohr|m|6|27
+Christian Lell|m|6|27
+Andreas Görlitz|m|6|27
+Bruno Labbadia|m|6|27
+Jupp Kapellmann|m|6|27
+Reinhard Libuda|n|6|27
+Anthony Modeste|n|3|27
+Dženis Burnić|n|p|27
+Franco Foda|o|6|27
+Daniel Schwaab|o|6|27
+Pierre-Michel Lasogga|o|6|27
+Nathan Tella|o|c|27
+Marcelo Lipatín|p|g|27
+Éverton Santos|p|1|27
+Jean-Pierre Adams|p|3|27
+Marcin Bułka|p|j|27
+Arnaud Kalimuendo|p|3|27
+Mika Godts|pt|a|27
+Abdoulaye Meïté|q|e|27
+Fernandão|q|1|27
+Éric Deflandre|r|a|27
+Wim Suurbier|st|7|27
+Jean-Luc Ettori|s|3|27
+Yvon Douis|s|3|27
+Joey Didulica|t|b|27
+Mike van der Hoorn|t|7|27
+Moestafa El Kabir|t|7n|27|Mostapha El Kabir
+Abdelhak Nouri|t|7|27
+Jarrad Branthwaite|ux|9|27
+Roy Beerens|u|7|27
+Danny Koevermans|u|7|27
+Otman Bakkal|u|7|27
+Berry van Aerle|u|7|27
+Björn Nordqvist|u|l|27
+Diego Tardelli|u|1|27
+Esmir Bajraktarević|u|pv|27
+Paulinho McLaren|v|1|27
+José Carlos Ferreira Filho|v|1|27
+Nabil Ghilas|v|w|27
+Moussa Marega|v|x|27
+José Roberto de Oliveira|w|1|27
+José Águas|w|8|27
+Manuel Bento|w|8|27
+Glenn Strömberg|w|l|27
+Marcus Bent|x|9|27
+David Batty|y|9|27
+William Osula|y|k|27
+Cassio Lincoln|0|1|26|Lincoln
+Arif Erdem|0|0|26
+Henry Onyekuru|0x|c|26
+Alexandru Cicâldău|0|o|26
+Tümer Metin|12|0|26
+Salih Uçan|1i|0|26
+Giuliano de Paula|1z|1|26|Giuliano
+Tolga Zengin|23|0|26
+İsmail Köybaşı|2|0|26
+Juan Francisco García|28t|4|26|Juanfran
+Olcay Şahan|2|0|26
+Daniel Opare|24v|m|26
+Amir Hadžiahmetović|2|p|26
+Luis Molowny|4|4|26
+Lucien Muller|45|3|26
+Ángel Luis Rodríguez Díaz|4|4|26
+David Barral|4|4|26
+Manuel Velázquez|4|4|26
+Ramón Grosso|46|4|26
+David Soria|47|4|26
+Óscar Rodríguez Arnaiz|4|4|26
+Fábio Rochemback|5|1|26
+Juan José Nogués|5|4|26
+Joan Segarra|5|4|26
+Gallego|57|4|26
+Xavi Espart|5|4|26
+Josep Martínez|5h|4|26
+Rubén Olivera|6fl|g|26
+Zé Castro|6|8|26
+Adolfo Valencia|6m|h|26
+Ricardo López Felipe|69|4|26|Ricardo
+Radek Bejbl|6|q|26
+José Eulogio Gárate Ormaechea|6|4|26|José Eulogio Gárate
+Matteo Ruggeri|6|5|26
+Nehuén Pérez|6|2|26
+Javier Navarro|78|4|26|Javi Navarro
+Sebastián Cristóforo|7l|g|26
+Xisco Muñoz|8|4|26|Xisco
+Mario Regueiro|8|g|26
+Voro|8|4|26
+Fernando Morena|8|g|26
+Iago Herrerín|8|4|26
+Antonio Puchades|8|4|26
+Portu|8|4|26|Cristian Portugués
+Danilo Barbosa|8|1|26
+Unai Núñez|8|4|26
+Gary Bailey|9|9|26
+Magnus Wolff Eikrem|9|t|26
+Jonathan Greening|9|9|26
+Nigel Clough|ab|9|26
+Geert De Vlieger|a|a|26
+Manu García|a|4|26
+Alan Kennedy|by|9|26
+Djimi Traoré|bqs|x|26
+Miki Roqué|b|4|26
+Paul Anderson|b|9|26
+Sebastián Leto|b|2|26
+Frode Grodås|ce|t|26
+Jiří Jarošík|c|q|26
+Izzy Brown|c|9|26
+Charly Musonda|c|a|26
+Nigel Winterburn|d|9|26
+Ray Parlour|d|9|26
+Cliff Bastin|d|9|26
+George Eastham|dy|9|26
+Nelson Vivas|dh|2|26
+Tim Sherwood|e|9|26
+Radek Černý|e|q|26
+Ian Crook|e|9|26
+Steffen Freund|en|6|26
+Nicola Leali|f|5|26
+Lorenzo Ariaudo|f|5|26
+Ernesto Castano|f|5|26
+Carlo Ceresoli|fh|5|26
+Francesco Morini|f|5|26
+Giuliano Sarti|fhl|5|26
+Mario Genta|f|5|26
+Carlos Alcaraz|f|2|26
+Max Tonetto|gi|5|26
+Bakaye Traoré|gl|x|26
+Michael Agazzi|g|5|26
+Sebastiano Rossi|g|5|26
+Pietro Arcari|gj|5|26
+Francesco Antonioli|gi|5|26
+Giovanni Lodetti|g|5|26
+Luigi Radice|g|5|26
+Simone Verdi|gj|5|26
+Yacine Adli|glp|3|26
+Junior Messias|g|1|26
+Zoumana Camara|hpq|3|26
+Horst Szymaniak|h|6|26
+Gianni De Biasi|h|5|26
+Christian Kouamé|h|e|26
+Gianluca Curci|i|5|26
+Ricardo Faty|io|d|26
+Vitorino Antunes|i|8|26
+Ivan Pelizzoli|i|5|26
+Guido Masetti|i|5|26
+Sebastiano Nela|ij|5|26
+Devyne Rensch|i|7|26
+Rodrigo Mora|iv|8|26
+Marco Cassetti|i|5|26
+Josip Radošević|j|b|26
+Erwin Hoffer|j|u|26
+Ederson Honorato Campos|kr|1|26
+Giampiero Pinzi|k|5|26
+Sergio Floccari|k|5|26
+Gustavo Dezotti|k|2|26
+Carlo Parola|k|5|26|don panini
+Luiz Felipe Ramos Marchi|kq|5|26
+Jörg Heinrich|ln|6|26
+Khouma Babacar|l|d|26
+Kenneth Zohore|l|k|26
+Maxime Lopez|lq|3|26
+Marco Sportiello|l|5|26
+Alexander Baumjohann|m|6|26
+Hans Pflügler|m|6|26
+Georg Niedermeier|m|6|26
+Karl Del'Haye|m|6|26
+Zlatan Alomerović|n|6|26
+Florian Kringe|n|6|26
+Bernd Storck|n|6|26
+Heinz Kwiatkowski|n|6|26
+Boris Živković|o|b|26
+Paulo Henrique Sampaio Filho|o|1|26|Paulinho
+Daniel Sanchez|p|3|26
+Mathieu Bodmer|pr|3|26
+Kees Kist|p|7|26
+Gabriel Calderón|p|2|26
+Eduardo Berizzo|q|2|26
+Jean-Marc Ferreri|q|3|26
+Jean-Jacques Marcel|q|3|26
+Joseph-Désiré Job|r|f|26
+Benjamin Lecomte|s|3|26
+Sambou Yatabaré|s|x|26
+Ricardo van Rhijn|t|7|26
+Kenneth Vermeer|t|7|26
+Daniël de Ridder|t|7|26
+Willy van der Kuijlen|u|7|26
+Maxime Lestienne|u|a|26
+Stéphane Demol|v|a|26
+Domingos Paciência|v|8|26
+Everton Nogueira|v|1|26
+Chidozie Awaziem|v|c|26
+Loris Benito|w|s|26
+Gaston Taument|w|7|26
+Ljubomir Fejsa|w|i|26
+Andrija Delibašić|w|i|26
+Tyronne Ebuehi|w|c|26
+Gedson Fernandes|w|8|26
+Gary Stevens|x|9|26
+Gavin McCann|x|9|26
+Ben Godfrey|x|9|26
+Pavel Srniček|y|q|26
+Emre Güngör|0|0|25
+José Rodríguez Martínez|04|4|25
+Dany Nounkeu|02|f|25
+Ergün Penbe|0|0|25
+Martin Linnes|0|t|25
+Umut Bulut|03|0|25|Umut burugudut bulut
+Sacha Boey|0m|3|25
+Volkan Babacan|1z|0|25
+İsmail Yüksek|1|0|25
+Lamine Diatta|2qry|d|25
+Tony Sylva|3s|d|25
+Onur Kıvrak|3|0|25
+Enzo Zidane|4f|4|25
+Adrián González Morales|4|4|25|Adrián González
+Luis García Fernández|4|4|25
+Antonio Maceda|4|4|25
+Pahiño|4|4|25
+Víctor Sánchez|4|4|25
+Henning Jensen|4t|k|25
+José Araquistáin|4|4|25
+Juan Antonio Señor|4|4|25
+Rubén Sobrino|48a|4|25
+Alberto Bueno|4v|4|25
+Keirrison|5lw|1|25
+Meho Kodro|5|p|25
+Giovanni Silva de Oliveira|5|1|25
+Miguel Reina|56|4|25
+Roberto Bonano|5|2|25
+Martí Ventolrà|57|4|25
+Chico Flores|5|4|25|José Manuel Flores
+Jesús Garay|5|4|25
+Gerard Gumbau|5|4|25
+Konrad de la Fuente|5q|v|25
+Héctor Fort|5|4|25
+Abel Resino|6|4|25
+Rubén Gracia|6|4|25
+José Mari|67g|4|25
+Carlos Aguilera|6|4|25
+Miroslav Votava|6n|6|25
+Salva Ballesta|678|4|25
+Pierre Kunde|6|f|25
+Javier Chevantón|7s|g|25|Ernesto Javier Chevantón
+Luca Cigarini|7j|5|25
+Tarik Oulida|7t|7|25
+Josimar|7|1|25
+Carlos Fernández Luna|7|4|25
+Renan Brito Soares|8|1|25
+Alain Roche|8pq|3|25
+Kurt Jara|8|u|25
+Javi Fuego|8|4|25
+Miguel Pallardó|8|4|25
+Lucas Beltrán|8l|2|25
+John Connelly|9|9|25
+Erik Nevland|9|t|25
+Rodrigo Possebon|9|15|25
+Joel Castro Pereira|9|8s|25|Joel Pereira
+Trevor Sinclair|a|9|25
+Mike Summerbee|a|9|25
+Rolando Bianchi|ak|5|25
+Michael Frontzeck|a|6|25
+David Martin|b|9|25
+Josemi|b|4|25
+Sheyi Ojo|b|9|25
+Tony Dorigo|c|9|25
+Jamal Blackman|c|9|25
+Alan Smith|d|9|25
+Kyle Bartley|d|9|25
+Luke Ayling|d|9|25
+Semi Ajayi|d|c|25
+Erik Thorstvedt|e|t|25
+Josh Onomah|e|9|25
+Guglielmo Stendardo|fjk|5|25
+Giancarlo Marocchi|f|5|25
+Renato Olmi|fh|5|25
+Lucidio Sentimenti|fk|5|25
+Pol Lirola|f|4|25
+Valerio Fiori|gkl|5|25
+Aldo Maldera|gil|5|25
+Nnamdi Oduamadi|g|c|25
+Pietro Pasinati|g|5|25
+Jonathan Moreira|h|1|25
+Armando Picchi|h|5|25
+Benito Lorenzi|h|5|25
+Lido Vieri|h|5|25
+Humberto Maschio|hl|25|25
+Fulvio Bernardini|hik|5|25
+Valentín Carboni|hq|2|25
+Yann Karamoh|h|3|25
+Andrea Carnevale|ij|5|25
+Nicolás López|i|g|25
+Luca Bucci|j|5|25
+Mauricio Pineda|j|2|25
+Eraldo Pecci|jl|5|25
+Hasse Jeppson|j|l|25
+Antonio Donnarumma|j|5|25
+Simone Scuffet|j|5|25
+Armando Izzo|j|5|25
+Adam Ounas|j|w|25
+Carlos Vinícius|j|1|25
+Giuseppe Biava|k|5|25
+Milan Biševac|kpr|i|25
+Paolo Negro|k|5|25
+Ivan Vargić|k|b|25
+Manuel Lazzari|k|5|25
+Petar Ratkov|k|i|25
+Mario Pizziolo|l|5|25
+Reginaldo|l|1|25|Reginaldo Ferreira da Silva
+Nenad Tomović|l|i|25
+Luís Oliveira|l|a|25
+Szymon Żurkowski|l|j|25
+Bartłomiej Drągowski|l|j|25
+Jan Schlaudraff|m|6|25
+Alexander Zickler|m|6|25
+Herbert Zimmermann|m|6|25
+Norbert Eder|m|6|25
+Johnny Ekström|m|l|25
+Tom Bischof|m|6|25
+Heiko Herrlich|no|6|25
+Leonardo de Deus Santos|n|1|25|Dedê
+Andreas Thom|o|6|25
+Bastian Oczipka|o|6|25
+Philipp Wollscheid|o|6|25
+Jens Hegeler|o|6|25
+Junior Fernándes|o|r|25
+Bartholomew Ogbeche|p|c|25
+Laurent Robert|pwy|3|25
+Gérard Janvion|p|3|25
+Abel Braga|p|1|25
+Daniel Xuereb|pqr|3|25
+Mory Diaw|p|d|25
+Colin Dagba|p|3|25
+Ismaël Gharbi|p|4|25
+Evaeverson Lemos da Silva|q|1|25|Brandão
+Fabián Monzón|r|2|25|Luciano Fabián Monzón
+Mehdi Zeffane|r|w|25
+Emanuel Mammana|r|2|25
+Pape Cheikh Diop|r|d|25
+Maxence Caqueret|r|3|25
+Daniel Niculae|s|o|25
+Amdy Faye|sy|d|25
+Delio Onnis|s|2|25
+José Omar Pastoriza|s|2|25|José Pastoriza
+Souleymane Camara|s|d|25
+Hugo Ibarra|sv|2|25
+Almamy Touré|s|x|25
+Enzo Millot|s|3|25
+Tobias Sana|t|l|25
+Lucas Andersen|t|k|25
+Jelle Van Damme|t|a|25
+Mauro Rosales|t|2|25
+Stanley Menzo|tu|7|25
+Arnold Scholten|t|7|25
+Perr Schuurs|t|7|25
+Marcos Leonardo|tw|1|25
+Jonathan Reis|u|1|25
+Ivan Nielsen|u|k|25
+Ernie Brandts|u|7|25
+Marcelo Ramos|u|1|25
+Stan Valckx|u|7|25
+Gastón Pereiro|u|g|25
+Armando Obispo|u|7|25
+Raudnei Aniversa Freire|v|1|25|Raudnei Anversa Freire
+Zaidu Sanusi|v|8c|25
+Fernando Chalana|w|8|25
+Marcel Augusto Ortolan|w|1|25
+Ola John|w|7|25
+Jonathan Rodríguez|w|g|25
+Shani Tarashaj|x|s|25
+Jonjoe Kenny|x|9|25
+Rolando Aarons|y|9|25
+Jacob Murphy|y|9|25
+Bazoumana Touré|y|e|25
+Sylvain Marveaux|y|3|25
+Emre Aşık|012|0|24
+Fatih Akyel|013|0|24
+Roger Ljung|0|l|24
+Mustafa Denizli|0|0|24
+Lefter Küçükandonyadis|1l|0|24
+Reinaldo Vicente Simão|1|1|24
+Uğur Boral|12|0|24
+Alexander Djiku|1|m|24
+Dentinho|2|1|24
+Enzo Roco|2|r|24
+Sidnei|2w|1|24
+Mustapha Yatabaré|3|x|24
+Mehmet Ekici|3m|0|24
+Riki|46|4|24
+Tomás Mejías|4|4|24
+Albano Bizzarri|4k|2|24
+Pedro Contreras|4|4|24
+Manuel Sanchís Martínez|45|4|24
+Marcos Alonso Peña|456|4|24
+Julio César Britos|4|g|24
+Pachín|4|4|24
+Pablo Felipe Teixeira|4|1|24
+Álvaro Medrán|4|4|24
+Mario Gila|4gk|4|24
+Álex Fernández|4|4|24
+Geovanni Deiberson Maurício|5aw|1|24
+Rubén Miño|5|4|24
+Félix Sesúmaga|5|4|24
+Patricio Gabarrón|5k|4|24
+José Bordalás|5|4|24
+Sergi Canós|58b|4|24
+Álex Collado|5|4|24
+Paulo Assunção|6v|1|24
+Elias Mendes Trindade|6|1|24|Elias
+Jorge Otero|68|4|24
+Heriberto Herrera|6|4|24
+Keko|6|4|24
+Leivinha|6|1|24
+Luis García Plaza|6|4|24
+Roberto López Ufarte|6|4|24
+José Luis Capón|6|4|24
+Emiliano Velázquez|6|g|24
+Axel Werner|6|2|24
+Javi Varas|7|4|24
+Juan Arza|7|4|24
+Alejandro Arribas|7|4|24
+Antonio Luna Rodríguez|7|4|24
+Boubakary Soumaré|7|3|24
+Adrià Pedrosa|7|4|24
+Jaime Gavilán Martínez|8|4|24|Jaime Gavilán
+Francisco José Camarasa|8|4|24
+Dorlan Pabón|8|h|24
+Fernando Cáceres|8|2|24
+Giannelli Imbula|8qv|3|24
+Jaume Doménech|8|4|24
+Mike Phelan|9|9|24
+Jim Brown|9e|v|24
+Chido Obi|9|k|24
+Tim Flowers|a|9|24
+Ivor Broadis|ay|9|24
+Ronald Waterreus|au|7|24
+Niclas Jensen|anu|k|24
+Mohammed Abu|a|m|24
+Djamel Belmadi|apq|w|24
+Tommy Smith|b|9|24
+Vegard Heggem|b|t|24
+Damien Plessis|br|3|24
+Roy Bentley|cy|9|24
+Dave Beasant|cey|9|24
+Matej Delač|c|b|24
+Ron Greenwood|c|9|24
+Geovany Quenda|c|8|24
+Marco Palestra|c|5|24
+Joe Mercer|dx|9|24
+Pedro Mamerto Silva Botelho|d|1|24
+Steve Hodge|e|9|24
+Maurice Norman|e|9|24
+Ian Walker|e|9|24
+Japhet Tanganga|e|9|24
+Antonín Kinský|e|q|24
+Sergio Brio|f|5|24
+Davide Lanzafame|f|5|24
+Giuseppe Furino|f|5|24
+Antonello Cuccureddu|fl|5|24
+Júlio César|fn|1|24
+Fabián O'Neill|f|g|24
+Pietro Paolo Virdis|fg|5|24
+Luigi De Agostini|fh|5|24
+Attilio Lombardo|fk|5|24
+Carlo Pinsoglio|f|5|24
+Tiago Djaló|fv|8|24
+Mark Hateley|gs|9|24
+Tabaré Viudez|g|g|24
+Angelo Sormani|gijl|5|24
+Francesco Moriero|ghij|5|24
+Fabio Cudicini|gi|5|24
+Carlo Annovazzi|g|5|24
+Bruno Chizzo|g|5|24
+Giovanni Stroppa|gk|5|24
+Souahilo Meïté|g|3e|24|Soualiho Meïté
+Luis Antonio Jiménez|hkl|r|24
+Gaby Mudingayi|hk|a|24
+Samuele Longo|h|5|24
+Sandro Puppo|hi|5|24
+Salvatore Bagni|hj|5|24
+Pedro Waldemar Manfredini|hi|2|24|Pedro Manfredini
+Attilio Giovannini|hk|5|24
+Orvar Bergmark|i|l|24
+Bryan Zaragoza|im|4|24
+Bruno Peres|i|1|24
+Bruno Giordano|jk|5|24
+Giuseppe Savoldi|j|5|24
+Luciano Castellini|j|5|24
+Hrvoje Milić|jl|b|24
+Matuzalém|jk|1|24
+Michaël Ciani|k|3|24
+Luciano Re Cecconi|k|5|24
+Brayan Perea|k|h|24
+Danilo Cataldi|k|5|24
+Mario Perazzolo|l|5|24
+Amir Richardson|l|n|24
+Cristiano Piccini|l|5|24
+Alain Sutter|m|s|24
+Patrick Ochs|m|6|24
+Hans Bauer|m|6|24
+Sinan Kurt|m|06|24
+Niklas Dorsch|m|6|24
+Manfred Burgsmuller|n|6|24
+Mateu Morey|n|4|24
+Zoran Mamić|o|b|24
+Sylvain Armand|p|3|24
+Clément Chantôme|p|3|24
+Antoine Kombouaré|p|3|24
+Humberto Coelho|pw|8|24
+Bernard Allou|p|3|24
+William Ayache|pq|3|24
+Joel Camargo|p|1|24
+Jean-Kévin Augustin|ps|3|24
+Bernard Mendy|p|3|24
+Franck Sauzée|qs|3|24
+V. Philippeercruysse|q|3|24|Philippe Vercruysse
+Jordan Amavi|q|3|24
+Brice Dja Djédjé|q|e|24
+Frédéric Piquionne|rs|3|24
+Marçal|rw|1|24|Fernando Marçal
+Nicolas Isimat-Mirin|su|3|24
+Albert Rust|s|3|24
+Edgar Salli|s|f|24
+Adama Traoré|s|x|24
+Rob Witschge|t|7|24
+Jurgen Ekkelenkamp|t|7|24
+Torbjörn Nilsson|u|l|24
+Jorrit Hendrix|u|7|24
+Fernando Belluschi|v|2|24
+Artur Jorge|vw|8|24
+Maicon Pereira Roque|v|1|24
+Derlei|vw|1|24
+Antônio Carlos Santos|v|1|24
+Rui Jorge|v|8|24
+João Domingos Pinto|v|8|24
+Kelvin Mateus de Oliveira|v|1|24
+Edson Tavares|v|1|24
+Rúben Semedo|v|8|24
+Hany Mukhtar|w|6|24
+Rui Jordão|w|8|24
+Hugo Vieira|w|8|24
+Jorge Bermúdez|w|h|24
+Florentino Luís|w|8|24
+Rob Lee|y|9|24
+Michael Chopra|y|9|24
+Massadio Haïdara|y|x|24
+Ayhan Akman|02|0|23
+Elvir Bolić|01|p|23
+Ali Sami Yen|0|0|23
+Ulrich van Gobbel|0|7|23
+Turgay Şeren|0|0|23
+Metin Oktay|0|0|23
+Hakan Ünsal|0|0|23
+Carlos Cuesta|0|h|23
+Iulian Filipescu|0|o|23
+Koray Günter|0n|6|23
+Edu Dracena|1|1|23
+Tayfur Havutçu|12|0|23
+Filip Novák|13|q|23
+Ike Shorunmu|2|c|23
+Veli Kavlak|2|u|23
+Michael Eneramo|2z|c|23
+Fabricio Agosto Ramírez|2|4|23|Fabricio Agosto
+Abdoulaye Diaby|2|x|23|Abdoulay Diaby
+Marcelinho|3q|1|23|Marcelinho Paraíba
+Kevin Campbell|3dx|9|23
+Mariano García Remón|4|4|23
+Juan Marrero Pérez|458|4|23
+Evaristo de Macedo|45|1|23
+Miquel Soler|4567|4|23
+Mikel Lasa|4|4|23
+Gonzalo Bergessio|4w|2|23
+David Aganzo|4|4|23
+Luis Hernández Rodríguez|4|4|23
+Rubén Rochina|58|4|23
+Víctor Vázquez Solsona|5|4|23
+Patrick Suffo|5|f|23
+Pedro Artola|5|4|23|Pedro María Artola
+Eulogio Martínez|56|4|23
+Delfí Geli|56|4|23
+Frank Bagnack|5|f|23|Macky Bagnack
+José Vicente Sánchez|5|4|23
+Pedro Fernández Sarmiento|5p|4|23
+Javier Pinola|6|2|23
+Alfredo Rojas|6|2|23
+Donato Gama da Silveira|6|4|23
+Fernando Moner|6|2|23
+Luís Pereira|6|1|23
+Ramón de la Fuente Leal|6|4|23
+Borja Bastón|6|4|23
+Eduardo González Valiño|6|4|23
+Caio Henrique|6st|1|23
+Aitor Ocio|7|4|23
+Pablo Bengoechea|7|g|23
+Jairo Samperio|7|4|23
+Ibrahim Amadou|7|3|23
+Akor Adams|7|c|23
+Juanlu Sánchez|7|4|23
+Aarón Ñíguez|8|4|23
+Enrique Romero|8|4|23
+Guillermo Gorostiza|8|4|23
+Silvestre Igoa|8|4|23
+Ignacio Eizaguirre|8|4|23
+Yoel Rodríguez|8|4|23
+Jaume Costa|8|4|23
+Diego López|8|4|23|Diego López Noguerol
+John Aston, Sr.|9|9|23
+David Jones|9|9|23
+Marnick Vermijl|9|a|23
+Taylor Harwood-Bellis|a|9|23
+Michael Ball|aux|9|23
+Maurizio Gaudino|a|6|23
+Philippe Sandler|a|7|23
+Stan Collymore|b|9|23
+Mark Wright|b|9|23
+Alan A'Court|b|9|23
+Jerome Sinclair|b|9|23
+Ben Davies|b|9|23
+Giovanni Leoni|b|5|23
+Alcides Araújo Alves|cuw|1|23
+Danilo Pantić|c|i|23
+Nathan|c|1|23
+Jake Clarke-Salter|c|9|23
+Aaron Anselmino|c|2|23
+Don Howe|d|9|23
+Pascal Cygan|d|3|23
+Mark Randall|d|9|23
+Jay Simpson|d|9|23
+Wellington Silva|d|1|23
+Stephy Mavididi|df|9|23
+Anthony Gardner|ex|9|23
+Ben Alnwick|e|9|23
+Alex Pritchard|e|9|23
+Reece Oxford|e|9|23
+Antonio Chimenti|fi|5|23
+Lionello Manfredonia|fik|5|23
+Giuseppe Galderisi|fgk|5|23
+Massimo Carrera|fj|5|23
+Bruno Mora|fg|5|23
+Luciano Spinosi|fgi|5|23
+Michele Di Gregorio|fh|5|23
+Kaio Jorge|f|1|23
+Cyril Domoraud|ghqs|e|23
+Ottavio Bianchi|gj|5|23
+Louis Van Hege|g|a|23
+Gianluigi Lentini|g|5|23
+Gino Pivatelli|gj|5|23
+Diego Fuser|gikl|5|23
+Giuseppe Zappella|g|5|23
+Romano Fogli|g|5|23
+Gino Cappello|g|5|23
+Giorgio Ghezzi|gh|5|23
+Léo Duarte|gz|1|23
+Zé Elias|ho|1|23
+Paolo Orlandoni|hk|5|23
+Mariano González|hv|2|23
+Marco Ballotta|hk|5|23
+Tommaso Berni|hkl|5|23
+Aldo Donati|hi|5|23
+Ludo Coeck|h|a|23
+Zé Maria|h|1|23
+Annibale Frossi|h|5|23
+Federico Bonazzoli|h|5|23
+Knut Nordahl|i|l|23
+Gaetano D'Agostino|il|5|23
+Júlio Sérgio Bertagnoli|i|1|23
+Cristian Volpato|i|5|23
+Giuseppe Moro|il|5|23
+Bertrand Crasson|j|a|23
+Jesús Dátolo|j|2|23
+Michael Folorunsho|j|5|23
+Walid Cheddira|j|n|23
+Toni Doblas|j|4|23
+Gustavo Munúa|l|g|23
+Dario Dainelli|l|5|23
+Sandro Cois|l|5|23
+Patrizio Sala|l|5|23
+Domilson Cordeiro dos Santos|l|1|23
+Franz Roth|m|6|23
+Max Grün|m|6|23
+Valérien Ismaël|m|3|23
+Markus Feulner|mn|6|23
+Walter Junghans|mo|6|23
+Conny Torstensson|m|l|23
+Gerhard Tremmel|m|6|23
+Lars Lukas Mai|m|6|23
+Markus Weinzierl|m|6|23
+Harald Konopka|n|6|23
+Ansgar Knauff|n|6|23
+Atakan Karazor|n|6|23
+Dominik Kohr|o|6|23
+Ignacio¬†Fernández|o|2|23|Ezequiel Fernández
+Patrice Loko|pr|3|23
+Jean Djorkaeff|pqr|3|23
+Michel Bibard|p|3|23
+Dominique Baratelli|p|3|23
+Fernando Cruz|pw|8|23
+Rodrigo Batata|p|1|23
+Hervin Ongenda|p|3|23
+Mounir Obbadi|ps|n|23
+Adil Aouchiche|p|3|23
+Éric Di Meco|qs|3|23
+Steve Marlet|qr|3|23
+François Omam-Biyik|q|f|23
+Bernard Casoni|q|3|23
+Michel De Wolf|q|a|23
+Kanga Akalé|q|e|23
+André Lerond|r|3|23
+Franck Durix|r|3|23
+Aziz Buderbala|r|n|23|Aziz Bouderbala
+Jordan Ferri|r|3|23
+Jean-Jacques Gosso|s|e|23
+Juan Simón|s|2|23
+Jean Petit|s|3|23
+José Touré|s|3|23
+Henk Groot|t|7|23
+Sjaak Swart|t|7|23
+Wim Anderiesen|t|7|23
+Kasper Bøgelund|u|k|23
+Mohamed Ihattaren|u|7n|23
+Boy Waterman|u|7|23
+Edno Roberto Cunha|u|1|23|Edno
+Tomo Šokota|vw|b|23
+Walter Casagrande|v|1|23
+Serginho Baiano|v|1|23
+Mikel Agu|v|c|23
+Terem Moffi|v|c|23
+Rodrigo José Lima dos Santos|w|1|23|Lima
+carlos martins|w|8|23|Carlos Jorge Neto Martins
+Jorge Ribeiro|w|8|23
+Lucas Veríssimo|w|1|23
+Lukas Jutkiewicz|x|9|23
+Pablo Paz|x|2|23
+Brendan Galloway|x|9|23
+Ryan Taylor|y|9|23
+Stéphane Badji|z|d|23
+Abdullah Ercan|013|0|22
+Kubilay Türkyılmaz|0|s|22
+Fredrik Midtsjø|0|t|22
+Emre Çolak|0z|0|22
+Marcelo Saracchi|0|g|22
+Marcão|07|1|22
+Deniz Gül|0v|0|22
+Iasmin Latovlevici|0|o|22
+Volkan Şen|13|0|22
+Burhan Sargun|1|0|22|Burhan Sargın
+Josef de Souza|1v|1|22
+Harun Tekin|1|0|22
+Abdoulaye Ba|1v|d|22
+Diego Rossi|1|g|22
+Fabio Miretti|2f|5|22
+Alexander Milošević|2|l|22
+Cemal Selami|2|n|22|Jamal Sellami
+Milan Stepanov|3v|i|22
+Mirosław Szymkowiak|3|j|22
+Jakson Avelino Coelho|3|1|22|Jajá Coelho
+Isaac Promise|3|c|22
+Filip Benković|3|b|22
+Álvaro Pérez|4|4|22|Álvaro Mejía Pérez
+Hipólito Rincón|4|4|22
+Miguel Tendillo|48|4|22
+Ciriaco Errasti|4|4|22
+José María Zárraga|4|4|22
+Juan Carlos Pérez López|4|4|22
+Laureano Sanabria Ruiz|4|4|22
+Vicente Miera|4|4|22
+Juan Alonso|4|4|22
+Antonio Betancort|4|4|22
+Simón Lecue|48|4|22
+Iván Fresneda|4|4|22
+Álvaro Rodríguez|4|g|22
+Jacobo Ramón|4|4|22
+Thiago Pitarch|46|4|22
+Antonio Olmo|5|4|22
+Francisco Rufete|58|4|22
+Sebastián Riep|5x|2|22|Rodrigo Riep
+Ramón Calderé|5|4|22
+Carles Planas|5|4|22
+Sergio Rodríguez García|5|4|22
+Srđan Pecelj|5|p|22
+Ramón Zabalo|5|4|22
+Tomás Reñones|56|4|22|Tomás Reñones Crego
+Sígfrid Gràcia|5|4|22
+Adrián Ortolá|5|4|22
+Wilfrid Kaptoum|5|f|22
+Francisco Montañés|5|4|22
+Miguel de las Cuevas|6|4|22
+Ramón Heredia|6p|2|22
+Juan Valera Espín|6|4|22
+Juan Velasco Damas|67|4|22
+José Manuel Jiménez Ortiz|6|4|22
+Veljko Paunović|6|i|22
+Sílvio Manuel Pereira|6w|8|22
+Martín Marculeta|6|4|22
+Juan Carlos Lorenzo|6|2|22
+Leandro Cabrera|6|g|22
+Alejandro Alfaro|7|4|22
+Nicolás Olivera|78|g|22
+Arsenio Iglesias|7|4|22
+José Luis Martí|7|4|22
+Raul Rusescu|7|o|22
+Víctor Espárrago|7|g|22
+Campanal I|7|4|22
+Francisco López Alfaro|7|4|22
+Bernardo Espinosa|7|4|22
+Pablo Machín|7|4|22
+Alejo Véliz|7e|2|22
+Mouhamadou Dabo|7r|3|22
+Pasieguito|8|4|22|Bernardino Pérez Elizarán
+Javier Farinós|8h|4|22
+Edmundo Suárez|8|4|22
+Waldo Machado|8|1|22
+Federico Cartabia|8|2|22
+Toni Lato|8u|4|22|Antonio Latorre Grueso
+Lee Sharpe|9|9|22
+Paul Parker|9c|9|22
+Teden Mengi|9|9|22
+Derek Kevan|ac|9|22
+Steve McMahon|abx|9|22
+Clive Allen|acde|9|22
+Abdul Razak|a|e|22
+Egil Østenstad|a|t|22
+Florian Lejeune|a|3|22
+Marlos Moreno|a|h|22
+Jack Harrison|a|9|22
+João Carlos Teixeira|b|8|22
+Jack Hobbs|b|9|22
+Besian Idrizaj|b|u|22
+Allan|b|1|22
+Cameron Brannagan|b|9|22
+William Foulke|c|9|22
+Muzzy İzzet|c|0|22
+Tino Anjorin|c|9|22
+Charlie Buchan|d|9|22
+Kerrea Gilbert|d|9|22
+Marquinhos|d|1|22
+Ryan Fredericks|e|9|22
+Manuele Blasi|fijl|5|22
+Roberto Tricella|fh|5|22
+John Hansen|fk|k|22
+Riccardo Carapellese|fg|5|22
+Federico Mattiello|f|5|22
+Agostino Di Bartolomei|gi|5|22
+Mathías Cardaccio|g|g|22
+Davide Di Gennaro|gk|5|22
+Andreas Andersson|gy|l|22
+Omero Tognon|g|5|22
+Massimo Maccarone|g|5|22
+Michelangelo Albertazzi|g|5|22
+Aldo Boffi|g|5|22
+Filippo Galli|g|5|22
+Paolo Barison|gij|5|22
+Mario Magnozzi|g|5|22
+Tommaso Pobega|g|5|22
+Francesco Bardi|h|5|22
+Lisandro Ezequiel López|h|2|22
+Luca Caldirola|h|5|22
+Egisto Pandolfini|hil|5|22
+Ivano Blason|h|5|22
+Ibrahima Mbaye|h|d|22
+Dalbert|h|1|22
+Andrea Pinamonti|hk|5|22
+Mauro Esposito|i|5|22
+Artur Moraes|iw|1|22
+Cristiano Lupatelli|il|5|22
+Aleandro Rosi|ikl|5|22
+Michael Konsel|i|u|22
+Gianni Guigou|il|g|22
+Paolo Conti|il|5|22
+Wesley França|i|1|22
+Mauro Goicoechea|i|g|22
+Marcos Assunção|i|1|22
+Giuseppe Baldo|jk|5|22
+Antonio Floro Flores|j|5|22
+Claudio Husaín|j|2|22
+Nicolao Dumitru|j|5|22
+Claudio Sala|j|5|22
+Giuseppe Casari|j|5|22
+Abdülilah Sabir|j|n|22|Abdelilah Saber
+Lorenzo Lucca|jt|5|22|Lorenzo Giacomo Lucca
+Silvio Proto|k|a|22
+Francesco Janich|k|5|22
+Giuseppe Wilson|k|5|22
+Riza Durmisi|k|k|22
+Gustav Isaksen|k|k|22
+Ernesto Vidal|l|g|22
+Benedicto Antonio Angeli|l|1|22
+Christian Obodo|l|c|22
+Antonio Di Gennaro|l|5|22
+Miloš Pantović|m|i|22
+Bernd Krauss|n|u|22
+Rudi Assauer|n|6|22
+Ewerthon|n|1|22
+Manfred Binz|n|6|22
+Michael Zorc|n|6|22
+Stefan Klos|n|6|22
+Diego Klimowicz|n|2|22
+Hendrik Bonmann|n|6|22
+Pascal Stenzel|n|6|22
+Paulo Rink|o|6|22
+Radosław Kałużny|o|j|22
+Frankie Hejduk|o|v|22
+Andrzej Buncol|o|j|22
+Carlos Bueno|p|g|22
+Mickaël Madar|psx|3|22
+Salih Esed|p|w|22|Salah Assad
+Stanley Nsoki|p|3|22
+Trevor Steven|qx|9|22
+Marcel Artelesa|qs|3|22
+Joseph-Antoine Bell|q|f|22
+Salomon Olembe|q|f|22
+Laurent Bonnart|qs|3|22
+Fabio Celestini|q|s|22
+Vitorino Hilton|q|1|22
+Blaž Slišković|q|p|22
+Lucas Bernardi|qs|2|22
+Bernard Bosquier|q|3|22
+Kenneth Brylle Larsen|qu|k|22|Kenneth Brylle
+Georges Bereta|q|3|22
+Sylvain N'Diaye|qs|d|22
+François Bracci|q|3|22
+Dória|q|1|22
+Valentin Rongier|q|3|22
+Éric Carrière|r|3|22
+Anthony Mounier|r|3|22
+Florent Balmont|r|3|22
+Oumar Solet|r|3|22
+Christian Dalger|s|3|22
+David di Tommaso|s|3|22
+Corentin Jean|s|3|22
+Guido Carrillo|s|2|22
+Nick Viergever|t|7|22
+Kennedy Bakırcıoğlu|t|l|22
+John O'Brien|t|v|22
+Walter Meeuws|t|a|22
+Daley Sinkgraven|t|7|22
+Dirk Marcellis|u|7|22
+Adrie van Kraay|u|7|22
+Pleun Strik|u|7|22
+Lee Nguyen|u|v|22
+Pim Doesburg|u|7|22
+Peter Møller|u|k|22
+Doriva|v|1|22
+Bruno Gama|v|8|22
+Orlando Sá|v|8|22
+Carlos Carvalhal|v|8|22
+Alberto Festa|v|8|22
+Silvio Marić|vy|b|22
+André André|v|8|22
+Anderson Roberto da Silva Luiz|w|1|22
+Marco Zoro|w|e|22
+António Simões|w|8|22
+Brian Labone|x|9|22
+Luke Garbutt|x|9|22
+Preki|x|v|22
+John Lundstram|x|9|22
+Jindřich Staněk|x|q|22
+Lukáš Horníček|y|q|22
+Lewis Miley|y|9|22
+Christopher Opéri|z|e|22
+Taylan Antalyalı|0|0|21
+Dalian Atkinson|1a|9|21
+Deivid de Souza|1|1|21
+Tayfun Korkut|12|0|21
+Aykut Kocaman|1|0|21
+Hasan Ali Kaldırım|1|0|21
+Willian Arão|1|1|21
+Şener Özbayraklı|1|0|21
+Mattias Asper|2|l|21
+Jonas Svensson|2|t|21
+Fatih Tekke|23|0|21
+Rıdvan Yılmaz|2|0|21
+Fuat Usta|2|07|21
+Bernd Thijs|3|a|21
+Davor Vugrinec|3|b|21
+Abdülkadir Ömür|3|0|21
+Marañón|4|4|21
+Gonzalo García García|4|4|21
+Antonio Núñez|4b|4|21
+Enrique Mateos|47|4|21
+Rafael Lesmes|46|4|21
+Bryan Rabello|47|r|21
+Sebastián Losada|467|4|21
+Francisco Villarroya|4|4|21
+Gabriel Alonso|4|4|21
+Pedro de Felipe|4|4|21
+Jorge Franco|4|4|21
+Chema Andrés|4|4|21
+Javier Paredes|4|4|21
+Josep Escolà|5|4|21
+Frédéric Déhu|5pq|3|21
+Mariano Martín|5|4|21
+Juan Carlos Unzué|57|4|21
+Marinho Peres|5|1|21
+Mariano Gonzalvo|5|4|21
+Raúl Baena|5|4|21
+Joaquim Rifé|5|4|21
+José Gonzalvo|5|4|21
+Luciano Becchio|5|2|21
+Martí Vergés|5|4|21
+David Lombán|58|4|21
+Toni Jiménez|56|4|21
+Aloísio Pires Alves|5v|1|21
+José Manuel Arnáiz Díaz|5|4|21|José Arnaiz
+Marc Navarro|5|4|21
+Jorge Cuenca|5|4|21
+Ferran Jutglà|58|4|21
+Daniel Prodan|6|o|21
+Peter Luccin|6pq|3|21
+Gonzalo de los Santos|68|g|21
+Roberto Solozábal|6|4|21
+Manolo|6|4|21
+Domingo Cisma|6|4|21
+Daniel Ngom Kome|6|f|21|Daniel N'Gom Kome
+Esteban Andrés Suárez|67|4|21
+Rubén Ayala|6|2|21
+Jean-François Larios|6r|3|21
+Iván Cuéllar|6|4|21
+Juan Manuel López|6|4|21
+Pedro Uralde|6|4|21
+Jesús Glaría|6|4|21
+Francisco Montero|6|4|21|Javi Montero
+Juan Torres Ruiz|7|4|21|Cala
+Miroslav Stevanović|7|p|21
+Rafael Paz|7|4|21
+Roque Mesa|7|4|21
+Enrique Saura|8|4|21
+Fabián Canobbio|8|g|21
+Fernando Gómez Colomer|8|4|21
+Vicente Engonga|8|4|21
+Juan Sánchez Moreno|8|4|21|Juan Sánchez Romero
+Francisco García Gómez|8|4|21
+Baptiste Santamaria|8|3|21
+Nacho Vidal|8|4|21|Ignacio Vidal Miralles
+Garry Birtles|9|9|21
+Jack Rowley|9|9|21
+Kenny Cooper|9|v|21
+Raimond van der Gouw|9|7|21
+Mark Robins|9a|9|21
+Mats Møller Dæhli|9|t|21
+Reece James|9|9|21
+David Bellion|9|3|21
+Stan Bowles|a|9|21
+Joe Corrigan|a|9|21
+David Rocastle|acd|9|21
+Tony Book|a|9|21
+Sverre Nypan|a|t|21
+Arthur Berry|bx|9|21
+Laurie Hughes|b|9|21
+Craig Johnston|b|9|21
+Martin Hansen|b|k|21
+Jimmy Case|b|9|21
+Bjørn Tore Kvarme|b|t|21
+Bruno Cheyrou|bq|3|21
+Ovie Ejaria|b|9|21
+Peter Brabrook|c|9|21
+Tommy Lawton|cdx|9|21
+Wallace Oliveira dos Santos|ch|1|21
+Erland Johnsen|cm|t|21
+Dário Essugo|c|8|21
+Francis Jeffers|dx|9|21
+Thomas Eisfeld|d|6|21
+Brian McDermott|d|9|21
+Josh Dasilva|d|9|21
+Ted Ditchburn|e|9|21
+Vic Buckingham|e|9|21
+Nico Claesen|e|a|21
+Andrea Masiello|f|5|21
+Stefano Sorrentino|fk|5|21
+Michelangelo Rampulla|f|5|21
+Rui Barros|fqsv|8|21
+Karl-Erik Palmér|f|l|21
+Giacomo Mari|f|5|21
+Sergio Gori|fh|5|21
+Giampaolo Menichelli|fhi|5|21
+Samuel Iling-Junior|f|9|21
+Nicola Amoruso|fj|5|21
+Gianmarco Zigoni|g|5|21
+Giuseppe Pancaro|gkl|5|21
+Giuseppe Sabadini|g|5|21
+Leandro Remondini|gjk|5|21
+Aurelio Milani|hl|5|21
+Nelson Rivas|h|h|21
+Bruno Cirillo|h|5|21
+Osvaldo Fattori|h|5|21
+Lucien Agoumé|h|3|21
+Ruggiero Rizzitelli|im|5|21
+Carlo Mazzone|i|5|21
+Mert Çetin|i|0|21
+Marco Antônio de Mattos Filho|i|1|21
+Jonathan Silva|i|2|21|Jonathan Silváa
+Reynald Pedros|jqr|3|21
+Igor Protti|jk|5|21
+Mirko Valdifiori|jk|5|21
+Natan|j|1|21|Natan Bernardo de Souza
+João Batista da Silva|k|1|21
+Luis Pedro Cavanda|k|a|21
+Emiliano Alfaro|k|g|21
+Santiago Gentiletti|k|2|21
+Maurício dos Santos Nascimento|k|1|21
+Ricardo Kishna|kt|7|21
+Sebastian De Maio|l|3|21
+Antonio Mohamed|l|2|21
+Ugo Ferrante|l|5|21
+Francesco Magnanelli|l|5|21
+Gilberto|l|1|21|Gilberto Moraes Junior
+Markus Steinhöfer|m|6|21
+Bernd Dreher|mo|6|21
+Roland Wohlfarth|m|6|21
+Christian Früchtl|m|6|21
+Adam Aznou|m|n|21
+Hans Cieslarczyk|n|6|21
+Rolf Rüssmann|n|6|21
+André Bergdølmo|nt|t|21
+Michael Schulz|n|6|21
+Wolfgang Paul|n|6|21
+Damien Le Tallec|n|3|21
+Alfred Nijhuis|n|7|21
+Leonardo Rodríguez|nq|2|21
+Anderson Bamba|o|1|21
+Hanno Balitsch|o|6|21
+Danny da Costa|o|6|21
+André Ramalho|o|1|21
+Manfred Manglitz|o|6|21
+Ioan Lupescu|o|o|21
+Dario Krešić|o|b|21
+Didier Digard|p|3|21
+Adaílton Martins Bolzan|p|1|21
+Mustafa Dahleb|p|w|21|Mustapha Dahleb
+Godwin Okpara|p|c|21
+Vincent Guérin|p|3|21
+Dominique Bathenay|p|3|21
+Talal El Karkouri|p|n|21
+Alain Couriol|ps|3|21
+Ahmed Kantari|p|n|21
+Gabriel Moscardo|p|1|21
+Jean Fernandez|q|3|21
+Alain Casanova|q|3|21
+Romain Alessandrini|q|3|21
+Didier Couécou|q|3|21
+Jean-François Domergue|qr|3|21
+Yohann Pelé|q|3|21
+Cláudio Roberto da Silva|ry|1|21|Caçapa
+Robert Mouynet|r|3|21
+Willem Geubbels|rs|3|21
+Tanner Tessmann|r|v|21
+Hasan Aksabi|s|n|21|Hassan Akesbi
+Andrea Raggi|s|5|21
+Pontus Farnerud|s|l|21
+Léon Glovacki|s|3|21
+Raymond Kaelbel|s|3|21
+Gabriel Boschilia|s|1|21
+Kevin N'Doram|s|3|21
+Irvin Cardona|s|3|21
+Theo Janssen|t|7|21
+Peter van Vossen|t|7|21
+Dwight Tiendalli|t|7|21
+Youri Mulder|t|7|21
+Gerrie Mühren|t|7|21
+Abubakari Yakubu|t|m|21
+Miguel Ángel Sánchez Muñoz|t|4|21
+Adrie Koster|u|7|21
+Arnold Bruggink|u|7|21
+David Addy|v|m|21
+Carlos Alberto|v|1|21
+Józef Młynarczyk|v|j|21
+Capucho|v|8|21
+Gabriel Veron|v|1|21
+André Silva|v|8|21
+Josué Pesqueira|v|8|21
+Yusuf Şibu|v|n|21|Youssef Chippo
+Hasan Nadir|w|n|21|Hassan Nader
+Jardel Nivaldo Vieira|w|1|21
+Jaime Graça|w|8|21
+Anders Andersson|w|l|21
+José Augusto Torres|w|8|21
+Franco Jara|w|2|21
+Diego Souza|w|1|21
+Jota|w|8|21
+Stefan Rehn|x|l|21
+Joe-Max Moore|x|v|21
+Magaye Gueye|x|3d|21
+Adam Forshaw|x|9|21
+Kieran Dowell|x|9|21
+Stan Anderson|y|9|21
+Romain Amalfitano|y|3|21
+Clarence Acuña|y|r|21
+Freddie Woodman|y|9|21
+Matty Longstaff|y|9|21
+Adrian Knup|0|s|20
+Sinan Bolat|0v|0|20
+Yasin Öztekin|03n|0|20
+Serdar Aziz|01|0|20
+Sergen Yalçın|0123|0|20
+Naci Erdem|01|0|20
+Jes Høgh|1c|k|20
+Dimas Teixeira|1fqw|8|20
+Erol Keskin|1|0|20
+Fabiano Ribeiro de Freitas|1v|1|20
+Mame Thiam|1fh|d|20
+Radmilo İvançeviç|1|i|20
+Dorgeles Nene|1|x|20
+Oğuz Aydın|1|0|20
+Matías Delgado|2|2|20|Matías Emilio Delgado
+Kiki Musampa|36at|7|20
+Fabiano Eller|36|1|20
+Vitor Hugo|3l|1|20|Vitor Hugo Franchescoli de Souza
+Fernando Muñoz|457|4|20
+David Cobeño|47|4|20
+Rogelio Domínguez|4|2|20
+Daniel García Lara|45|4|20
+Agustín Rodríguez Santiago|4|4|20
+José Vicente Train|4|4|20
+Juan Sol|48|4|20|Juan Cruz Sol
+Enrique Wolff|4|2|20
+Jorge Pulido|46|4|20
+Haruna Babangida|5t|c|20
+Franck Songo'o|5|f|20
+Javi Moreno|56g|4|20
+Juan Zambudio Velasco|5|4|20
+Eladio Silvestre|5|4|20
+Josep Seguer|5|4|20
+Salvador García|5|4|20
+Macnelly Torres|5|h|20|Macnelly Torress
+Esteban Vigo|5|4|20
+Matías Nahuel|5|2|20
+Jonathan Rodríguez Menéndez|5k|4|20
+Milinko Pantić|6|i|20
+Gerhard Rodax|6|u|20
+Ibrahima Baldé|6|d|20
+Nicolás Schiappacasse|6|g|20
+Aquivaldo Mosquera|7|h|20
+Ivica Mornar|7|b|20
+Diego Rodríguez Fernández|7|4|20
+Baba Diawara|7|d|20
+Guillermo Eizaguirre|7|4|20
+Diogo Figueiras|7|8|20
+Raúl Rodríguez Navas|7|4|20
+Stephen Sunday|8|c|20
+Francesco Tavano|8il|5|20
+Ángel Dealbert|8|4|20
+Eloy Olaya|8|4|20
+Joel Antônio Martins|8|1|20
+Miguel Alfonso Herrero|8|4|20
+Javi Guerra|8|4|20
+Vicente Guillot|8|4|20
+Vinícius Araújo|8|1|20
+Fran Villalba|8|4|20
+Henry Cockburn|9|9|20
+Massimo Taibi|9g|5|20
+Richard Eckersley|9|9|20
+Josh Harrop|9|9|20
+Willy Kambwala|9|3|20
+Joe Royle|ax|9|20
+Abdisalam Ibrahim|a|t|20
+Bradley Wright-Phillips|a|9|20
+Erik Palmer-Brown|av|v|20
+Lee Peltier|b|9|20
+David Fairclough|b|9|20
+Gary Abblett|bx|9|20|Gary Ablett
+Armin Hodžić|b|p|20
+Jordan Rossiter|b|9|20
+Rhys Williams|b|9|20
+Trey Nyoni|b|9|20
+Ken Armstrong|c|9|20
+Kerry Dixon|c|9|20
+Bobby Smith|ce|9|20
+Bjarne Goldbæk|c|k|20
+Sandy Baltimore|c|3|20
+Pep Chavarría|c|4|20
+Caleb Wiley|c|v|20
+David Jack|d|9|20
+Malcolm Macdonald|dy|9|20
+Peter Storey|d|9|20
+Amaury Bischoff|d|38|20
+Jamie O'Hara|de|9|20
+Gilles Grimandi|ds|3|20
+Gilles Sunu|d|3|20
+Terry Fenwick|e|9|20
+Sean Davis|e|9|20
+Goran Bunjevčević|e|i|20
+Allan Nielsen|em|k|20
+Wilson Odobert|e|3|20
+Espen Baardsen|ex|t|20
+Sergio Bernardo Almirón|fls|2|20
+Sergio Pellissier|f|5|20
+Giuseppe Sculli|fk|5|20
+Eugenio Corini|fj|5|20
+Nestor Combin|fgr|3|20
+Ermes Muccinelli|fk|5|20
+Daniele Gastaldello|f|5|20
+Alberto Cerri|f|5|20
+Andi Zeqiri|f|s|20
+Luther Blissett|g|9|20
+Mario David|gi|5|20
+Massimo Donati|g|5|20
+Alberto Bigon|gjk|5|20
+Bruno N'Gotty|gpqr|3|20|Bruno Ngotty
+Ettore Puricelli|g|5|20
+Stefano Eranio|g|5|20
+Roberto Colombo|gj|5|20
+Jherson Vergara|g|h|20
+Alessandro Plizzari|g|5|20
+Lorenzo Colombo|g|5|20
+Gerry Hitchens|h|9|20
+Lorenzo Crisetig|h|5|20
+Nicola Ventola|h|5|20
+Gonzalo Sorondo|h|g|20
+Edmondo Fabbri|h|5|20
+Gianluca Caprari|hi|5|20
+Giovanni Giacomazzi|h|5|20
+Fulvio Nesti|hl|5|20
+Rubén Botta|h|2|20
+Radu Ionut|h|o|20|Ionuț Radu
+Zinho Vanheusden|h|a|20
+Klaus Berggreen|i|k|20
+Nicolás Spolli|i|2|20|Nicolás Federico Spolli
+Sune Andersson|i|l|20
+Roberto Muzzi|ik|5|20
+Paolo Castellini|i|5|20
+Valentina Giacinti|i|5|20
+Daniele Verde|i|5|20
+Emílson Cribari|jk|1|20
+Nicolás Navarro|j|2|20
+José Luís Vidigal|j|8|20
+Carlo Biagi|j|5|20
+Kévin Malcuit|js|3|20
+Modibo Diakité|kl|3|20
+Zeffiro Furiassi|kl|5|20
+Wallace Fortuna dos Santos|ks|1|20
+Cyril Théréau|l|3|20
+Júlio Botelho|l|1|20
+Giuseppe Iachini|l|5|20
+Alessandro Lucarelli|l|5|20
+Tomáš Řepka|l|q|20
+Werner Olk|m|6|20
+Rainer Zobel|m|6|20
+Jakob Streitle|m|6|20
+Ludwig Goldbrunner|m|6|20
+Hans Jakob|m|6|20
+Harald Cerny|m|u|20
+Björn Andersson|m|l|20
+Ron-Thorben Hoffmann|m|6|20
+Alfred Schmidt|n|6|20
+Marian Sarr|n|6|20
+Jan-Niklas Beste|nw|6|20
+Jan-Ingwer Callsen-Bracker|o|6|20
+David Yelldell|o|v|20
+Fabian Giefer|o|6|20
+Boukary Dramé|p|d|20
+Younousse Sankharé|p|d|20
+Alexandre Letellier|p|3|20
+Antoine Bernède|p|3|20
+Jacques Abardonado|q|3|20
+Anders Linderoth|q|l|20
+Franck Jurietti|qrs|3|20
+Rolland Courbis|qs|3|20
+Hamed Junior Traoré|q|e|20
+Hubert Fournier|r|3|20
+Ernest Schultz|r|3|20
+Jérémy Hénoc Pied|r|3|20|Jérémy Pied
+Marcel Aubour|r|3|20
+Corine Petit|r|3|20|Corine Franco
+Jacques Fatton|r|s|20
+Olivier Rouyer|r|3|20
+Stéphane Bruey|rs|3|20
+Frédéric Née|r|3|20
+Aldo Kalulu|r|3|20
+Lucas Estella Perri|r|1|20
+Malick Fofana|r|a|20
+Fleury Di Nallo|r|3|20
+Gérard Soler|s|3|20
+Moussa N'Diaye|s|d|20
+Abdellah Liegeon|s|w|20
+Ronael Julien Pierre-Gabriel|s|3|20|Ronael Pierre-Gabriel
+Rúben Vinagre|s|8|20
+Jordan Teze|su|7|20
+Giulian Biancone|s|3|20
+Nicolas Maurice-Belay|s|3|20
+Leonardo Santiago|t|1|20
+Rasmus Lindgren|t|l|20
+Evander Sno|t|7|20
+Dave van den Bergh|t|7|20
+John van den Brom|t|7|20
+Bennie Muller|t|7|20
+Stefan Pettersson|t|l|20
+Dick van Dijk|t|7|20
+Oussama Tannane|t|7n|20
+Danilho Doekhi|t|7|20
+Peter Hoekstra|tu|7|20
+Kevin Hofland|u|7|20
+Anton Allemann|u|s|20
+Johan Devrindt|u|a|20
+Ovidiu Stângă|u|o|20
+Piet Wildschut|u|7|20
+Sjef van Run|u|7|20
+Paulo Santos|vw|8|20
+Henrique Sereno|v|8|20
+Ljubinko Drulović|vw|i|20
+Lars Eriksson|v|l|20
+Jaime Pacheco|v|8|20
+José Peseiro|v|8|20
+Diego Valeri|v|2|20
+Carlos Eduardo Ventura|vw|1|20
+Eliézio Santos Santana|v|1|20
+Renzo Saravia|v|2|20
+Galeno|v|1|20
+Borja Sainz|v|4|20
+José Moreira|w|8|20
+Victor Andrade|w|1|20
+Carlos Manuel|w|8|20
+José Augusto|w|8|20
+Mats Magnusson|w|l|20
+Colin Todd|x|9|20
+Marc Hottiger|xy|s|20
+Matthew Pennington|x|9|20
+George Robledo|y|r|20
+Achraf Lazaar|y|n|20
+Emmanuel Culio|0|2|19
+Elvir Baljić|014|p|19
+Yalçın Ayhan|0z|0|19
+Roman Kosecki|06|j|19
+Necati Ateş|0z|0|19
+Bülent Eken|0|0|19
+Mbaye Diagne|0f|d|19
+Olimpiu Moruțan|0|o|19
+José Joaquín Moreno Verdú|1|4|19|Josico
+Zeki Rıza Sporel|1|0|19
+Ertuğrul Sağlam|12|0|19
+Mustafa Doğan|12|6|19
+Issiar Dia|1|d|19
+Claudio Maldonado|1|r|19
+Cristian Baroni|1|1|19
+Bright Osayi-Samuel|1|c|19
+Kerim Frei|2|0|19
+Marijan Mrmić|2|b|19|Marjan Mrmić
+Karel Rada|3|q|19
+Zargo Touré|3|d|19
+Anthony Nwakaeme|3|c|19
+Javier Camuñas|4|4|19
+Carlos Secretário|4v|8|19
+Federico Magallanes|47|g|19
+Manuel Olivares|4|4|19
+Justo Tejada|45|4|19
+Perica Ognjenović|4|i|19
+Pedro Parages|4|4|19
+Juanfran|4|4|19
+Jaime Lazcano Escolá|46|4|19
+Francisco Javier Uría|4|4|19
+José Iglesias Fernández|4|4|19
+Isidoro San José|4|4|19
+Jordi Figueras Montel|4|4|19
+Juan Santisteban|4|4|19
+Júlio César Santos Correa|4gw|1|19
+José María Peña|4|4|19
+Fernando Serena|4|4|19
+Adrián Embarba Blázquez|4|4|19
+Cristo González|4|4|19
+José Ángel Pozo|4a|4|19
+Ludovic Sylvestre|5|3|19
+Goku Román|5a|4|19
+Richard Dutruel|5p|3|19
+Enrique Fernández Viola|5|g|19
+Sergio Araujo|5|2|19
+Xavi Torres|5|4|19
+Francisco Rodríguez García|5|4|19
+Luis López Rekarte|5|4|19
+Rodrigo Ríos Lozano|57|4|19|Rodri
+Jordi Ferrón|5|4|19
+José Manuel Casado|57|4|19|José Manuel Casado Bizcocho
+Ilie Sánchez|5|4|19
+Silva Batuta|5|1|19
+Juan Cámara|5|4|19|Juan del Carmen Cámara
+Marc Cardona|5|4|19
+Oriol Busquets|5f|4|19
+Antonio López Habas|67|4|19
+Adrián Escudero|6|4|19
+Ismael Gómez Falcón|6|4|19|Ismael Falcón
+Jorge Orosmán da Silva|6|g|19
+Francisco Molinero|6|4|19
+Rubén Cano|6|4|19
+Marcelino Pérez|6|4|19
+José Ufarte|6|4|19
+André Campos Moreira|6|8|19
+Horațiu Moldovan|6|o|19
+David Prieto|7|4|19
+Kepa Blanco|7|4|19
+Cicinho|7|1|19
+Tiberio Guarente|7|5|19
+Mariano Barbosa|78|2|19
+Miklos Molnar|7|k|19
+Joris Gnagnon|7|3|19
+Ludovic Butelle|8|3|19
+Juan Luis Mora|8|4|19
+Héctor Núñez|8|g|19
+Vicente Asensi|8|4|19
+Lucas Orban|8|2|19
+Filipe Augusto|8|1|19
+Jimmy Rimmer|9d|9|19
+Albert Quixall|9|9|19
+Maurice Setters|9|9|19
+David Johnson|abx|9|19
+Mike Doyle|a|9|19
+Antoine Sibierski|ay|3|19
+Michael Brown|ae|9|19
+Neil Young|a|9|19
+Ali Benarbia|aps|w|19
+Adam Clayton|a|9|19
+Tommy Doyle|a|9|19
+Josh Wilson-Esbrand|a|9|19
+Gordon Hodgson|b|9|19
+Torben Piechnik|b|k|19
+Nathan Eccleston|b|9|19
+Rafael Camacho|b|8|19
+Bobby Clark|b|9|19
+John Hollins|cd|9|19
+Graham Rix|cd|9|19
+Bobby Tambling|c|9|19
+Nuno Morais|c|8|19
+Jacopo Sala|c|5|19
+Stipe Perica|c|b|19
+Luke Freeman|d|9|19
+Matthew Connolly|d|9|19
+Jay Emmanuel-Thomas|d|9|19
+João Virgínia|dwx|8|19
+Gary Mabbutt|e|9|19
+Eddie Baily|e|9|19
+Noé Pamarot|e|3|19
+Dean Marney|e|9|19
+Roger Nilsen|e|t|19
+Pietro Pastore|fgik|5|19
+Jorge Andrés Martínez|f|g|19
+Enzo Robotti|fil|5|19
+Christian Manfredini|fkl|e|19
+Salvatore Aronica|fjl|5|19
+Andrea Fortunato|f|5|19
+Andrea Gasbarroni|f|5|19
+Dino da Costa|fil|5|19
+Antonio Vojak|fjk|5|19
+Guglielmo Gabetto|f|5|19
+Giovanni Viola|f|5|19
+Vincenzo Fiorillo|f|5|19
+Cristian Pasquato|f|5|19
+Karl Aage Præst|fk|k|19
+Luca Fusi|fj|5|19
+Gian Pietro Marchetti|f|5|19|Gianpietro Marchetti
+Umberto Colombo|f|5|19
+Emilio Caprile|fk|5|19
+Sergio Cervato|fl|5|19
+Gianfranco Leoncini|f|5|19
+Renato Cesarini|f|25|19
+Carlo Mattrel|f|5|19
+Luigi Simoni|fjl|5|19
+Marcello Bertinetti|f|5|19
+Léo Bonatini|f|1|19
+Landry Bonnefoi|f|3|19
+Saul Malatrasi|ghil|5|19
+Leandro Grimi|g|2|19
+Angelo Colombo|g|5|19
+Massimo Gobbi|gl|5|19
+Pasquale Foggia|gk|5|19
+Maurizio Ganz|ghl|5|19
+Ruben Buriani|gij|5|19
+Renzo De Vecchi|g|5|19
+Pier Luigi Pizzaballa|gi|5|19
+Enrico Rivolta|ghj|5|19
+Amleto Frignani|g|5|19
+Carlo Galli|gik|5|19
+Stefan Simić|g|q|19
+Pelé|hv|8|19
+Andrea Mandorlini|h|5|19
+Marco Davide Faraoni|h|5|19
+Giulio Donati|ho|6|19
+César Aparecido Rodrigues|hk|1|19
+Aldo Campatelli|h|5|19
+Virgilio Fossati|h|5|19
+Daniele Adani|hkl|5|19
+Francesco Bolzoni|h|5|19
+Roberto Porta|h|5g|19
+Guido Vincenzi|h|5|19
+Spartaco Landini|hj|5|19
+Arne Selmosson|ik|l|19
+Daniele Conti|i|5|19
+Augusto Magli|il|5|19
+William Vainqueur|i|3|19
+Marco D'Alessandro|ik|5|19
+Grégoire Defrel|i|3|19
+Diego Sinagra|j|5|19
+Gino Rossetti|j|5|19
+Luigi Sepe|jl|5|19
+Alberto Grassi|j|5|19
+Zinédine Machach|j|3|19
+Gianluca Gaetano|j|5|19
+Fabio Firmani|k|5|19
+Mourad Meghni|k|w|19
+Roberto Baronio|kl|5|19
+Luciano Zauri|kl|5|19
+Simone Del Nero|k|5|19
+Nelson Gutiérrez|k|g|19
+Diego Novaretti|k|2|19
+Stephen Makinwa|k|c|19
+André Dias|k|1|19
+Christian Riganò|l|5|19
+Ardico Magnini|l|5|19
+Luca Ranieri|l|5|19
+Valentin Eysseric|ls|3|19
+Paolo Vanoli|l|5|19
+Ryder Matos|l|1|19
+Klaus Wunder|m|6|19
+Stephan Beckenbauer|m|6|19
+Hans Nowak|m|6|19
+Willy Giesemann|m|6|19
+Bernd Dürnberger|m|6|19
+Sigmund Haringer|m|6|19
+Hans Dorfner|m|6|19
+Steffen Hofmann|m|6|19
+Lukas Raeder|m|6|19
+Uwe Hünemeier|n|6|19
+Friedhelm Konietzka|n|6|19
+Alfred Kelbassa|n|6|19
+Julian Koch|n|6|19
+Wolfgang Feiersinger|n|u|19
+Daniel Ginczek|n|6|19
+Conor Casey|n|v|19
+Daniel Bierofka|o|6|19
+Paul Freier|o|6|19
+Adam Matysek|o|j|19
+Ralf Falkenmayer|o|6|19
+Marcel Risse|o|6|19
+Josip Tadić|o|b|19
+Jérémy Clément|pr|3|19
+Pierre-Alain Frau|pr|3|19
+Florian Maurice|pqr|3|19
+Laurent Fournier|pqr|3|19
+Arthur Zagré|p|3|19
+Timothée Pembélé|p|3|19
+Eduardo Costa|qs|1|19
+Joseph Alcazar|q|3|19
+Jean-Philippe Durand|qr|3|19
+Gérard Gili|q|3|19
+Ibrahima Bakayoko|qx|e|19
+Georges Carnus|q|3|19
+Marc Berdoll|q|3|19
+Igor Paixão|q|1|19
+Isaac Lihadji|q|3|19
+Jonathan Rowe|q|9|19
+Laura Georges|r|3|19
+Pape Diakhaté|r|d|19
+Bryan Bergougnoux|r|3|19
+Oscar Heisserer|r|3|19
+Pauline Peyraud-Magnin|r|3|19
+Melvin Bard|r|3|19
+Jean-Claude Piumi|s|3|19
+Adriano Pereira da Silva|s|1|19
+Aníbal Tarabini|s|2|19
+Olivier Sorlin|s|3|19
+Philippe Léonard|s|a|19
+Ernst Stojaspal|s|u|19
+Søren Busk|s|k|19
+Dennis Appiah|s|3|19
+Borja López|s|4|19
+Sofiane Diop|s|n|19
+Pius Ikedia|t|c|19
+Kenneth Perez|tu|k|19
+David Mendes da Silva|t|7|19
+Yanic Wildschut|t|7|19
+Diederik Boer|t|7|19
+Simon Tahamata|t|7|19
+Heinz Stuy|t|7|19
+Dick Schoenaker|t|7|19
+Anton Pronk|t|7|19
+Eddy Pieters Graafland|t|7|19
+Nicolas Kühn|t|6|19
+Jan Poortvliet|u|7|19
+Harry Vos|u|7|19
+Nii Lamptey|u|m|19
+Andrés Fernández Moreno|v|4|19
+Tarık Sektivi|v|n|19|Tarik Sektioui
+Pedro Emanuel|v|8|19
+Ivo Pinto|v|8|19
+Diogo Leite|v|8|19
+Alan Kardec|w|1|19
+Diamantino Miranda|w|8|19
+Abdelkrim El Hadrioui|w|n|19
+Nené|w|8|19
+Germano de Figueiredo|w|8|19
+Roderick Miranda|w|8|19|Roderick
+Craig Shakespeare|x|9|19
+Thierno Barry|x|3|19
+Christian Bassedas|y|2|19
+Glenn Roeder|y|9|19
+Jak Alnwick|y|9|19
+Enzo Crivelli|z|3|19
+Mohamed Sarr|0g|d|18
+Hasan Kabze|0|0|18
+Cevad Prekazi|0|0i|18|Xhevat Prekazi
+El Chadaille Bitshiabu|0p|3|18
+Şükrü Ersoy|1|0|18
+Miroslav Stević|1n|i|18
+Alper Potuk|1|0|18
+Cemil Turan|1|0|18
+Ogün Temizkanoğlu|13|0|18
+Oğuz Çetin|1|0|18
+Feridun Buğeker|1|0|18
+İsmail Kartal|1|0|18
+Jailson|1|1|18
+Coşkun Taş|2|0|18
+Édouard Cissé|2pqs|3|18
+İbrahim Toraman|2|0|18
+Necip Uysal|2|0|18
+Peter Kjær|2|k|18
+Güven Yalçın|2|06|18
+Cher Ndour|2lpw|5|18
+Ronaldo Guiaro|2w|1|18
+Douglas Franco Teixeira|3|7|18
+Alanzinho|3|1|18
+Hrvoje Čale|3|b|18
+Alexandru Bourceanu|3|o|18
+Oscar Más|4|2|18
+Sabino Barinaga Alberdi|4|4|18
+Rodrigo Fabri|46|1|18
+César Navas|4|4|18
+Corona|4|4|18
+Gerardo García León|48|4|18
+Derik Osede|4|4|18
+John Metgod|4e|7|18
+Juan Manuel Villa|4|4|18
+Luis Marín Sabater|46|4|18
+Óscar Plano|4|4|18
+Édgar Méndez|4|4|18|Édgar Antonio Méndez Ortega
+Javier Muñoz|4|4|18
+Víctor Chust|4|4|18
+Ángel Arocha|56|4|18
+Ramón Guzmán|5|4|18
+Pedro Mario Álvarez Abrante|56|4|18
+José Antonio Zaldúa|5|4|18
+Vicente Piera|5|4|18
+Raúl Belén|5|2|18
+Juan Carlos Rodríguez|568|4|18
+Ramón Encinas|5|4|18
+Jon Toral|5d|4|18
+Godswill Ekpolo|5|c|18|Elohor Godswill
+Robert Navarro|5s|4|18
+Marcel Domingo|6q|3|18
+Pablo Amo|6|4|18
+José Juncosa|6|4|18
+Rosendo Hernández|6|4|18
+Henry Carlsson|6|l|18
+Gerson Guimarães Junior|6|1|18
+Jorge Griffa|6|2|18
+Eugenio Leal|6|4|18
+Manu Sánchez|6|4|18
+Iván Amaya|6|4|18
+Ariza Makukula|7w|8|18
+Emiliano Armenteros|7|2|18
+Francisco Antúnez|7|4|18
+Federico Sáiz|7|4|18
+Jorge López Montaña|8|4|18
+Kurt Welzl|8|u|18
+José Claramunt|8|4|18
+Fran Escribá|8|4|18
+Aderllan Santos|8|1|18|Aderlan Leandro de Jesus Santos
+Julen Agirrezabala|8|4|18
+David Sadler|9|9|18
+Wilf McGuinness|9|9|18
+Allenby Chilton|9b|9|18
+Larnell Cole|9|9|18
+Ryan Tunnicliffe|9|9|18
+Scott Wootton|9b|9|18
+Earl Barrett|ax|9|18
+Keith Curle|a|9|18
+Eric Brook|a|9|18
+Adrian Heath|ax|9|18
+Lucien Mettomo|a|f|18
+Nicky Weaver|a|9|18
+Dino Toppmöller|a|6|18
+Michael Thomas|bdw|9|18
+Adam Hammill|b|9|18
+Craig Lindfield|b|9|18
+Kristoffer Peterson|b|l|18
+Connor Randall|b|9|18
+Nils Middelboe|cy|k|18
+Ron Harris|c|9|18
+Roy Wegerle|c|v|18
+Todd Kane|c|9|18
+Dujon Sterling|c|9|18
+Laurie Scott|d|9|18
+Eddie Hapgood|d|9|18
+Jack Butler|d|9|18
+Moritz Volz|d|6|18
+Rui Fonte|dw|8|18
+Chuks Aneke|d|9|18
+Kelechi Nwakali|dv|c|18
+Gary Stevens|e|9|18
+Martin Chivers|e|9|18
+Leandro Rinaudo|fj|5|18
+Giuliano Giannichedda|fk|5|18
+Piero Dusio|f|5|18
+Bruno Garzena|fj|5|18
+Rinaldo Martino|f|25|18
+Luciano Favero|f|5|18
+Thomas Nordahl|f|l|18|Tomas Nordahl
+Luigi Cevenini|fgh|5|18
+Claudio Olinto de Carvalho|f|1|18
+Luigi Sartor|fhi|5|18
+Karl Aage Hansen|f|k|18
+Fausto Rossi|f|5|18
+Gabriel Appelt Pires|f|1|18
+Samuel Mbangula|f|a|18
+Stefano Borgonovo|gl|5|18
+Maurizio Domizzi|gjk|5|18
+Nicola Pozzi|gj|5|18
+Ernesto Grillo|g|2|18
+Ezio Loik|g|5|18
+Alessandro Melli|g|5|18
+Rodrigo Becão|g|1|18
+Marko Lazetić|g|i|18
+Jaime Valdés|hl|r|18
+Federico Piovaccari|h|5|18
+Maino Neri|hk|5|18
+Gianfranco Bedin|h|5|18
+Benito Carbone|hij|5|18
+Nwankwo Obiora|h|c|18
+Luís Vinício|hj|1|18
+Alfredo Devincenzi|h|2|18
+Jens Odgaard|h|k|18
+Franco Sensi|i|5|18
+Carlo Zotti|i|5|18
+Leandro Greco|i|5|18
+Bruno Pesaola|ij|5|18
+Rodolfo Volk|il|5|18
+Stig Sundqvist|i|l|18
+Santiago Castro|i|2|18
+Tommaso Baldanzi|i|5|18
+Giuseppe Mascara|j|5|18
+Fabiano Santacroce|j|1|18
+Emanuele Calaiò|j|5|18
+Roberto Insigne|j|5|18
+Giovanni Francini|j|5|18
+Lorenzo Tonelli|j|5|18
+Vasco Regini|j|5|18
+Roberto Inglese|j|5|18
+Sebastiano Luperto|j|5|18
+Rino Marchesi|kl|5|18
+Bruno Pereirinha|k|8|18
+Roberto Cravero|k|5|18
+Josip Elez|k|b|18
+Mohamed Farès|k|w|18
+Fisayo Dele-Bashiru|k|c|18
+Francesco Rizzo|l|5|18
+Bruno Venturini|l|5|18
+Andrea Seculin|l|5|18
+Riccardo Sottil|l|5|18
+Giulio Migliaccio|l|5|18
+Rafik Zekhnini|l|t|18
+Stefan Maierhofer|m|u|18
+Stephan Fürstner|m|6|18
+Patrick Weihrauch|m|6|18
+Kwasi Okyere Wriedt|m|6|18
+Adrian Fein|m|6|18
+Arijon Ibrahimović|m|6|18
+Wolfgang de Beer|n|6|18
+Marco Stiepermann|n|6|18
+Chris Löwe|n|6|18
+Lasse Sobiech|n|6|18
+Wolfgang Peters|n|6|18
+Richard Sukuta-Pasu|o|6|18
+Leo Wilden|o|6|18
+Noah Mbamba|o|a|18
+Sammy Traoré|p|x|18
+Marcos Venâncio de Albuquerque|p|1|18|Ceará
+Grégory Bourillon|p|3|18
+Fabrice Abriel|pq|3|18
+Hélder Cristóvão|pwy|8|18
+Didier Domi|py|3|18
+Jules Bocandé|p|d|18
+Nicolas Alnoudji|p|f|18
+Loïc Mbe Soh|p|3|18
+Yoram Zague|p|3|18
+Mickaël Pagis|q|3|18
+Rudy Riou|q|3|18
+Renato Civelli|q|25|18
+Modou Sougou|q|d|18
+Camel Meriem|qs|3|18
+Julien Rodriguez|qs|3|18
+Mario Zatelli|q|3|18
+Célestin Oliver|q|3|18
+Stellan Nilsson|q|l|18
+Ernest Libérati|q|3|18
+Joseph Bonnel|q|3|18
+Gunnar Andersson|q|3|18
+Daniel Leclercq|q|3|18
+Jean Castaneda|q|3|18
+Pascal Olmeta|qr|3|18
+Leonardo de Matos Cruz|q|1|18
+Bilal Boutobba|q|3|18
+Toifilou Maoulida|qs|3|18
+Gaël Danic|r|3|18
+André Guy|r|3|18
+Kenza Dali|r|3|18
+Jacques Grimonpon|r|3|18
+Pierre Sinibaldi|r|3|18
+Bruno Génésio|r|3|18
+Romain Del Castillo|r|3|18
+Sinaly Diomandé|r|e|18
+Mathieu Gorgelin|r|3|18
+Thorstein Helstad|s|t|18
+Ibrahima Touré|s|d|18
+Hassan El Fakiri|s|t|18
+Yohan Mollo|s|3|18
+Han-Noah Massengo|s|3|18
+Barry Hulshoff|t|7|18
+Horst Blankenburg|t|6|18
+Jeffrey Sarpong|t|7|18
+John Veldman|tu|7|18
+Peter Larsson|t|l|18
+Richairo Zivkovic|t|7|18
+Hendrie Krüzen|u|7|18
+Harry Lubse|u|7|18
+Edevaldo de Freitas|v|1|18
+Basarab Panduru|vw|o|18
+António Sousa|v|8|18
+Evandro|v|1|18
+Arnold Wetl|v|u|18
+Bruno Vale|v|8|18
+António Luís Alves Ribeiro Oliveira|v|8|18|António Oliveira
+Ibson|v|1|18
+Pedro Barbosa|v|8|18
+Américo Lopes|v|8|18
+Igor Lichnovsky|v|r|18
+Cleberson Luis Marques|v|1|18
+Carlos Eduardo|v|1|18|Carlos Eduardo de Oliveira Alves
+Brian Deane|w|9|18
+Luís Carlos Correia Pinto|w|8|18
+Mika|w|8|18|Michael Simões Domingues
+Nélson Marcos|w|8|18
+Yannick Djaló|w|8|18
+Alberto da Costa Pereira|w|8|18
+Tahir el-Haliç|w|n|18|Tahar El Khalej
+Paulo Nunes|w|1|18
+Diogo Gonçalves|w|8|18
+Tommy Wright|x|9|18
+Keith Newton|x|9|18
+Tony Cottee|x|9|18
+Mahmut Tekdemir|z|0|18
+Boli Bolingoli-Mbombo|z|a|18
+Ahmet Berman|02|0|17
+Róbinson Zapata|0|h|17
+Aydın Yılmaz|0z|0|17
+Basri Dirimlili|01|0|17
+Guillermo Burdisso|0|2|17
+Fábio Luciano|1|1|17
+Deniz Barış|1|0|17
+Can Bartu|1kl|0|17
+Ogün Altıparmak|1|0|17
+Gustavo Henrique|1|1|17
+José Fernando Viana de Santana|1|1|17
+Lincoln Henrique|1|1|17
+Ersan Gülüm|2|0|17
+İbrahim Kaş|2|0|17
+Rıza Çalımbay|2|0|17
+Mustafa Ertan|2|0|17
+Tomáš Jun|23|q|17
+Pedro Franco|2|h|17
+Federico Giunti|2g|5|17
+Juanan|4|4|17
+Rubén González Rocha|4|4|17
+Fernando Fernández Escribano|4|4|17
+Víctor|4|4|17
+Fernando Guidicelli|4|1|17
+Edwin Valencia|4|h|17
+José Antonio García Calvo|46|4|17
+Juan Antonio Ipiña|46|4|17
+René Petit|4|3|17
+Fernando Sanz|4|4|17
+Borja García Freire|4|4|17
+Óscar Miñambres|4|4|17
+Pruden|46|4|17
+Víctor Laguardia|4|4|17
+Canário|47|1|17
+Manuel Anatol|46|3|17
+Miguel Ángel Guerrero|4|4|17
+Fernando Sánchez Cipitria|4|4|17
+Pedro Filipe Mendes|4|8|17|Pedro Mendes
+Pedro Casado|4|4|17
+Álvaro Tejero|4|4|17
+César Palacios|4|4|17
+Carlos Aranda|47|4|17
+José María Movilla|46|4|17
+José Mari|4|4|17|José María Martín Bejarano-Serrano
+Óscar López Hernández|5k|4|17
+Fausto dos Santos|5|1|17
+Armando Lozano|5|4|17
+Jesús Olmo|5|4|17
+Manuel Badenes|58|4|17
+Marcial Pina|56|4|17
+Walter Wild|5|s|17
+Andrea Orlandi|5|4|17
+Pedro Zaballa|5|4|17
+Martí Riverola|5|4|17
+Agustín Sancho|5|4|17
+Javier Espinosa|5|4|17
+Pichi Alonso|5|4|17
+Antoni Torres|5|4|17
+Julio César Jiménez|5|g|17
+David Juncà|5|4|17
+Julio Pleguezuelo|5d|4|17
+Toni Fernández|5|4|17
+Aitor Cantalapiedra|5|4|17
+Sergi Domínguez|5|4|17
+Liku Dorawa|6|4|17|Braulio Nóbrega
+Gonzalo Colsa|6|4|17
+Javier Casquero|67|4|17
+Juan Manuel Ortiz|6|4|17
+Daniel da Cruz Carvalho|6tw|8|17
+Emerson Moisés Costa|6v|1|17
+Antonio Guzmán Núñez|6|4|17
+Juan Carlos Arteche|6|4|17
+Marcelo Sosa|6|g|17
+Francisco Pagazaurtundúa|6|4|17
+Miguel Jones|6|4|17
+Viola Calligaris|6|s|17
+Ludmila da Silva|6|1|17
+Juan Luque de Serrallonga|7|4|17
+Javier Hervás|7|4|17
+Manuel Ortiz Toribio|7|4|17
+Marcelo Otero|7|g|17
+Héctor Veira|7|2|17
+Frode Olsen|7|t|17
+José Carlos Fernández Vázquez|7|4|17
+Juan Muñoz Muñoz|7|4|17
+Jon Guridi|7|4|17
+Álvaro Cervera|8|4|17
+Miguel Bossio|8|g|17
+José Ignacio Sáenz|8|4|17
+Luis Pasarín|8|4|17
+Robert Ibáñez|8|4|17
+Joe Spence|9|9|17
+David Pegg|9|9|17
+Luke Chadwick|9|9|17
+Harry Stafford|9|9|17
+Etzaz Hussain|9|t|17
+Tom Thorpe|9|9|17
+Ethan Laird|9|9|17
+Frank Swift|ab|9|17
+Steve Howey|ay|9|17
+Paul Walsh|abe|9|17
+Max Woosnam|ac|9|17
+Kelvin Etuhu|a|c|17
+Brandon Barker|a|9|17
+Peter Thompson|b|9|17
+Neil Ruddock|be|9|17
+Zak Whitbread|b|v|17
+Grégory Vignal|b|3|17
+Peter Sillett|c|9|17
+Amin Affane|c|l|17
+Michael Duberry|c|9|17
+Victorien Angban|c|e|17
+Charlie George|d|9|17
+Joe Baker|d|9|17
+Eddie Clamp|d|9|17
+Kevin Richardson|dx|9|17
+Martin Angha|d|s|17
+Jerome Thomas|d|9|17
+Matt Macey|d|9|17
+Ricardo Rocha|ew|08|17
+Stéphane Dalmat|ehpq|3|17
+Ismail Azzaoui|e|a|17
+Davide Chiumiento|f|s|17
+Matteo Paro|f|5|17
+Fabrizio Cacciatore|f|5|17
+Ouasim Bouy|f|7|17
+Silvio Longobucco|f|5|17
+Giuseppe Viani|fhk|5|17
+Rino Ferrario|fh|5|17
+Jacob Barrett Laursen|f|k|17
+Andrea Favilli|f|5|17
+Filippo Romagna|f|5|17
+Paulo Vitor Barreto|g|1|17|Paulo Vitor Barreto De Souza
+Osvaldo Bagnoli|g|5|17
+Francesco Romano|gj|5|17
+Santiago Vernazza|g|2|17
+Walter Novellino|g|5|17
+Ricardo José Araújo Ferreira|g|8|17|Ricardo Ferreira
+Fabio Galante|h|5|17
+Ottavio Bugatti|hj|5|17
+Felipe dal Belo|hl|1|17
+Roger Vonlanthen|h|s|17
+Marco Branca|hil|5|17
+Carlo Carcano|hj|5|17
+Sergio Brighenti|h|5|17
+Arcadio Venturi|hi|5|17
+Virgilio Levratto|hk|5|17
+Alfredo Pitto|hl|5|17
+Daniele Galloppa|i|5|17
+Elvio Banchero|i|5|17
+Federico Ricci|i|5|17
+Mario Santana|j|2|17
+Attila Sallustro|j|5|17
+Alfonso Negro|jl|5|17
+Fabio Rossitto|jl|5|17
+Achille Piccini|jl|5|17
+Gianluca Grava|j|5|17
+Benedicto de Moraes Menezes|k|1|17
+Francesco Gabriotti|k|5|17
+Alessandro Gazzi|k|5|17
+Niginho|k|1|17
+Humberto Tozzi|k|1|17
+Bruno Jordão|k|8|17
+Alessandro Murgia|k|5|17
+Bobby Adekanye|k|c|17
+Armando Segato|l|5|17
+Diego Aguirre|l|g|17
+Emiliano Bonazzoli|l|5|17
+Savio Nsereko|l|6|17
+Luboš Kubík|l|q|17
+Andrea Lazzari|l|5|17
+Gil Dias|lsw|8|17|Gil Bastião Dias
+Franz John|m|6|17
+Christian Nerlinger|mn|6|17
+Fabian Benko|m|6|17
+Felix Götze|m|6|17
+Meritan Shabani|m|6|17
+Gabriel Vidović|m|b|17
+Stefano Celozzi|m|6|17
+Johnny Hansen|m|k|17
+Werner Lorant|n|6|17
+René Schneider|n|6|17
+Evanílson|n|1|17|Evanílson Aparecido Ferreira
+Marcel Lotka|no|j|17
+Dennis Gentenaar|nt|7|17
+Steffen Tigges|n|6|17
+Zoltán Sebescen|o|6|17
+Bent Skammelsrud|o|t|17
+Pavel Hapal|o|q|17
+Denilson Martins Nascimento|p|1|17
+Nicolas Ouédec|p|3|17
+Leonardo Pisculichi|p|2|17
+François Brisson|pqr|3|17
+Lionel Letizi|p|3|17
+Christian Perez|ps|3|17
+Thierry Laurey|pq|3|17
+Axel Ngando|p|3|17
+Wilfried Kanga|p|3e|17
+Abdelkader Ben Bouali|q|3|17
+Daniel Montenegro|q|2|17
+Wilfried Dalmat|q|3|17
+Elinton Andrade|q|18|17
+Gilbert Gress|q|3|17
+Garry Bocaly|q|3|17
+Jacques Faty|q|d|17
+Gennaro Bracigliano|q|3|17
+Adriano Gabiru|q|1|17
+Gunnar Johansson|q|l|17
+Jean-Jacques Eydelie|qw|3|17
+Koke|q|4|17
+Gilles Rousset|qr|3|17
+Billel Omrani|q|w|17
+Jamal Alioui|r|n|17
+Gueïda Fofana|r|3|17
+Karim Maroc|r|w|17
+Damien Da Silva|r|3|17
+Henrique Silva Milagres|r|1|17
+Serge Chiesa|r|3|17
+Abdelaziz Ben Tifour|s|3|17
+Youssouf Falikou Fofana|s|e|17
+Igor Lolo|s|e|17
+Yannick Sagbo|s|e|17
+Rémy Vogel|s|3|17
+Alejandro Alonso|s|2|17
+Raymond Bellot|s|3|17
+Dominique Bijotat|s|3|17
+Jean-Philippe Rohr|s|3|17
+Thomas Mangani|s|3|17
+Samuel Grandsir|s|3|17
+Jonathan Panzo|s|9|17
+Moussa Sylla|s|3|17
+Romain Faivre|s|3|17
+Eliot Matazo|s|a|17
+Mats Rits|t|a|17
+Mitchell Dijks|t|7|17
+Co Prins|t|7|17
+Dick Been|t|7|17
+Gerald Sibon|tu|7|17
+Jurgen Colin|tu|7|17
+Sergio Padt|t|7|17
+Theo van Duivenbode|t|7|17
+Nourdin Boukhari|t|n|17
+Nordin Wooter|t|7|17
+Jan van Diepenbeek|t|7|17
+Luis Manuel Orejuela|t|h|17
+Carel Eiting|t|7|17
+Neraysho Kasanwirjo|t|7|17
+Alex Schalk|u|7|17
+Michael Jakobsen|u|k|17
+Gilles De Bilde|u|a|17
+Pierre Kerkhoffs|u|7|17
+Jan van Beveren|u|7|17
+Youness Mokhtar|u|7n|17
+Ukra|v|8|17|André Monteiro
+André Castro|v|8|17
+Paulo Machado|v|8|17
+Edgar Bruno da Silva|v|1|17
+Alan Osório da Costa Silva|v|1|17
+Daniel Candeias|vw|8|17
+Ernesto Farías|v|2|17|Ernesto Farías Caicedo
+Manuel Duarte|v|8|17
+Ewerton da Silva Pereira|v|1|17
+Álvaro Magalhães|w|8|17
+Arkadiusz Bąk|w|j|17
+Bruno César|w|1|17
+Elzo Coelho|w|1|17
+António Veloso|w|8|17
+Frederico Rosa|w|8|17
+Jorge Cadete|w|8|17
+Leonardo Lourenço Bastos|w|1|17
+André Horta|w|8|17
+Tomás Tavares|w|8|17
+Souffian El Karouani|w|n|17
+Franjo Ivanović|w|b|17
+Walter Abbott|x|9|17
+Denis Stracqualursi|x|2|17
+João Pedro Pereira Silva|x|8|17
+Hope Akpan|x|c|17
+Ryan Ledson|x|9|17
+Andy Griffin|y|9|17
+Darren Ambrose|y|9|17
+Ümit Karan|0|0|16
+Radu Niculescu|0|o|16
+Andrés Fleurquin|0|g|16
+Serdar Özkan|02|0|16
+Falko Götz|0o|6|16
+Juan Pablo Pino|0s|h|16
+Aykut Erçetin|0|0|16
+Ali Beratlıgil|0|0|16
+Suat Mamat|02|0|16
+Cenk Gönen|02|0|16
+Selçuk Yula|01|0|16
+Iosif Rotariu|0|o|16
+Jem Karacan|0|0|16
+Serhat Akın|1|0|16
+Yaw Preko|1|m|16
+Akgün Kaçmaz|1|0|16
+Nedim Günar|1|0|16
+Nazım Sangaré|1|0|16
+Archie Brown|1|9|16
+Özcan Arkoç|12|0|16
+İbrahim Üzülmez|2|0|16
+Doğan Babacan|2|0|16
+Emmanuel Babayaro|2|c|16
+Ersen Martin|23|0|16
+Jean Onana|2|f|16
+Alexandre da Silva Mariano|2lw|1|16
+Emerson da Conceição|3w|1|16
+Hami Mandıralı|3|0|16
+Gustavo Colman|3|2|16
+Javier Dorado|4|4|16
+Alberto Marcos Rey|4|4|16
+Félix Ruiz|4|4|16
+Gary Kagelmacher|4s|g|16
+Alberto Rivera Pizarro|4q|4|16
+Edwin Congo|4|h|16
+Roque Olsen|4|24|16
+Samu Saiz|4|4|16|Samuel Sáiz
+Jaime Sánchez Fernández|4|4|16
+Ramón Marsal|4|4|16
+José Berraondo|4|4|16
+Jaime Romero|4|4|16
+Adolfo Aldana|4|4|16
+Juan Artola|47|4|16
+Paco Llorente|46|4|16|Francisco Llorente Gento
+Ángel Atienza|4|4|16
+Francisco Javier Aguilar|4|4|16|Francisco Javier Aguilar García
+Luís Castro|4|8|16
+Aleix Febas|4|4|16
+Javi Sánchez|4|4|16|Javier Sánchez de Felipe
+Víctor Pérez Alonso|4|4|16
+Enric Gensana|5|4|16
+José Manuel Pesudo|58|4|16
+Felip Ortiz|5|4|16
+Andreu Guerao Mayoral|5|4|16
+Gustau Biosca|5|4|16
+Carlos Antonio Muñoz Cobo|56|4|16
+Javito|5|4|16|Francisco Javier Peral
+Ibán Cuadrado|5|4|16
+Eduardo Manchón|5|4|16
+Emili Sagi Liñán|5|4|16|Emilio Sagi-Barba
+Nayim|5e|4|16
+Quique Costas|5|4|16
+Quique Estebaranz|567|4|16
+Edu Bedia|5|4|16
+Pedro María Zabalza|5|4|16
+Cristian Ceballos|5e|4|16
+José Aurelio Suárez|5|4|16
+Jofre Torrents|5t|4|16
+Lluís Sastre|5|4|16
+Eduard Oriol|5|4|16
+Lamare Bogarde|5|7|16
+Dani Rodríguez|5|4|16
+Ángel Alarcón|5|4|16
+Ander Astralaga|5|4|16
+Alfonso Silva|6|4|16
+Jorge Larena|6|4|16
+José Antonio Delgado Villar|6|4|16
+Fernando Correa|6|g|16
+Toché|6|4|16
+Jovan Stanković|6q|i|16
+Patxi Ferreira|678|4|16
+Bernard Mensah|6|m|16
+Amath Ndiaye Diedhiou|6|d|16
+José María Maguregui|7|4|16
+Luismi|7|4|16
+Walter Montoya|7|2|16|Walter Ivan alexis Montoya
+Diego González|7|4|16|Diego González Polanco
+Juan Soriano Oropesa|7|4|16
+Thiago Carleto|8|1|16
+Pedro López Muñoz|8|4|16
+Wilmar Cabrera|8|g|16
+Jovan Kirovski|9n|v|16
+Adam Eckersley|9|9|16
+Davide Petrucci|9|5|16
+Joe Rothwell|9|9|16
+David Watson|a|9|16
+Gláuber|a|1|16
+Marcello Trotta|aj|5|16
+Claudio Gomes|a|3|16
+Kayky|a|1|16
+Divin Mubama|a|9|16
+Max Alleyne|a|9|16
+Allan|a|1|16
+John Scales|be|9|16
+Dave Watson|bxy|9|16
+Sam Hardy|b|9|16
+Erik Meijer|bou|7|16
+Frode Kippe|b|t|16
+Keith Burkinshaw|b|9|16
+Brooks Lennon|b|v|16
+Yasser Larouci|b|w|16
+Leighton Clarkson|b|9|16
+Jayden Danns|b|9|16
+Cristian Cuevas|c|r|16
+Juan Familia-Castillo|ct|7|16|Juan Familia Castillo
+John Radford|d|9|16
+Ronnie Rooke|d|9|16
+Leslie Compton|d|9|16
+Paulo Nagamura|d|1|16
+Arturo Lupoli|dl|5|16
+Daniel Crowley|d|9|16
+Chris Willock|dw|9|16
+Charlie Patino|d|9|16
+Cyril Knowles|e|9|16
+Peter Taylor|e|9|16
+Calum Davenport|e|9|16
+Souleymane Coulibaly|e|e|16
+David Button|e|9|16
+Dane Scarlett|e|9|16
+Giuseppe Corradi|f|5|16
+Michele Paolucci|f|5|16
+Romeo Menti|fgl|5|16
+Giovanni Pasquale|fh|5|16
+Jocelyn Blanchard|f|3|16
+Sergio Porrini|fg|5|16
+Bruno Nicolè|fi|5|16
+Ruben Pereira|fk|g|16
+Federico Munerati|f|5|16
+Simone Bentivoglio|f|5|16
+Michele Padovano|fj|5|16
+Roberto Galia|f|5|16
+Pierino Fanna|fh|5|16
+Benito Sarti|f|5|16
+Teobaldo Depetrini|f|5|16
+Guido Vadalá|f|2|16|Guido nahuel Vadalá
+Alberto Brignoli|f|5|16
+Franco Israel|f|g|16
+Nicolò Savona|f|5|16
+Bruno Montelongo|g|g|16
+Matteo Contini|gj|5|16
+Judilson Mamadu Tuncara Gomes|gw|8|16|Pelé
+Mario Trebbi|g|5|16
+Andreas Jungdal|g|k|16
+Giovanni Invernizzi|h|5|16
+Franco Semioli|hl|5|16
+Alessandro Pistone|hxy|5|16
+Renato Cappellini|hil|5|16
+Riccardo Meggiorini|h|5|16
+Marcelo Pagani|h|2|16
+Delfo Bellini|h|5|16
+Leopoldo Conti|h|5|16
+Alessandro Bianchi|h|5|16
+Alex Cordaz|h|5|16
+Desmond N'Ze|h|5|16
+Guido Gratton|hjkl|5|16
+Raffaele Di Gennaro|h|5|16
+Facundo Colidio|h|2|16
+Ubaldo Righetti|i|5|16
+Souleymane Diamoutene|i|x|16
+Alberto Orlando|ijl|5|16
+Federico Viviani|i|5|16
+Ivan Tomić|i|i|16
+Valerio Verre|i|5|16
+Junior Tallo|i|e|16|Tallo Gadji
+Aurelio Andreazzoli|i|5|16
+Andrea Russotto|jk|5|16
+Amílcar Barbuy|k|1|16
+Massimo Mutarelli|k|5|16
+Diego Martín Rodríguez|k|g|16
+Marco Rossi|l|5|16
+Nikola Gulan|l|i|16
+Miguel Montuori|l|5|16
+Marco Biagianti|l|5|16
+Giovanni Tedesco|l|5|16
+Marina Georgieva|l|u|16
+Nicolás Valentini|l|2|16
+Cesare Natali|l|5|16
+Gianni Munari|l|5|16
+Jürgen Röber|mo|6|16
+Udo Horsmann|m|6|16
+Einar Jan Aas|m|t|16
+Stefan Wessels|mx|6|16
+Tobias Rau|m|6|16
+Frans Krätzig|m|6|16
+Marco Kurz|n|6|16
+André Egli|n|s|16
+Reinhard Fabisch|n|6|16
+Antônio da Silva|n|1|16
+Lennard Maloney|n|v|16
+Niklas Lomb|o|6|16
+Christoph Preuß|o|6|16
+Stefan Beinlich|o|6|16
+Deniz Naki|o|6|16
+Holger Fach|o|6|16
+Martin Frýdek|o|q|16
+Lennart Grill|o|6|16
+Franck Dja Djédjé|p|3|16
+Alex Nyarko|psx|m|16
+Ronan Le Crom|p|3|16
+Jean-Luc Sassus|pr|3|16
+Yannick Boli|p|e|16
+Philippe Jeannol|p|3|16
+Jérôme Leroy|pq|3|16
+André Luiz Moreira|pq|1|16
+Kays Ruiz-Atil|p|3n|16
+Quentin Ndjantou|p|3|16
+Štěpán Vachoušek|q|q|16
+Amin Erbati|q|n|16
+Norbert Eschmann|q|s|16
+Christian Eduardo Giménez|q|2|16
+Elliot Grandin|q|3|16
+Jean Bastien|q|3|16
+Ignace Kowalczyk|q|3|16
+Franck Dumas|qsy|3|16
+Joseph Gonzales|q|3|16
+Victor Agali|q|c|16
+Éric Roy|qr|3|16
+Olivier Echouafni|q|3|16
+Jocelyn Gourvennec|q|3|16
+Laurent Abergel|q|3|16
+Lucas Perrin|q|3|16
+Yannis Tafer|r|w|16
+Ildo Maneiro|r|g|16
+Cédric Bardon|r|3|16
+Rémy Riou|r|3|16
+Tony Vairelles|r|3|16
+Xercès Louis|r|3|16
+Robert Sadowski|rs|o|16
+Jean Tamini|r|s|16
+Patrice Carteron|r|3|16
+Christophe Cocard|r|3|16
+Djameleddine Benlamri|r|w|16
+Jeffinho|r|1|16
+Gonzalo Vargas|s|g|16
+Mustapha Zitouni|s|3w|16
+Fabien Audard|s|3|16
+Bolívar|s|1|16
+Olivier Veigneau|s|3|16
+Lazare Gianessi|s|3|16
+Derk Boerrigter|t|7|16
+Rydell Poepon|t|7|16
+Sylvano Comvalius|t|7|16
+Lerin Duarte|t|7|16
+Marko Vejinović|t|7|16
+Bruno Silva|t|g|16
+Michael Mols|t|7|16
+Inge Danielsson|t|l|16
+Wim Meutstege|t|7|16
+Sonny Silooy|t|7|16
+Bernardus Croon|t|7|16
+Marvin Zeegelaar|t|7|16
+Danilo Sousa Campos|t|a|16
+Dean Gorré|t|7|16
+Branco van den Boomen|t|7|16
+Wim Anderiesen Jr.|t|7|16
+Marcel Keizer|t|7|16
+Robert Murić|t|b|16
+Ole Sørensen|u|k|16
+Georg Koch|u|6|16
+Jagoš Vuković|u|i|16
+Ernest Faber|u|7|16
+Rabiu Ibrahim|u|c|16
+Sam Lammers|u|7|16
+Yorbe Vertessen|u|a|16
+Rui Pedro Couto Ramalho|v|8|16
+Hélder Barbosa|v|8|16
+António Lima Pereira|v|8|16
+Silvino Louro|vw|8|16
+Rui Águas|vw|8|16
+César Peixoto|vw|8|16
+Eurico Gomes|vw|8|16
+Paulinho Santos|v|8|16
+Marcos António Elias Santos|v|1|16
+Jaime Magalhães|v|8|16
+Fernando Peres|v|8|16
+Chico Ramos|v|8|16|Francisco Augusto Neto Ramos
+Federico Varela|v|2|16
+Nuno Assis|w|8|16
+Adolfo Calisto|w|8|16
+Rodrigo Mora|w|g|16
+Júlio César Jacobi|w|1|16
+Roger Galera Flores|w|1|16
+Manuel José de Jesus|w|8|16
+José Gomes|w|8|16
+Marcelo Meli|w|2|16
+João Carvalho|w|8|16
+John Rooney|x|9|16
+Kieran Agard|x|9|16
+John Carver|y|9|16
+Lee Clark|y|9|16
+Mark Gillespie|y|9|16
+Danijel Aleksić|z|i|16
+Jérémy Perbet|z|3|16
+Joseph Attamah|z|m|16|Joseph Larweh Attamah
+Barry Venison|0by|9|15
+Mehmet Batdal|0z|0|15
+César Prates|04|1|15
+Olcan Adın|013|0|15
+Ovidiu Petre|0|o|15
+Sinan Gümüş|0|6|15
+Kadri Aytaç|01|0|15
+Felipe Loureiro|0|1|15|Felipe Jorge Loureiro
+Rober Eryol|0|0|15
+Lionel Carole|07w|3|15
+Serkan Aykut|0|0|15
+Robert Špehar|0s|b|15
+İlhan Parlak|1|0|15
+Erol Bulut|13|0|15
+Selçuk Şahin|1|0|15
+Gökhan Ünal|13z|0|15
+Bekir İrtegün|1z|0|15
+Henri Bienvenu|1|f|15
+Mehmet Topuz|1|0|15
+Bülent Uygun|13|0|15
+Berke Özer|1|0|15
+Markus Münch|2mo|6|15
+Adem Büyük|2|0|15
+Atınç Nukan|2|0|15
+Recep Çetin|23|0|15
+Mustafa Pektemek|2|0|15
+Ramon de Morais Motta|2|1|15|Ramon Motta
+Emirhan İlkhan|2z|0|15
+Federico Higuaín|2|2|15
+Pascal Nouma|2pq|3|15
+Drago Gabrić|3|b|15
+Caleb Ekuban|3|m|15
+Naci Ünüvar|3t|07|15
+Antonio López Herranz|4|4|15
+Adolfo Meléndez|4|4|15
+Miguel Palanca|4|4|15
+Louis Hon|4|3|15
+Iarley|4|1|15
+Adolphe Mengotti|4|s|15
+Antonio Rozzi|4k|5|15
+Pedro Luis Jaro|46|4|15
+Miguel Ángel Portugal|4|4|15
+Álvaro Benito|4|4|15|Álvarito Benito
+Gaspar Rubio|46|4|15
+Juan Urkizu|4|4|15|Juan Urquizu
+José Luis Veloso|4|4|15
+Yanko Daučík|46|4|15
+Gonzalo Melero|4|4|15
+Luismi Quezada|4|4|15
+Diego Aguado|4|4|15
+Dagoberto Moll|5|g|15
+Gerardo Miranda|5|4|15
+Manuel Clares|5|4|15
+Ángel Cuéllar|5|4|15
+Nano|56|4|15
+Jorge Alberto Mendonça|56|8|15
+José Luis Romero|5|4|15
+Juan Carlos Pérez López|5|4|15
+Cristóbal Parralo|5p|4|15
+Urbano Ortega|5|4|15
+Ángel Pedraza|5|4|15
+Sito Riera|5|4|15|Llorenç Riera Ortega
+Francisco Martos|5|4|15|Javi Martos
+Paqui|5|4|15
+Ronnie Ekelund|5a|k|15
+Samuel Okunowo|5w|c|15
+Juan Carlos Heredia|5v|4|15
+Francisco Javier Garcia Pimienta|5|4|15|García Pimienta
+Toni Dovale|5|4|15
+Carlos González Peña|5|4|15
+Dani Nieto|5|4|15
+Álvaro Cortés|5|4|15
+Andrés Cuenca|5|4|15
+Hugo Leal|6pvw|8|15
+Juan Vizcaíno|6|4|15
+Michele Serena|6fhl|5|15
+Vladan Lukić|6|i|15
+Rafael Souto|6|g|15
+David Rodríguez Sánchez|6|4|15
+Mirsad Hibić|67|p|15
+Yusuf Otubanjo|6|c|15
+Héctor Hernández Marrero|6|4|15
+Iván Alejo Peralta|6|4|15
+Roberto Olabe del Arco|6|4|15
+Víctor Mollejo|6|4|15
+David Castedo|7|4|15
+Gabriel Correa|7|g|15
+Reşid Ruki|7|n|15|Rachid Rokki
+Gustavo Fernández|7|g|15
+Julián Cuesta|7|4|15|Julián Cuesta Díaz
+Monchi|7|4|15
+Leandro Machado|8|1|15
+Lillo|8|4|15|Manuel Castellano
+Ricardo Penella Arias|8|4|15
+Musa Saib|8es|w|15|Moussa Saïb
+Salva Ruiz|8|4|15
+Antonio Fuertes|8|4|15
+Frank Barson|9|9|15
+Michael Gray|9|9|15
+Johnny Berry|9|9|15
+Brian Greenhoff|9|9|15
+Peter Barnes|9a|9|15
+Luke Steele|9|9|15
+Rui Faria|9|8|15
+Bojan Djordjic|9|l|15
+Kieran Lee|9|9|15
+Luke Daniels|9|9|15
+Ashley Fletcher|9|9|15
+James Weir|9|9|15
+Mick Channon|ay|9|15
+David González Giraldo|a|h|15|David González
+Kåre Ingebrigtsen|a|t|15
+Nana Boateng|a|m|15|Bismark Adjei-Boateng
+Cameron Humphreys|a|9|15
+Chris Lawler|b|9|15
+David Thompson|b|9|15
+Jean-Michel Ferri|b|3|15
+Adam Morgan|b|9|15
+Willi Steffen|c|s|15
+Bashir Humphreys|c|9|15
+Jimmy Ashcroft|dx|9|15
+Alf Common|d|9|15
+John Lukic|d|9|15
+Paul Davis|d|9|15
+Rhys Murphy|d|9|15
+Guillaume Warmuz|dnqs|3|15
+David Hillier|d|9|15
+Stefan O'Connor|d|9|15
+Andy Sinton|e|9|15
+Ramon Vega|e|s|15
+Jon Jönsson|e|l|15
+Dorian Dervite|e|3|15
+Jonathan Blondel|e|a|15
+Dominic Ball|e|9|15
+Anton Walkes|e|9|15
+Carlo Bigatto|f|5|15
+Renato Buso|fjkl|5|15
+Athirson Mazzoli e Oliveira|fo|1|15
+Beniamino Vignola|f|5|15
+Cristian Zenoni|fg|5|15
+Pasquale Vivolo|fk|5|15
+Massimo Mauro|fj|5|15
+Dario Bonetti|fgi|5|15
+Massimo Briaschi|f|5|15
+Giovanni Varglien|f|5|15
+Dario Del Fabro|f|5|15
+Mattia Vitale|f|5|15
+Matheus Pereira|f|1|15
+Francesco Cassata|f|5|15
+Rogério|f|1|15
+Nikolai Baden Frederiksen|f|k|15
+Domenico Morfeo|ghl|5|15
+Andrea Caracciolo|g|5|15
+Roberto D'Aversa|g|5|15
+Francesco Zagatti|g|5|15
+Cesare Lovati|g|5|15
+Ferdinando Coppola|gj|5|15
+Ernesto Cucchiaroni|g|2|15
+Mario Bergamaschi|g|5|15
+Luciano Chiarugi|gjl|5|15
+Walter Gómez|g|g|15
+Andrea Pazzagli|gil|5|15
+Andrés Guglielminpietro|gh|2|15
+Mario Frustalupi|hk|5|15
+Antoine Bonifaci|h|3|15
+Samuel Ipoua|h|f|15
+Antonio Pacheco D'Agosti|h|g|15
+Alessandro Potenza|hl|5|15
+Luciano Siqueira de Oliveira|h|1|15
+Sebastián Rambert|h|2|15|Esteban Staniscia
+Graziano Bini|h|5|15
+Giancarlo Cella|h|5|15
+Marco Ferrante|hj|5|15
+Silvio Pietroboni|h|5|15
+Italo Galbiati|h|5|15
+Lorenzo Pirola|h|5|15
+Luca Antei|i|5|15
+Gianluca Comotto|il|5|15
+Andrade|i|1|15
+Alessandro Crescenzi|i|5|15
+Francisco Lima|i|1|15
+Valmir Berisha|i|l|15
+Massimo Crippa|j|5|15
+Mariano Bogliacino|j|g|15
+José Luis Calderón|j|2|15
+Leandro Henrique do Nascimento|j|1|15|Leandrinho
+Stefano Morrone|k|5|15
+Libero Marchini|kl|5|15
+Gino Gardassanich|l|v|15
+Marcelo Larrondo|l|r|15
+Papa Waigo|l|d|15
+Giulio Falcone|l|5|15
+Gino Infantino|l|2|15
+Leonardo Costagliola|l|5|15
+Diego Latorre|l|2|15
+Federico Ceccherini|l|5|15
+Jaime Báez|l|4g|15
+Jeffrey Aubynn|m|l|15
+Willem Hesselink|m|7|15
+Viggo Jensen|m|k|15
+Nils-Eric Johansson|m|l|15
+Mohammed Gargo|mn|m|15
+Ivan Lucic|m|u|15
+Ludwig Kögl|m|6|15
+Ahmed Madouni|no|nw|15|Ahmed Reda Madouni
+Martin Kree|no|6|15
+Martin Amedick|n|6|15
+Marvin Bakalorz|n|6|15
+Marc Ziegler|n|6|15
+Lukas Kruse|n|6|15
+Okan Aydın|o|6|15
+Christian Schreier|o|6|15
+Thomas Kleine|o|6|15
+Cebrail Makreckis|o|6|15
+Kennet Eichhorn|o|6|15
+Jan Šimák|o|q|15
+Carlos Vinícius Santos de Jesus|o|1|15
+Anderson Lucoqui|o|6|15
+Branko Bošković|p|i|15
+David Hellebuyck|pr|3|15
+Jean-Michel Larqué|p|3|15
+Jean-Claude Lemoult|p|3|15
+Aloísio Chulapa|p|1|15
+Jean-Pierre Tokoto|pq|f|15
+Alec Georgen|p|3|15
+Étienne Sansonetti|qs|3|15
+Jean Boyer|q|3|15
+Brahim Hemdani|q|w|15
+Damien Grégorini|q|3|15
+Pierre Flamion|qr|3|15
+Laurent Robuschi|qs|3|15
+Laurent Di Lorto|q|3|15
+Mamadou Samassa|q|x|15
+Pierre Lechantre|qs|3|15
+Faris Pemi|q|f|15|Faris Pemi Moumbagna
+Marley Aké|q|3e|15
+Anderson Cléber Beraldo|rw|1|15
+Jérémy Berthod|rs|3|15
+Marco Grassi|rs|s|15
+Alain Gouaméné|r|e|15
+Alim Ben Mabrouk|r|w|15|Halim Benmabrouk
+Robert Nouzaret|r|3|15
+Torben Frank|r|k|15
+Gaëtan Perrin|r|3|15
+Olivier Kemen|r|f|15
+Lenny Pintor|r|3|15
+Sébastien Puygrenier|s|3|15
+Paul Nardi|s|3|15
+Darko Bodul|t|b|15
+Lesly de Sa|t|7|15|Lesley de Sa
+Danny Hoesen|t|7|15
+Geoffrey Castillion|t|7|15
+Jan de Natris|t|7|15
+Nicolae Mitea|t|o|15
+Rob de Wit|t|7|15
+Mike Zonneveld|tu|7|15
+Robbert Schilder|t|7|15
+Victor Sikora|t|7|15
+Youssouf Hersi|t|7|15
+Fred Benson|t|7|15
+Rodney Sneijder|t|7|15
+Ge Fortgens|t|7|15
+Willy Brokamp|t|7|15
+Klaas Bakker|t|7|15
+Dejan Meleg|t|i|15
+Lize Kop|t|7|15
+Zian Flemming|t|7|15
+Sean Steur|ty|7|15
+Patrick Paauwe|u|7|15
+Edwin Zoetebier|u|7|15
+Ruud Boffin|u|a|15
+Hallvar Thoresen|u|t|15
+Coen Dillen|u|7|15
+Bas Roorda|u|7|15
+Adil Remzi|u|n|15|Adil Ramzi
+Theo Lucius|u|7|15
+Stijn Wuytens|u|a|15
+Patrick Lodewijks|u|7|15
+Harry Broos|u|7|15
+Farshad Noor|u|7|15
+Kenneth Paal|u|7|15
+Ramon-Pascal Lundqvist|u|l|15
+Ryan Flamingo|u|7|15
+Leandro Lima|v|1|15
+Walter|v|1|15
+António André|v|8|15
+Tonel|v|8|15
+Tomás Costa|v|2|15
+Custódio Pinto|v|8|15
+Luis Aguiar|v|g|15
+Augusto Inácio|v|8|15
+Evaldo dos Santos Fabiano|v|1|15|Evaldo Fabiano
+Flávio Paixão|v|8|15
+André Almeida Pinto|v|8|15
+Hernâni Jorge Santos Fortes|v|8|15
+Lumor Agbenyenu|v|m|15
+Manú|w|8|15
+László Sepsi|w|o|15
+Ivan Dudić|w|i|15
+David Simão|w|8|15
+Weldon|w|1|15
+Toni|w|8|15
+Gustavo Manduca|w|1|15
+Carlos Bossio|w|2|15
+José Henrique|w|8|15
+Shéu|w|8|15
+Vanderley Dias Marinho|w|1|15
+Nuno Santos|w|8|15
+Gordon West|x|9|15
+David Unsworth|x|9|15
+Leandro Joaquín Rodríguez|x|g|15
+Marcelino Elena|y|4|15
+Doka Madureira|z|1|15
+Ömer Erdoğan|0|0|14
+Ahmed Barusso|0i|m|14
+Florin Bratu|0|o|14
+Hamza Hamzaoğlu|0|0|14
+Gündüz Kılıç|0|0|14
+Ferhat Öztorun|03z|0|14
+Uğur Uçar|0z|0|14
+Suat Kaya|0|0|14
+Alioum Saidou|0|f|14
+Bekir Refet|1|0|14|Bekir Refet Teker
+Özer Hurmacı|13|0|14
+Şeref Has|1|0|14
+Ion Nunweiller|1|o|14
+Oktay Derelioğlu|123|0|14
+Cihat Arman|1|0|14
+Ilie Datcu|1|o|14
+Mehmet Dinçer|1|0|14
+Nikola Lazetić|1k|i|14
+Necmi Onarıcı|1|0|14
+Mert Hakan Yandaş|1|0|14
+Münir Levent Mercan|1|6|14|Levent Mercan
+Jayden Oosterwolde|1|7|14
+Serdar Kurtuluş|2|0|14
+Ahmet Dursun|2|0|14
+Christopher Ohen|2|c|14
+Hakan Arıkan|23|0|14
+Tomáš Zápotočný|2|q|14
+Batuhan Karadeniz|23|0|14
+Memduh Ün|2|0|14
+Jota Silva|2|8|14
+Sinan Kaloğlu|2|0|14
+Fatih Sonkaya|2v|0|14
+Deniz Yılmaz|3|6|14
+Serdar Gürler|3|03|14
+Jürgen Groh|3|6|14
+Fredrik Risp|3|l|14|Lars Fredrik Risp
+Muhammet Demir|3|0|14
+Güray Vural|3|0|14
+Paulo Henrique Carneiro Filho|3|1|14
+Augustine Ahinful|3n|m|14
+Fatih Atik|3|03|14
+Manuel Herrera Yagüe|4|4|14
+Antonio Ruiz Cervilla|4|4|14
+Marcos Tébar|4|4|14
+Tote|46w|4|14
+Jesús Ángel Solana|4|4|14
+Juanjo Camacho|4|4|14
+Andrés Avelino Zapico Junquera|4|4|14
+Fernando Zunzunegi Rodríguez|4|4|14|Fernando Zunzunegui
+Andrés Sabido|4|4|14
+Antonio Calpe|4|4|14
+José María Vidal|4|4|14
+Manuel Torres Pastor|4|4|14
+Rafael Batista Hernández|47|4|14
+Juan José Narváez|4|h|14
+Jorge Casado|4|4|14
+Adrián Dalmau|4|4|14
+Federico Bessone|5|2|14
+Tomás Hernández|5|4|14
+Onésimo Sánchez|57|4|14
+Goran Vučević|5|b|14
+Julio César Benítez|5|g|14
+Jesús Landáburu|56|4|14
+Mariano González Maroto|5|4|14
+Mario Rosas|5|4|14
+Alberto García Cabrera|5|4|14
+Diawandou Diagne|5|d|14
+Mamadou Sylla Diallo|5|d|14
+Rubén Alcaraz|5|4|14
+Agostinho Cá|5|8|14
+Xavi Quintillà|5|4|14
+Victor Hugo Santana Carvalho|5|1|14
+Marc Gual|57|4|14
+Juan Brandáriz|5|4|14
+Ruben Kluivert|5|7|14
+Nano Rivas|6|4|14
+Matías Lequi|6k|2|14
+Diego Rivas|6|4|14
+Marcelo Saralegui|6|g|14
+Charles Fabian Figueiredo Santos|6|1|14
+Daniel Aquino Pintos|6|4|14
+Íñigo López Montaña|6|4|14
+Rufino Segovia del Burgo|6|4|14
+Aleksandar Stanojević|6|i|14
+Germán Valera|6|4|14
+Santiago Mouriño|6|g|14
+Paco Campos|6|4|14
+Ramón Gabilondo|6|4|14
+Antonio Muñoz Gómez|6|4|14
+Enrique Ramos González|6|4|14
+José Manuel Rodríguez Benito|6|4|14
+Iván Sánchez|6|4|14
+Jorge Miramón|6|4|14
+Borja Garcés|6|4|14
+Emílio Peixe|7vw|8|14
+Inti Podestá|7|g|14
+Héctor Scotta|7|2|14
+Marcelino Vaquero González del Río|7|4|14
+Carlos Bellvís|8|4|14
+Ángel Montoro|8|4|14
+Fernando Barrachina|8|4|14
+Nacho Gil|8|4|14
+Harold Hardman|9x|9|14
+Stan Pearson|9|9|14
+Charlie Roberts|9|9|14
+Ed McIlvenny|9|v|14
+Ritchie Jones|9|9|14
+Ben Pearson|9|9|14
+Sam Barkas|a|9|14
+William Townley|a|9|14
+Gary Megson|axy|9|14
+Godsway Donyoh|a|m|14
+Martin Samuelsen|a|t|14
+Larry Lloyd|b|9|14
+Mark Walters|b|9|14
+Joseph Dines|bd|9|14
+Edgar Chadwick|bx|9|14
+Harry Welfare|b|1|14
+Patrice Luzi|bs|3|14
+Pegguy Arphexad|bq|3|14
+Lawrence Vigouroux|be|r|14
+Julian Dicks|b|9|14
+Sean Dundee|b|6|14
+Yves Ma-Kalambay|c|a|14
+Samuele Dalla Bona|cgj|5|14
+Eddie Newton|c|9|14
+Marvin Hinton|c|9|14
+Les Allen|ce|9|14
+Joao Rodríguez|c|h|14|Joao Rodríguez ( pecho frío)
+Charlie Colkett|c|9|14
+Alan Sunderland|d|9|14
+Joe Hulme|d|9|14
+George Allison|d|9|14
+Michal Papadopulos|do|q|14
+Glenn Helder|dw|7|14
+Rodrigo Defendi|ei|1|14
+Mauricio Taricco|e|2|14
+Dean Richards|e|9|14
+Paolo Tramezzani|eh|5|14
+Stephen Clemence|e|9|14
+Paul Allen|e|9|14
+Stuart Thurgood|e|9|14
+Alberto Bertuccelli|fi|5|14
+Emanuele Belardi|fj|5|14
+Chinesinho|f|1|14
+Eugenio Canfari|f|5|14
+Roger Magnusson|fq|l|14
+Gilberto Noletti|fgk|5|14
+Flavio Emoli|fj|5|14
+Eduardo Ricagni|fg|5|14
+Omar Milanetto|f|5|14
+Stefano Beltrame|f|5|14
+Marcelo Djaló|f|4|14
+Angelo Alessio|f|5|14
+Samir Beloufa|g|w|14
+Marcus Diniz|g|1|14
+Mattia Valoti|g|5|14
+Giacomo Beretta|g|5|14
+Jørgen Leschly Sørensen|g|k|14
+Sergio Battistini|ghl|5|14
+Renzo Burini|gk|5|14
+Gianni Comandini|gh|5|14
+Lino Marzorati|g|5|14
+Paolo Sammarco|g|5|14
+Stefano Nava|g|5|14
+Per Bredesen|gk|t|14
+Villiam Vecchi|g|5|14
+Adrià Carmona|g|4|14
+Devis Vásquez|g|h|14
+Ermanno Aebi|h|5|14
+Anton Powolny|h|u|14
+Heinrich Schönfeld|h|u|14
+Benoît Cauet|hpq|3|14
+Luca Garritano|h|5|14
+Isaac Donkor|h|m|14
+Juary|hv|1|14
+Eddie Firmani|h|5|14
+Evaristo Beccalossi|h|5|14
+Bruno Bolchi|h|5|14
+Piero Campelli|h|5|14
+Francesco Colonnese|hijk|5|14
+Christopher Kanu|ht|c|14
+Aleksandar Stanković|h|i|14
+Gaetano Monachello|hs|5|14
+Isah Eliakwu|h|c|14
+Carlo Tagnin|hk|5|14
+Pasquale Padalino|hl|5|14
+Matteo Bianchetti|h|5|14
+Assane Demoya Gnoukouri|h|e|14
+Eddie Salcedo|h|5|14
+Francesco Rocca|i|5|14
+Daniele Portanova|ij|5|14
+Tommaso Maestrelli|i|5|14
+Maurizio Lanzaro|i|5|14
+Marco Lanna|i|5|14
+Stefano Sabelli|i|5|14
+Petar Golubović|i|i|14
+Antonio Rosati|jl|5|14
+Claudio Garella|jk|5|14
+Francesco Baiano|jl|5|14
+Luigi Vitale|j|5|14
+Gennaro Iezzo|j|5|14
+Claudio Terzi|j|5|14
+Andrea Silenzi|j|5|14
+Facundo Hernán Quiroga|j|2|14
+Gonzalo Martínez|j|h|14
+Ignacio Fideleff|j|2|14
+Alessio Zerbin|j|5|14
+Antonio Filippini|k|5|14
+Matteo Sereni|k|5|14
+Gianfranco Petris|kl|5|14
+Joseph Minala|k|f|14
+Patryk Dziczek|k|j|14
+Amidu Salifu|l|m|14
+Giuseppe Chiappella|l|5|14
+Michele Camporese|l|5|14
+Ondřej Mazuch|l|q|14
+Lorenzo Amoruso|l|5|14
+Steve Beleck|l|f|14|Steve Leo Beleck
+Dieter Brenninger|m|6|14
+Oliver Kreuzer|m|6|14
+Conrad Heidkamp|m|6|14
+Maximilian Riedmüller|m|6|14
+Jan-Derek Sørensen|n|t|14
+Willi Neuberger|n|6|14
+Alfred Preißler|n|6|14|Alfred Preissler
+Lukas Sinkiewicz|o|6|14
+Adam Ledwoń|o|j|14
+Dominick Drexler|o|6|14
+Christophe Landrin|p|3|14
+Jean-Paul Rostagni|ps|3|14
+Fabrice Pancrate|py|3|14
+Filipe Teixeira|p|38|14
+Jérôme Alonzo|pq|3|14
+Christophe Revault|p|3|14
+Michel Bensoussan|p|3|14
+Moussa Sissako|p|x|14
+Édouard Michut|p|3|14
+José Anigo|q|3|14
+Friedrich Donenfeld|q|u|14
+Jules Dewaquez|q|3|14
+Laurent Batlles|q|3|14
+Charly Loubet|q|3|14
+Stéphane Porato|qs|3|14
+Salim Arrache|q|w|14
+Tschen La Ling|qt|7|14
+Victor Zvunka|q|3|14
+Guy Gnabouyou|q|3|14
+Jean-Louis Zanon|q|3|14
+Patrick Blondeau|qs|3|14
+Pablo Calandria|q|2|14
+Baptiste Aloé|q|3|14
+Vítor Oliveira|q|8|14
+Kurt Linder|r|6|14
+Jean-Marc Furlan|r|3|14
+Abdelhamid Kermali|r|3|14
+Stéphane Paille|rv|3|14
+Demba Touré|r|d|14
+Mouhamadou-Naby Sarr|r|3|14
+Farès Bahlouli|rs|3|14
+Éric Tié Bi|r|3e|14
+Umberto Barberis|s|s|14
+Malaury Martin|s|3|14
+Stjepan Andrijašević|s|b|14
+Philippe Anziani|s|3|14
+Jean-Eudes Aholou|s|e|14
+Jordi Mboula|s|4|14
+Julien Serrano|s|3|14
+Aladji Bamba|sy|3|14
+Laurent Delorge|t|a|14
+Cor van der Hart|t|7|14
+Michael Timisela|t|7|14
+Jan van Dort|t|7|14
+José Eduardo de Araújo|t|1|14
+Eddy Hamel|t|v|14
+Tom Søndergaard|t|k|14
+Gastón Sangoy|t|2|14
+Stanley Aborah|t|am|14
+Klaas Nuninga|t|7|14
+Nico Rijnders|t|7|14
+Jan Sørensen|t|k|14
+Thomas Rongen|t|v|14
+Kaj Sierhuis|t|7|14
+Dani de Wit|t|7|14
+Dennis Tørset Johnsen|t|t|14|Dennis Johnsen
+Victor Jensen|t|k|14
+Anton Gaaei|t|k|14
+Rens van Eijden|u|7|14
+Imad Najah|u|7n|14
+Khalid Sinouh|u|n|14
+Eric Viscaal|u|7|14
+Piet Kruiver|u|7|14
+Jerry de Jong|u|7|14
+Stef Nijland|u|7|14
+Jelle ten Rouwelaar|u|7|14
+John de Jong|u|7|14
+Funso Ojo|u|a|14
+Nick Olij|u|7|14
+Rubén Bentancourt|u|g|14
+Mathias Kjølø|u|t|14
+Menno Koch|u|7|14
+Grzegorz Mielcarski|v|j|14
+António Frasco|v|8|14
+Bruno Moraes|v|1|14
+Paulo Alves|v|8|14
+Paweł Kieszek|v|j|14
+Lino|v|1|14
+Luís Sobrinho|v|8|14
+António Folha|v|8|14
+Diogo Viana|v|8|14
+António Morato|v|8|14
+Licá|v|8|14
+Sebá|v|1|14
+Xadas|v|8|14
+Fernando Fonseca|v|8|14
+Geraldo Alves|w|8|14
+Éder Bonfim|w|1|14
+Azar Karadaş|w|t|14
+Luís Martins|w|8|14
+Edcarlos|w|1|14
+Jorge Martins|w|8|14
+Gianni Rodríguez|w|g|14
+Domiciano Cavém|w|8|14
+Mauro Airez|w|2|14
+Helton Leite|w|1|14
+Keaton Parks|w|v|14
+Bob Latchford|x|9|14
+Steve Simonsen|x|9|14
+Ron Saunders|x|9|14
+Jake Bidwell|x|9|14
+Callum Connolly|x|9|14
+Alan Thompson|y|9|14
+Michael Bridges|y|9|14
+Márcio Mossoró|z|1|14
+Ceyhun Gülselam|03|0|13
+Ibrahim karimov|012|0|13|Ahmet Yıldırım
+Barış Özbek|03|6|13
+Şükrü Gülesin|02|0|13
+Tarık Çamdal|0|0|13
+Lucas Ontivero|0|2|13
+Ufuk Ceylan|0z|0|13
+Tolunay Kafkas|03|0|13
+Tolga Seyhan|03|0|13
+Nihat Bekdik|0|0|13
+Emin Bayram|0|0|13
+Zafer Biryol|12|0|13
+Ömer Kaner|1|0|13
+Önder Turacı|1|0|13
+Serkan Kırıntılı|1|0|13
+Serkan Balcı|13|0|13
+Sezer Öztürk|12z|6|13
+Ali Bilgin|1|6|13
+Gökçek Vederson|1|1|13
+Fábio Bilica|1|1|13
+Egemen Korkmaz|123|0|13
+Amara Diouf|1|d|13
+Yusuf Akçiçek|1|0|13
+İbrahim Akın|2z|0|13
+Rahim Zafer|2|0|13
+Mehmet Akgün|2|6|13
+Arild Stavrum|2|t|13
+Michael Fink|2|6|13
+Rhodolfo|2|1|13
+Ali Tandoğan|2|0|13
+Mehmet Özdilek|2|0|13
+Mehmet Akyüz|2|0|13
+İshak Doğan|3|0|13
+Sefa Yılmaz|3|0|13
+Osman Özköylü|3|0|13
+Soner Aydoğdu|3|0|13
+Hüseyin Çimşir|3|0|13
+Yusuf Erdoğan|3|0|13
+Cenk Özkaçar|3|0|13
+Stefano Napoleoni|z|5|13
+Musa Muhammed|z|c|13
+Vedat İnceefe|0|0|12
+Çağlar Birinci|03|0|12
+Mustafa Sarp|0z|0|12
+Emre Güral|03|0|12
+Alparslan Erdem|0z|6|12
+Murat Akça|0|6|12
+Engin Baytar|03|0|12
+Volkan Yaman|0|0|12
+Tarik Hodžić|0|p|12
+Sercan Yıldırım|0|0|12
+Bilal Kısa|01|0|12
+Mehmet Güven|0|0|12
+Orhan Ak|0z|0|12
+Gustavo Victoria|0|h|12
+Ali Turan|0|0|12
+Coşkun Özarı|0|0|12
+Efecan Karaca|0|0|12
+İsmail Buzid|0|w|12|Ismaël Bouzid
+Marcelo Carrusca|0|2|12
+Veysel Sarı|01|0|12
+Salih Dursun|03|0|12
+Yekta Kurtuluş|0|0|12
+Ercan Aktuna|1|0|12
+Serdar Kesimal|1|0|12
+Murat Şahin|12|0|12
+Can Arat|1z|0|12
+Rıdvan Dilmen|1|0|12
+Yusuf Şimşek|12|0|12
+Sabin Ilie|1|o|12
+Bedri Gürsoy|1|0|12
+İrfan Can Eğribayat|1|0|12
+Uğur İnceman|2|0|12
+Oliver Schaefer|2|6|12|Oliver Schäfer
+Tayyip Talha Sanuç|2|0|12
+Zeki Yavru|3|0|12
+Ömer Rıza|3|0|12
+Ünal Karaman|3|0|12
+Aykut Demir|3|0|12
+Tomasz Iwan|3|j|12
+Alper Uludağ|3|0|12
+Christian Brüls|3|a|12
+Hakan Özmert|z|0|12
+Taner Yalçın|z|6|12
+Hervé Tum|z|f|12
+Kenan Hasagić|z|p|12
+Simon Zenke|z|c|12
+Frank Berghuis|0|7|11
+Mehmet Yozgatlı|012|0|11
+Musa Çağıran|0|0|11
+Dominic Iorfa|0|c|11
+Jersson González|0|h|11
+Eray İşcan|0|0|11
+Cihat Arslan|0z|0|11
+Hasan Kamil Sporel|01|0|11
+İsmet Uluğ|01|0|11
+Yasin Özdenak|0|0|11
+Saffet Sancaklı|012|0|11
+Günay Güvenç|02|6|11
+Volkan Arslan|0|0|11
+Reha Eken|0|0|11
+Oğulcan Çağlayan|0|0|11
+Mustafa Kapı|0|0|11
+Kerim Zengin|1z|0|11
+Sabih Arca|1|0|11
+Samuel Johnson|1|m|11
+Osman Arpacıoğlu|1|0|11
+Yasin Çakmak|1|0|11
+Faruk Yiğit|1|0|11
+Recep Niyaz|1|0|11
+Fabiano Lima Rodrigues|1|1|11
+Alâattin Baydar|1|0|11
+Beykan Şimşek|1|0|11
+Miguel Crespo|1z|8|11
+Ömer Faruk Beyaz|1|0|11
+Ognjen Mimović|1|i|11
+Çağdaş Atan|23|0|11
+Ömer Şişmanoğlu|2|0|11
+Cevat Güler|2|0|11
+Ekrem Dağ|2|u|11
+Roman Dąbrowski|2|j|11
+Burak Kaplan|2|0|11
+Hakkı Yeten|2|0|11
+Utku Yuvakuran|2|0|11
+Fevzi Tuncay|2|0|11
+Gökhan Süzen|2z|0|11
+Kenan Özer|2|0|11
+Samet Aybaba|2|0|11
+Ahmet Suat Özyazıcı|3|0|11
+Aykut Akgün|3|6|11
+Orhan Çıkırıkçı|3|0|11
+Oumar Dieng|3|3|11
+Ergin Keleş|3|0|11
+Cihan Çanak|3|0a|11
+Rune Lange|3|t|11
+Fatih Öztürk|3|0|11
+Hüseyin Türkmen|3|0|11
+Enver Cenk Şahin|z|0|11
+Wellington Brito da Silva|z|1|11
+Emil Oberle|0|6|10
+Cüneyt Tanman|0|0|10
+Erdal Keser|0|0|10
+Ceyhun Eriş|013|0|10
+Reinhard Stumpf|0|6|10
+Serkan Çalık|0|0|10
+Berkant Göktan|02|0|10
+Orkun Uşak|0z|0|10
+Bülent Akın|0|a|10
+Uğur Demirok|03|0|10
+Burhan Atak|0|0|10
+Kemal Faruki|0|0|10
+Mehmet Leblebi|0|0|10
+Zijad Švrakić|0|p|10
+Celil Yüksel|0|0|10
+Efe Akman|0|0|10
+Ziya Şengül|1|0|10
+Erdem Özgenç|1|0|10
+Ali Güneş|12|0|10
+İlhan Eker|1|0|10
+Frank Pingel|1|k|10
+Kemal Aslan|1|0|10
+Feyyaz Uçar|12|0|10
+Mateus de Souza|1|1|10|Mateus Paraná
+Gürhan Gürsoy|1|0|10
+Ziya Songülen|1|0|10
+Sérgio Ricardo Messias Neves|1|1|10
+Hamit Akbay|1|0|10
+Serkan Acar|1|0|10
+Rasim Kara|2|0|10
+Tanju Kayhan|2|u|10
+Jarosław Bako|2|j|10
+Özkan Sümer|3|0|10
+Mehmet Yılmaz|3|0|10
+Adem Koçak|3|0|10
+Volkan Kahraman|3|u|10
+Giray Kaçar|3|0|10
+Hans Somers|3|a|10
+Serkan Asan|3|0|10
+İbrahim Yılmaz|z|0|10
+Marcus Vinícius Cesário|z|1|10
+Gustave Bebbe|z|f|10
+Tevfik Köse|z|6|10
+Davidson da Luz Pereira|z|1|10
+Murat Akın|z|a|10
+Sancak Kaplan|z|0|10
+Sergio Órteman|z|g|10
+Furkan Özçal|0|0|9
+İlyas Tüfekçi|01|0|9
+Mert Korkmaz|0z|0|9
+Erman Kılıç|0z|0|9
+Engin Verel|01|0|9
+Erhan Önal|01|0|9
+Sébastien Pérez|0|3|9
+Yıldo|0|0|9
+Sadık Çiftpınar|0|0|9
+Cenk Ahmet Alkılıç|0z|0|9
+Ertan Adatepe|0|0|9
+Yaser Yıldız|02|0|9
+Serkan Kurtuluş|0|0|9
+Tamer Tuna|023|0|9
+Suat Usta|0|0|9
+Murat Erdoğan|0|0|9
+Ulvi Yenal|0|0|9
+Metin Türel|0|0|9
+Kadir Özcan|03|0|9
+Nihat Akbay|0|0|9
+Alperen Uysal|0|0|9
+Kazımcan Karataş|0|0|9
+Erhan Albayrak|1|6|9
+Hakan Bayraktar|1|0|9
+Murat Hacıoğlu|1|0|9
+Orhan Şam|1|0|9
+Alper Balaban|1|6|9
+Ertuğrul Taşkıran|1|0|9
+Gökhan Emreciksin|1|0|9
+Guido Moda|1|5|9
+Serdar Kulbilge|1|0|9
+Gérson Caçapa|1|1|9
+Cafer Çağatay|1|0|9
+Kadri Göktulga|1|0|9
+Tarık Çetin|1|0|9
+Zekeriya Alp|2|0|9
+Volkan Ünlü|23|0|9
+Necat Aygün|2|6|9
+Koray Avcı|2|0|9
+Aydın Karabulut|2|0|9
+Güven Önüt|23|0|9
+Necmi Perekli|23|0|9
+Erhan Güven|2|0|9
+Korcan Çelikay|2|0|9
+Veysel Cihan|2|0|9
+Cumalı Bişi|2|0|9
+Gökhan Keskin|2|0|9
+Erkan Kaş|2|0|9
+Süleyman Seba|2|0|9
+Oğuz Ceylan|2|0|9
+Hüseyin Saygun|2|0|9
+Mehmet Sedef|2|0|9
+Gökhan Güleç|2|0|9
+Vedat Okyar|2|0|9
+Abdulaziz Solmaz|3z|0|9
+Abdulkadir Özdemir|3|0|9
+Murat Tosun|3|6|9
+Tayfun Cora|3|0|9
+Ahmet Şahin|3z|0|9
+Sezer Badur|3|6|9
+Mustafa Yumlu|3|0|9
+Piotr Brożek|3|j|9
+Jean-Jacques Missé-Missé|3|f|9
+Mehmet Çakır|3|0|9
+Barış Memiş|3|0|9
+Aytaç Kara|3|0|9
+Detlef Müller|3|6|9
+Faruk Nafız Özak|3|0|9
+Metin Aktaş|3|0|9
+Musa Nizam|3|0|9
+Mustafa Akbaş|3|0|9
+Alim Öztürk|3|0|9
+Rogério Oliveira da Costa|3|1|9
+Murat Akpınar|3|0|9
+Marcin Kuś|z|j|9
+André Geraldes de Barros|z|8|9|André Geraldes
+Turgay Bahadır|z|0|9
+Adriano Padilha Nascimento|z|1|9
+Çetin Güngör|0|0|8
+Fevzi Elmas|0|0|8
+Mülâyim Erdem|0z|0|8
+Erhan Şentürk|0|0|8
+Hilmi Ok|0|0|8
+Endoğan Adili|0|s|8
+Cihan Haspolatlı|0z|0|8
+Cenk İşler|0|0|8
+İlyas Kahraman|0z|0|8
+Ion Ionuţ Luţu|0|o|8
+Mehmet Polat|0|0|8
+Muslihittin Peykoğlu|0|0|8
+Gökmen Özdenak|0|0|8
+Metin Kurt|0|0|8
+Mustafa Yücedağ|01|0|8
+Raşit Çetiner|01|0|8
+Ali Gencay|0|0|8
+Muzaffer Tokaç|0|0|8
+Okan Derici|0|6|8
+Recep Adanır|02|0|8
+Osman Alyanak|0|0|8
+Emre Can Coşkun|0|0|8
+Fahri Tatan|12|0|8
+Abdülkadir Kayalı|1z|0|8
+İsmail Güldüren|1|0|8
+Recep Biler|1|0|8
+Furkan Aydın|1|0|8
+Cem Pamiroğlu|1|0|8
+Ali Kemal Denizci|123|0|8
+Tınaz Tırpan|1|0|8
+Miroslav Tanjga|1|i|8
+Erhan Altın|1|0|8
+Nedim Kaleci|1|0|8
+Necip Okaner|1|0|8
+Erten Ersu|1|0|8
+Mecnur Çolak|1|0|8
+Uygar Mert Zeybek|1|0|8
+Yiğithan Güveli|1|0|8
+Oğuz Kağan Güçtekin|1|0|8
+Serhat Kot|1|6|8
+Ziya Doğan|2|0|8
+Özgür Özkaya|2|0|8
+Thomas Hengen|2|6|8
+Hasan Türk|2|0|8
+Rıdvan Şimşek|2|0|8
+Muhammed Demirci|2|0|8
+Metin Tekin|2|0|8
+Baki Mercimek|2|0|8
+Mustafa Özkan|2|0|8
+Bora Öztürk|2|0|8
+Sadri Usuoğlu|2|0|8
+Lică Nunweiller|2|o|8
+Fatih Aksoy|2|0|8
+Berkay Vardar|2|0|8
+Zeki Ayvaz|3|0|8
+Sedat Bayrak|3|0|8
+Abdullah Karmil|3|0|8
+Şahin Aygüneş|3|6|8
+Torric Jebrin|3|m|8
+Sercan Kaya|3|0|8
+Caner Osmanpaşa|3|0|8
+Tim Jabol-Folcarelli|3|3|8
+Mustafa Keçeli|3|0|8
+Victor Shaka|3|c|8
+Muhammet Reis|3|0|8
+Rahman Buğra Çağıran|3|0|8
+Zeki Korkmaz|z|0|8
+Ömer Can Sokullu|z|0|8
+Adem Alkaş|z|0|8|Adem Alkaşi
+Marcos Roberto da Silva Barbosa|z|1|8
+Orhan Taşdelen|z|0|8
+Sedat Ağçay|z|0|8
+İbrahim Akdağ|z|0|8
+Özgür Öcal|0|0|7
+Özgür Can Özcan|0|0|7|Özgürcan Özcan
+İbrahim Yavuz|0|0|7
+İrfan Başaran|0|0|7
+Fırat Kocaoğlu|0|0|7
+Görkem Görk|0|0|7|Ahmet Görkem Görk
+Yiğit Gökoğlan|0|0|7
+Kerem İnan|0|0|7
+Uğur Tütüneker|0|0|7
+Ferdi Elmas|0|07|7
+Anıl Karaer|0|0|7
+Bülent Ünder|0|0|7
+Umut Gündoğan|0|a|7
+Yusuf Altıntaş|0|0|7
+Fuat Hüsnü Kayacan|0|0|7
+Uğur Köken|0|0|7
+Altan Aksoy|0|0|7
+Ümit Aydın|0|0|7
+Galip Kulaksızoğlu|01|0|7
+Berk İsmail Ünsal|0|0|7
+Murat Akyüz|0|0|7
+Emrah Eren|03|0|7
+İsmail Kurt|01|0|7
+Naci Özkaya|0|0|7
+Yılmaz Gökdel|0|0|7
+Lütfi Aksoy|0|0|7|Lütfü Aksoy
+Kemal Yıldırım|0|0|7
+İsmail Çipe|0|0|7
+Kemal Rıfat Kalpakçıoğlu|0|0|7
+Volkan Pala|0|0|7
+Zafer Çevik|1|0|7
+Özgür Çek|1|0|7
+Mahmut Hanefi Erdoğdu|1|0|7
+Özkan Koçtürk|1|6|7
+İlker Yağcıoğlu|1|0|7
+İskender Alın|1z|0|7
+Engin İpekoğlu|12|0|7
+Okan Alkan|1|0|7
+Atilla Koca|1|0|7
+Serdar Özbayraktar|1|0|7
+Aykut Yiğit|1|0|7
+Bahtiyar Yorulmaz|1|0|7
+Cem Karaca|1|0|7
+Metin Diyadin|1|0|7
+Erol Togay|1|0|7
+Onur Tuncer|1|0|7
+Miško Mirković|1|i|7
+Taha Yalçıner|1|0|7
+Ümit Birol|1|0|7
+Fikret Arıcan|1|0|7
+Sabri Kiraz|1|0|7
+Turan Sofuoğlu|1|0|7
+Müjdat Yetkiner|1|0|7
+Cevat Seyit|1|0|7
+Selahattin Torkal|1|0|7
+Mehmet Reşat Nayır|1|0|7
+Şenol Birol|12|0|7
+Hakan Çinemre|1|0|7
+İbrahim Serdar Aydın|1|0|7
+Barış Alıcı|1|0|7
+Özer Umdu|2|0|7
+Orhan Kaynak|23z|0|7
+Kürşat Duymuş|23|0|7
+Kaya Köstepen|2|0|7
+Erkut Şentürk|2|0|7
+Mário Custódio Nazaré|2|1|7
+Ion Barbu|2|o|7
+Eşref Bilgiç|2|0|7
+Bayram Bektaş|23|0|7
+Ali Günçar|2|0|7
+Marius Măldărășanu|2|o|7
+Sertan Eser|2z|0|7
+Mutlu Topçu|2|0|7
+Şeref Görkey|2|0|7
+Sezer Özmen|2|0|7
+Kadir Akbulut|2|0|7
+Yasin Sülün|2|0|7
+Güvenç Kurtar|2|0|7
+Júlio Regufe Alves|2|8|7
+Okan Koç|2|0|7
+Ramazan Kurşunlu|2|0|7
+Serdar Topraktepe|2|0|7
+Dilaver Satılmış|3|0|7
+Alexander Löbe|3|6|7
+Ömer Aysan Barış|3|0|7
+Özgür Bayer|3|0|7
+Celaleddin Koçak|3|0|7
+Adnan Güngör|3|0|7
+Anıl Taşdemir|3|0|7
+Emre Toraman|3|0|7
+Erdinç Yavuz|3|0|7
+Patrick Villars|3|m|7
+Hüsnü Özkara|3|0|7
+Kadir Keleş|3|0|7
+Karel D'Haene|3|a|7
+Turgut Doğan Şahin|3|0|7
+Erman Özgür|3|0|7
+Seyit Cem Ünsal|3|0|7
+Gökhan Karadeniz|3|0|7
+Arda Akbulut|3|0|7
+Ünal Alpuğan|z|6|7
+Metin Akan|z|0|7
+Tayfun Pektürk|z|6|7
+Merthan Açıl|z|0|7
+Eren Aydın|z|0|7
+Gökhan Kaba|z|0|7
+Hüseyin Tok|z|0|7
+Tolga Özgen|z|0|7
+Ergün Berisha|z|0|7
+Serdar Eylik|0|0|6
+Anıl Dilaver|0|0|6
+Cafercan Aksu|0z|0|6
+Cihan Can|0|0|6
+Berk Neziroğluları|0|0|6
+Talat Özkarslı|0|0|6
+Uğur Akdemir|0|0|6
+Metin Yıldız|0|0|6
+Mustafa Kocabey|0|0|6
+Eşfak Aykaç|0|0|6
+Cem Sultan|0|0|6
+Gökhan Öztürk|0|0|6
+İbrahim Tusder|02|0|6
+Galip Güzel|0|0|6
+Berk Yıldız|0|0|6
+Latif Yalınlı|0|0|6
+Mustafa Yürür|0|0|6
+Nuri Asan|0|0|6
+Sabri Dino|02|0|6
+Varol Ürkmez|0|0|6
+Hayrettin Demirbaş|0|0|6
+Mertan Caner Öztürk|0|0|6
+Uğur Erdoğan|0|0|6
+Zafer Şakar|0|0|6
+Oğuzhan Kayar|0|0|6
+Kâmil Altan|0|0|6
+Avni Kurgan|0|0|6
+Faruk Barlas|0|0|6
+Hakan Canbazoğlu|0z|0|6
+Necdet Cici|0|0|6
+Mehmet Aksu|02|0|6
+Gökay Güney|0|0|6
+Özcan Kızıltan|1|0|6
+Ahmet Erol|1|0|6
+Kemalettin Şentürk|1|0|6
+Taner Arı|1|0u|6
+Mircea Sasu|1|o|6
+Berkay Can Değirmencioğlu|1|0|6
+Gökay Iravul|1|0|6
+Efe İnanç|1z|0|6
+Ender Konca|1|0|6
+Halil Zeybek|1|0|6
+Oğuz Dağlaroğlu|1|0|6
+Serkan Özsoy|13|0|6
+Şükrü Birand|1|0|6
+Birol Pekel|12|0|6
+Ergün Öztuna|1|0|6
+Fikret Kırcan|1|0|6
+Murat Alyüz|1|0|6
+Yüksel Gündüz|1|0|6
+Niyazi Sel|1|0|6
+Halit Deringör|1|0|6
+Aydın Yelken|1|0|6
+Melih Kotanca|1|0|6
+Tarık Daşgün|1|0|6
+Uğur Arslan Kuru|1|0|6
+Yavuz Şimşek|1|0|6
+Şenol Çorlu|1|0|6
+Nedim Doğan|1|0|6
+Hilmi Kiremitçi|1|0|6
+Muhammed Akarslan|1|0|6
+Yaşar Alpaslan|1|0|6
+Melih Okutan|1|0|6
+Yiğit Efe Demir|1|0|6
+Sixten Veit|2|6|6
+Atilla Birlik|2|6|6
+Osvaldo Nartallo|2|2|6
+Ayhan Tuna Üzümcü|2|0|6|Tuna Üzümcü
+Eser Yağmur|2|0|6
+Can Erdem|2|0|6
+Corneliu Popa|2|o|6|Cornel Popa
+Samet Bülbül|2|0|6
+Bülent Esel|2|0|6
+János Kuszmann|2|4|6
+Bülent Ataman|23|0|6
+Hüsnü Savman|2|0|6
+Ömer Arslan|2|0|6
+Ahmet Özacar|2|0|6
+Sinan Engin|2|0|6
+Süreyya Özkefe|2|0|6
+Kartal Yılmaz|2|0|6
+Koray Şanlı|2|0|6
+Mustafa Asan|2|0|6
+Zafer Yelen|3|6|6
+Yakup Bugun|3|0|6
+Ardian Đokaj|3|i|6
+Ragıp Başdağ|3|0|6
+Barış Ataş|3|0|6
+Turgay Semercioğlu|3|0|6
+Cem Demir|3|0|6
+Cemil Usta|3|0|6
+Gökhan Alsan|3|0|6
+Necati Özçağlayan|3|0|6
+Yusuf Kurtuluş|3|0|6
+Murat Ocak|3z|0|6
+Emmanuel Tetteh|3|m|6
+Hasan Ahmet Sarı|3|0|6
+Hasan Özer|3|0|6
+Batuhan Artarslan|3|0|6
+İbrahim Demir|3|0|6
+Ferhat Yazgan|3|6|6
+Yavuz Aygün|3|0|6
+Abdürrahim Dursun|3|0|6
+Hasan Ali Durtuluk|z|0|6
+Behram Zülaloğlu|z|0|6
+Ekrem Ekşioğlu|z|0|6
+Yiğitcan Erdoğan|z|0|6
+Veysel Aksu|z|0|6
+Rızvan Şahin|z|0|6
+Uğur Kavuk|z|0|6
+Metin Depe|z|0|6
+Serhat Akyüz|z|0|6
+Faruk Çakır|z|0|6
+İsmail Demiriz|0|0|5
+Pierre Esser|0|6|5
+Berkin Kamil Arslan|0|0|5
+Oğuz Sabankay|0z|0|5
+Burhanettin Kaymak|0|0|5
+Cumhur Yılmaztürk|0|0|5
+Serhat Güller|0|0|5
+Ahmet Robenson|0|0|5
+Mandinga dos Santos Márcio|0|1|5|Márcio Mixirica
+Emin Bülent Serdaroğlu|0|0|5
+Erhan Namlı|03|0|5
+Ersan Doğu|0|06|5
+Erdoğan Arıca|01|0|5
+Feti Okuroğlu|03|0|5
+Rebii Erkal|01|0|5
+Evren Nuri Turhan|0|0|5
+Semih Yuvakuran|01|0|5
+Hasan Vezir|013|0|5
+Mehmet Oğuz|01|0|5
+Saffet Akyüz|03|0|5
+Müfit Erkasap|0|0|5
+Nezih Ali Boloğlu|0|0|5
+Vedat Uysal|01|0|5
+İlker Erbay|0|0|5
+Necdet Şentürk|0|0|5
+Saffet Kaya|0|0|5
+Rıza Tuyuran|0|0|5
+Bahri Kaya|1|0|5
+Coşkun Demirbakan|1|0|5
+Onur Karakabak|1|0|5
+Muhammed Türkmen|1|0|5
+Alpaslan Eradlı|1|0|5
+Mehmet Kutay Şenyıl|1|0|5
+Umut Güzelses|1|0|5
+Hüsamettin Böke|1|0|5
+Erkan Sözeri|13|0|5
+Müzdat Yetkiner|1|0|5
+Mehmet Ali Has|1|0|5
+Yılmaz Yücetürk|1|0|5
+Abdülkerim Durmaz|1|0|5
+Ali Nail Durmuş|1|0|5
+Mustafa Cevahir|1|0|5
+Selim Soydan|1|0|5
+Tayfun Seven|1z|0|5
+Yılmaz Şen|1|0|5
+Gökhan Sazdağı|1|0|5
+Hasan Kemal Özdemir|1|0|5
+Kadir Kaan Özdemir|1|0|5
+Onur Bayramoğlu|2|0|5
+Ali Kuçik|2|0|5
+Atilla Özmen|2|0|5
+Volkan Ekici|2|6|5
+Sinan Kurumuş|2|0|5
+Adam Zejer|2|j|5
+Adem Dursun|2|0|5
+Erman Güraçar|23|0|5
+Necmi Mutlu|2|0|5
+Ali Cansun Begeçarslan|2|0|5
+Mertcan Demirer|2|0|5
+Milos Jurkovic|2|p|5|Miloš Đurković
+Mehmet Ekşi|23|0|5
+Necdet Ergün|23|0|5
+Fehmi Sağınoğlu|2|0|5
+Serdar Bali|23|0|5
+Rade Zalad|2|i|5
+Rıza Şen|2|0|5
+Zeki Önatlı|2|0|5
+Serpil Hamdi Tüzün|2|0|5
+Furkan Yaman|2|0|5
+Eslem Öztürk|2|0|5
+Sedat Şahintürk|2|0|5
+Erdoğan Kaya|2|0|5
+Emre Özkan|2|0|5
+Erkam Reşmen|2|0|5
+Erkan Sekman|2|0|5
+Tolga Doğantez|2|0|5
+Hakan Hacıbektaşoğlu|2|0|5
+Sanlı Sarıalioğlu|2|0|5
+Ümit Tütüncü|3|0|5
+Damir Ibrić|3|p|5
+Hasan Üçüncü|3|0|5
+Ferhat Çökmüş|3|0s|5
+Emre Aygün|3|0|5
+Muhammet Özdin|3|0|5
+Reha Kapsal|3|0|5
+Ufukhan Bayraktar|3|0|5
+Volkan Kürşat Bekiroğlu|3|0|5
+Ali Güzeldal|3z|0|5
+Hasan Şengün|3|0|5
+Çetin Güner|3|0|5
+Mehmet Yeşil|3|0|5
+Ahmet Canbaz|3|0|5
+Fıratcan Üzüm|3|0|5
+Yavuz Eraydın|z|0|5
+Gençer Cansev|z|0|5
+Hüseyin Yoğurtçu|z|0|5
+Oğuzhan Bahadır|z|0|5
+Serhat Gülpınar|z|0|5
+Taner Gülleri|z|0|5
+Bekir Sıtkı Bircan|0|0|4
+Cemil Gürgen Erlertürk|0|0|4|Cemil Erlertürk
+Emirhan Ergün|0|0|4
+Emre Yüksektepe|0|0|4
+Refik Osman Top|012|0|4
+Mehmet Bölükbaşı|0|0|4
+Reşit Kaynak|0|0|4
+İsfendiyar Açıksöz|0|0|4
+Milan Pecelj|0|p|4
+Sedat Yeşilkaya|0|0|4
+Volkan Bekçi|0|0|4
+Gürol Azer|0|0|4|Gündüz Gürol Azer
+Mehmet Salim Şatıroğlu|0|0|4|Salim Şatıroğlu
+Sinan Osmanoğlu|0|0|4
+Serkan Göksu|0|0|4
+Sinan Turhan|0|0|4
+Ahmet Keloğlu|0|0|4
+Sıraçhan Nas|0|0|4
+Osman Kürşat Duman|1|0|4
+Kayhan Kaynak|1|0|4
+Coşkun Birdal|1|0|4
+Serdar Dayat|1|0|4
+Güven Güneri|1|0|4
+Şenol Ustaömer|13|0|4
+Tevfik Haccar Taşçı|1|0|4|Tevfik Taşçı
+Onur Kayador|1|0|4
+Erman Yıldırım|1|0|4
+Zafer Tüzün|1|0|4
+Hüseyin Çakıroğlu|1|0|4
+Mehmet Hacıoğlu|1|0|4
+Murat Topal|1|0|4
+Orhan Kapucu|1|0|4
+Sercan Görgülü|1|0|4
+Osman Denizci|13|0|4
+Yaşar Mumcuoğlu|1|0|4
+Fevzi Baron|1|0|4
+Asaf Beşpınar|1|0|4
+Caner Koca|1|0|4
+Samet Karakoç|1|0|4
+Batur Altıparmak|1|0|4
+Çağtay Kurukalıp|1|0|4
+Murat Sağlam|1|0|4
+Haydar Karataş|1|0|4
+İlhan Şahin|2z|0|4
+Ali Eren Beşerler|2|0|4
+Ali Gültiken|2|0|4
+Ali Öztürk|2|0|4
+Bülent Uzun|2|0|4
+Kemal Gülçelik|2|0|4
+Şeref Bey|2|0|4
+Niyazi Güney|2|0|4
+Rade Paprica|2|p|4
+Sezer Sezgin|2|0|4
+Şenol Fidan|2|0|4
+Sead Halilagić|2|p|4
+Ulvi Güveneroğlu|2|0|4
+Nur Mustafa Gülen|2|0|4
+Mehmet Ali Tanman|2|0|4
+Şener Kurtulmuş|2|0|4
+Erdem Seçgin|2|0|4
+Devrim Şahin|2|0|4
+Yusuf Tunaoğlu|2|0|4
+Ali İhsan Karayiğit|2|0|4
+Kemal Kılıç|2|0|4
+Süleyman Oktay|2|0|4
+Kadir Arı|2|0|4
+Feridun Sungur|3|0|4
+Hamdi Aslan|3|0|4
+Kemal Serdar|3|0|4
+Turgut Uçar|3|0|4
+Zeliha Şimşek|3|0|4
+İbrahim Ege|3|0|4
+Musa Büyük|3|0|4
+Hasan Sönmez|3|0|4
+Serhat Çakmak|3|0|4
+Güngör Şahinkaya|3|0|4
+Muhammet Beşir|3|0|4
+Bülent Şahinkaya|3|0|4
+Berkay Sefa Kara|3|0|4
+Muhammet Arslantaş|z|0|4
+Tuğra Turhan|z|0s|4
+Birol Aksancak|z|0|4`;
+
+</script>
+<script>
 // Müzayede dışındaki oyunlar. game.js bu fonksiyonu yardımcılarla çağırır.
 // Her oyun: start (başlangıç durumu), move (hamle, geçersizse false), late (süre bitti), view (iki ekrana giden görünüm), paint (çizim).
 window.MORE=({shuf,esc,btn,clock,verdict,T})=>{
@@ -1123,6 +8271,44 @@ const onbir={n:"İlk 11 bilmece",sub:"Unutulmaz maçların kadrosunu tek tek bul
   return{cls:V.turn,tag:`${esc(V.mi)}<b>${esc(V.mt)}</b>Sorulan kadro: ${esc(V.t)}`,dock:`<div class="row top"><h2>${me==null?"Sıra: "+nm(V.turn):mine?"Sıra sende":"Sıra rakipte"}</h2>${clock(V)}</div>${V.msg?`<p class="msg" role="status">${esc(V.msg)}</p>`:""}
 ${!mine?`<p class="note">${nm(V.turn)} bir oyuncu arıyor.</p>`:c?`<label class="lab" for="say">${esc(TRP[c.p]||c.p)}${c.h?`, soyadı ${esc(c.h)}`:""}<input id="say" autocomplete="off" autocapitalize="words" enterkeyhint="done" maxlength="30" placeholder="Oyuncunun adı" value="${esc(T.txt())}"></label><div class="row acts"><button class="gold" id="sayok" data-r="name">Tahmin et</button><button class="wide" id="saypas" data-r="pas">Harf aç, sırayı ver</button></div>`:`<p class="note">Sahadan bir mevki seç, sonra oyuncunun adını yaz.</p>`}${onbir.pitch(V,sel,mine)}`}},
  foot:V=>onbir.pitch(V,null,false)};
+
+// ---- Futbol XOX ----
+const XA="0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ",LINE=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]],XW=4;
+let xp=null;const xall=()=>xp||=window.XD.p.split("\n").map(l=>{const[n,c,u,s,e]=l.split("|");return{n,c,u,s:+s,e}});
+const xin=(c,u)=>xall().filter(p=>p.c.includes(XA[c])&&p.u.includes(XA[u])),xof=(S,k)=>xin(S.rw[k/3|0],S.cl[k%3]);
+const xox={n:"Futbol XOX",sub:"Kulüp ve ülkeye uyan futbolcuyu yaz, üç kareyi yan yana getir",solo:true,mult:2,
+ rules:["Tabloda satırlar kulüp, sütunlar ülkedir. Sırası gelen bir kare seçer ve o kulüpte oynamış, o ülkeden bir futbolcunun adını yazar.","Doğruysa kare onun olur. Yanlışta ya da pasta kare boş kalır. Her denemeden sonra sıra rakibe geçer.","Üç karesini yatay, dikey ya da çapraz dizen kazanır. Tablo dolar da kimse dizemezse çok karesi olan kazanır.",`Bir futbolcu bir oyunda bir kez kullanılır. Bir karede ${XW} yanlış yapılırsa kare kapanır ve örnek bir cevap yazılır.`,"Soyadı çoğu zaman yeterli, küçük yazım hataları sorun olmaz. Aynı soyadlı birkaç kişi varsa adını da yazman istenir, sıran gitmez.","Doğru bir cevap listede yoksa rakibin “Cevabı doğruydu” düğmesiyle kareyi verebilir.","Kulüp ve ülke bilgileri Wikidata'dan gelir. Oyuncunun hangi yıl oynadığı fark etmez."],
+ start(){const{c,u}=window.XD,cnt=c.map(()=>u.map(()=>0));for(const p of xall())if(p.s>=(/[012345]/.test(p.c)&&p.c.length<3?20:30))for(const a of p.c)for(const b of p.u)cnt[XA.indexOf(a)][XA.indexOf(b)]++;
+  const tr=["Galatasaray","Fenerbahçe","Beşiktaş","Trabzonspor"].map(x=>c.indexOf(x));let rw,cl;
+  // Her karede en az dört (Türk kulübü ya da Türkiye ise iki) tanınmış cevap olsun, satırlardan biri çoğunlukla bir Türk kulübü olsun
+  for(let t=0;;t++){rw=shuf(c.map((_,i)=>i)).slice(0,3);if(t<300&&!rw.some(i=>tr.includes(i)))rw[0]=shuf(tr)[0];const ok=shuf(u.map((_,i)=>i).filter(j=>rw.every(i=>cnt[i][j]>=(tr.includes(i)||j==0?2:4))));if(ok.length>=(t<200?5:3)){cl=ok.slice(0,3);rw=shuf(rw);break}}
+  return{ph:"play",rw,cl,own:Array(9).fill(null),nm:Array(9).fill(""),wr:Array(9).fill(0),used:[],turn:Math.random()*2|0,msg:"",last:null,tr:null,ps:0,tn:0}},
+ move(S,a,w){if(S.ph!="play"||w!=null&&w!=S.turn)return false;
+  if(a=="ver"){const t=S.tr;if(!t||t.i===S.turn||S.own[t.k]!=null&&S.own[t.k]!==2)return false;S.own[t.k]=t.i;S.nm[t.k]=t.t;S.last=t.k;S.tr=null;S.fx="ok";S.msg=`Kare verildi: ${t.t}`;S.tn++;xox.over(S);return true}
+  if(a=="pas"){xox.pass(S,"Pas geçildi");return true}
+  const m=/^n:(\d):(.*)$/s.exec(a),k=m?+m[1]:-1,g=m?m[2].trim().replace(/\s+/g," ").slice(0,30):"";if(!m||k>8||S.own[k]!=null||!g)return false;
+  const G=norm(g),hit=xof(S,k).filter(p=>isName(g,p.n)||p.e&&isName(g,p.e)),full=hit.filter(p=>norm(p.n)==G||p.e&&norm(p.e)==G),fr=(full.length?full:hit).filter(p=>!S.used.includes(p.n));
+  if(hit.length&&!fr.length){S.fx="no";S.msg=`${hit[0].n} bu oyunda kullanıldı, başka birini yaz`;return true}
+  if(!full.length&&fr.length>1){S.fx="no";S.msg=`Bu kareye uyan birden fazla “${g}” var, adını da yaz`;return true}
+  S.ps=0;S.tn++;S.last=k;
+  if(fr.length){S.own[k]=S.turn;S.nm[k]=fr[0].n;S.used.push(fr[0].n);S.fx="ok";S.msg=`${fr[0].n} doğru`;S.tr=null}
+  else{S.fx="no";S.wr[k]++;S.tr={k,i:S.turn,t:g};S.msg=`“${g}” bu kareye uymadı`;if(S.wr[k]>=XW){S.own[k]=2;S.nm[k]=xof(S,k).find(p=>!S.used.includes(p.n))?.n||"";S.msg+=`. Kare kapandı, örnek cevap: ${S.nm[k]}`}}
+  S.turn=1-S.turn;xox.over(S);return true},
+ pass(S,t){S.turn=1-S.turn;S.msg=t+", sıra geçti";S.fx="no";S.tr=null;S.tn++;S.ps++;if(S.ps>=4)xox.end(S,"Üst üste dört kez pas geçildi.")},
+ win:S=>LINE.find(l=>(S.own[l[0]]===0||S.own[l[0]]===1)&&l.every(k=>S.own[k]===S.own[l[0]])),
+ sc:S=>two(i=>S.own.filter(x=>x===i).length),
+ over(S){const l=xox.win(S);if(l){const i=S.own[l[0]];S.ln=l;return finish(S,two(j=>j===i?1:0),`${l.map(k=>S.nm[k]).join(", ")} ile üç kare dizildi.`)}
+  // Dolu tabloda en çok karesi olan kazanır
+  if(S.own.every(x=>x!=null))xox.end(S,"Tablo doldu, kimse üç kare dizemedi.")},
+ end(S,t){const s=xox.sc(S);finish(S,s,`${t} Kareler ${s[0]} - ${s[1]}`)},
+ late(S){if(S.ph!="play")return false;xox.pass(S,"Süre bitti");return true},
+ view(S){const{c,u}=window.XD,end=S.ph=="end",sc=xox.sc(S);return{key:"q"+S.tn,tk:end?null:"k"+S.tn,turn:S.turn,m:S.m,msg:S.msg,last:S.last,ln:S.ln||null,tr:S.tr&&!end?{i:S.tr.i,t:S.tr.t}:null,rw:S.rw.map(i=>c[i]),cl:S.cl.map(i=>u[i]),
+  x:S.own.map((o,k)=>({o,n:S.nm[k]||(end?xof(S,k).find(p=>!S.used.includes(p.n))?.n||"":""),w:S.wr[k]})),p:two(i=>({n:S.p[i].n,big:sc[i],unit:"kare",sub:[]}))}},
+ grid(V,sel,mine){return`<div class="xg" role="group" aria-label="Tablo"><span></span>${V.cl.map(c=>`<b>${esc(c)}</b>`).join("")}${V.rw.map((r,i)=>`<b>${esc(r)}</b>${V.cl.map((c,j)=>{const k=i*3+j,x=V.x[k];return`<button id="s${k}" data-s="${k}" class="${x.o===0||x.o===1?"o"+x.o:x.o===2?"o2":x.n?"ex":""}${V.ln?.includes(k)?" ln":k===V.last?" last":""}" aria-pressed="${k===sel}" aria-label="${esc(r)}, ${esc(c)}${x.n?": "+esc(x.n):""}" ${x.o!=null||!mine?"disabled":""}>${x.n?esc(x.n):x.w?`<small>${x.w} yanlış</small>`:""}</button>`}).join("")}`).join("")}</div>`},
+ paint(V,{nm,me}){const mine=me==null||me===V.turn,t=T.get(V.tk),sel=mine&&t.s!=null&&V.x[t.s]?.o==null?t.s:null,q=sel!=null?`${esc(V.rw[sel/3|0])} forması giymiş, ülkesi ${esc(V.cl[sel%3])}`:"";
+  return{cls:V.turn,big:"",tag:`Futbol XOX<b>${me==null?nm(V.turn)+" oynuyor":mine?"Sıra sende":"Sıra rakipte"}</b>${esc(V.msg)||"Bir kare seç, uyan futbolcuyu yaz"}`,dock:`<div class="row top"><h2>${q||(mine?"Bir kare seç":nm(V.turn)+" düşünüyor")}</h2>${clock(V)}</div>${xox.grid(V,sel,mine)}
+${mine&&sel!=null?`<label class="lab" for="say">Futbolcunun adı<input id="say" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="done" maxlength="30" placeholder="Adı ya da soyadı" value="${esc(T.txt())}"></label>`:""}${mine?`<div class="row acts">${sel!=null?`<button class="gold" id="sayok" data-r="name">Cevapla</button>`:""}${btn("pas","Pas geç")}</div>${V.tr&&V.tr.i!==V.turn?`<p class="note">${nm(V.tr.i)} “${esc(V.tr.t)}” dedi, listeyle eşleşmedi. Doğru olduğunu biliyorsan kareyi verebilirsin.</p><div class="row acts">${btn("ver","Cevabı doğruydu, kareyi ver")}</div>`:""}`:""}`}},
+ foot:V=>xox.grid(V,null,false)+`<p class="note">Soluk kareler boş kaldı, içlerinde örnek cevap yazıyor.</p>`};
 
 // ---- Ortak kulüp ----
 const ortak=quiz({n:"Ortak kulüp",sub:"İki futbolcunun da formasını giydiği kulübü bul",solo:true,all:true,
@@ -1348,7 +8534,7 @@ const tahmin={n:"En yakın tahmin",sub:"İkiniz de gizlice bir sayı yazın, yak
    return{cls:i,tag:Q,dock:`<div class="row top"><h2>${me==null?nm(i)+" yazıyor":"Tahminini yaz"}</h2>${clock(V)}</div><label for="say" class="lab">Tahminin${V.u?`, ${V.u=="yılı"?"yıl":esc(V.u)} olarak`:""}<input id="say" inputmode="numeric" autocomplete="off" enterkeyhint="done" maxlength="9" placeholder="Yalnızca rakam" value="${esc(T.txt())}"></label><div class="row acts"><button class="gold" id="sayok" data-r="say">Tahmini gönder</button></div>`}}
   const w=V.pt[0]&&V.pt[1]?null:V.pt[0]?0:V.pt[1]?1:null;
   return{cls:w,big:"",tag:`${esc(V.q)}<b>${esc(fmt(V.a,V.u))}</b>${w!=null?nm(w)+(V.pt[w]==2?" tam bildi, +2":" daha yakın, +1"):V.pt[0]?`İkiniz de ${V.pt[0]==2?"tam bildiniz":"aynı uzaklıktasınız"}, +${V.pt[0]}`:"Kimse tahmin yazmadı"}<div class="duel">${[0,1].map(i=>`<div class="${V.pt[i]?"good":""}"><span>${nm(i)}</span><b>${V.x[i]===""?"Boş":esc(fmt(V.x[i],V.u=="yılı"?V.u:""))}</b>${V.x[i]===""||V.x[i]==V.a?"":`${Math.abs(V.x[i]-V.a).toLocaleString("tr-TR")} fark`}</div>`).join("")}</div>`,dock:`<div class="row acts">${btn("next",V.r+1>=V.nr?"Sonucu gör":"Sıradaki soru","gold")}</div>`}}};
-return{turnuva,yemek,tatil,kahraman,emoji,tahmin,kariyer,ortak,onbir,yalan,who,hilo,kadro,tut,ikna}};
+return{turnuva,yemek,tatil,kahraman,emoji,tahmin,xox,kariyer,ortak,onbir,yalan,who,hilo,kadro,tut,ikna}};
 
 </script>
 <script>
@@ -1477,7 +8663,7 @@ function pick(c,N=LOTS){// Tamamen rastgele. Yalnızca bir önceki oyunda çıka
  const got=shuf([...mix.filter(x=>!old.includes(x.n)),...mix.filter(x=>old.includes(x.n))].slice(0,N));
  seen[O.cat]=got.map(x=>x.n);save("muz_seen",seen);
  return got.map(x=>({n:x.n,f:x.f,raw:x.raw,h:x.h??Math.random()*x.f.length|0}))}
-const TOUR={hepsi:["Karışık",["auc","yemek","tatil","kahraman","kariyer","ortak","onbir","yalan","who","hilo","kadro","ikna","emoji","tahmin"]],futbol:["Yalnızca futbol",["auc","kariyer","ortak","onbir","yalan","who","hilo","kadro","ikna","tahmin"]],diger:["Futbolsuz",["auc","yemek","tatil","kahraman","yalan","who","hilo","ikna","emoji","tahmin"]]};
+const TOUR={hepsi:["Karışık",["auc","yemek","tatil","kahraman","xox","kariyer","ortak","onbir","yalan","who","hilo","kadro","ikna","emoji","tahmin"]],futbol:["Yalnızca futbol",["auc","xox","kariyer","ortak","onbir","yalan","who","hilo","kadro","ikna","tahmin"]],diger:["Futbolsuz",["auc","yemek","tatil","kahraman","yalan","who","hilo","ikna","emoji","tahmin"]]};
 const ball=(k,c)=>c.pk&&!c.only||["fut","sl","td","stad","yf","yo","qf"].includes(k)||c.only=="onbir";
 function plan(){const mode=TOUR[O.tour]?O.tour:"hepsi",all=cats(),out=[];let n=0;
  for(const g of shuf(TOUR[mode][1])){if(out.length>=5)break;if(au(g)&&++n>2)continue;
@@ -1716,7 +8902,7 @@ let tmp={k:null},sent=null;
 const T={local:()=>net.me==null,get:k=>tmp.k===k?tmp:tmp={k},txt:()=>V?.tk&&tmp.k===V.tk?tmp.t||"":""};
 const auc={n:"Müzayede",sub:"Tek ipucu, iki oyuncu, 20'şer dolar"},more=window.MORE({shuf,esc,btn,clock,verdict,T}),ALL={auc,...more};
 const GM=()=>ALL[O.game]||(O.game="auc",auc),fits=(c,g=GM()&&O.game)=>c.only?c.only==g:!["yemek","tatil","kahraman","yalan","onbir","kariyer","emoji","tahmin"].includes(g)&&(!ALL[g].fits||ALL[g].fits(c));
-const HASH={emoji:"emojiden-bul",tahmin:"en-yakin-tahmin",auc:"muzayede",turnuva:"turnuva",tatil:"tatil",kahraman:"super-kahraman",ortak:"ortak-kulup",yemek:"yemek",kariyer:"kariyer",yalan:"yalan-gercek",onbir:"ilk-11",who:"kim-bu",hilo:"yuksek-dusuk",kadro:"kadro",tut:"tut-sat",ikna:"ikna"};
+const HASH={xox:"futbol-xox",emoji:"emojiden-bul",tahmin:"en-yakin-tahmin",auc:"muzayede",turnuva:"turnuva",tatil:"tatil",kahraman:"super-kahraman",ortak:"ortak-kulup",yemek:"yemek",kariyer:"kariyer",yalan:"yalan-gercek",onbir:"ilk-11",who:"kim-bu",hilo:"yuksek-dusuk",kadro:"kadro",tut:"tut-sat",ikna:"ikna"};
 let quit="",pkOpen=false;
 document.addEventListener("toggle",e=>{if(e.target.className=="pk")pkOpen=e.target.open},true);
 function tabs(){const b=$("tabs"),play=!!V,at=V?.m.q?"turnuva":V?.g;b.hidden=net.me===1;b.innerHTML=Object.entries(ALL).map(([k,g])=>`<button id="g-${k}" data-g="${k}" ${k==(play?at:O.game)?'aria-current="page"':""}>${quit==k?"Oyunu bırak?":g.n}</button>`).join("");
